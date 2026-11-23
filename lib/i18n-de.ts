@@ -16,8 +16,8 @@ export const LONG: Record<string, { en: string; de: string }> = {
     de: 'Ich baue lokale KI, die Harnesses drumherum und Automatisierung: Agenten, die auf dem eigenen Rechner laufen, mit Werkzeugen, Budgets und Freigaben. Dazu Web-Apps, Backends und Embedded. Vieles davon ist Open Source auf GitHub.',
   },
   QLINK_TEXT: {
-    en: 'A Rust game and simulation engine for Linux. It runs on Quest 3 without the Quest Link PC app; the same world also runs in 2D on the desktop.',
-    de: 'Eine Spiel- und Simulations-Engine in Rust für Linux. Läuft auf der Quest 3 ohne die Quest-Link-PC-App; dieselbe Welt läuft auch in 2D am Desktop.',
+    en: 'A Rust game and simulation engine for Linux. It runs on Quest 3 without the Quest Link PC app; the same engine also runs in 2D on the desktop. The latest PC preview shows NPC duels in the Arena, muddy trails in Biomes and trench battles in No Man’s Land.',
+    de: 'Eine Spiel- und Simulations-Engine in Rust für Linux. Läuft auf der Quest 3 ohne die Quest-Link-PC-App; dieselbe Engine läuft auch in 2D am Desktop. Die aktuelle PC-Vorschau zeigt NPC-Duelle in der Arena, matschige Pfade in Biomes und Grabengefechte in No Man’s Land.',
   },
   TILE_TIMELINE: {
     en: 'What is planned, in progress and done — with videos.',

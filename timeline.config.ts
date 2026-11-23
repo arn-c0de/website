@@ -344,11 +344,11 @@ const timeline: TimelineEntry[] = [
   {
     id: 'qlink',
     status: 'now',
-    date: '2026-10',
+    date: '2026-11-23',
     title: 'QLink',
     text: {
-      en: 'A Rust game and simulation engine for Linux that drives the Quest 3 over USB without the Quest Link PC app. Current focus: a session that stays stable and reconnects cleanly, complete controller input, and the editor, avatar and world.',
-      de: 'Eine Spiel- und Simulations-Engine in Rust für Linux, die die Quest 3 per USB ohne Quest-Link-PC-App ansteuert. Aktueller Fokus: eine Sitzung, die stabil bleibt und sauber neu verbindet, vollständige Controller-Eingabe sowie Editor, Avatar und Welt.',
+      en: 'A Rust game and simulation engine for Linux that drives the Quest 3 over USB without the Quest Link PC app. Current PC work includes the shared simulation, new worlds, NPC combat and terrain that records footprints. USB reconnect and complete controller input remain open.',
+      de: 'Eine Spiel- und Simulations-Engine in Rust für Linux, die die Quest 3 per USB ohne Quest-Link-PC-App ansteuert. Die aktuelle PC-Entwicklung umfasst die gemeinsame Simulation, neue Welten, NPC-Kämpfe und Gelände mit Fußspuren. USB-Neuverbindung und vollständige Controller-Eingabe bleiben offen.',
     },
     layout: 'text',
     tags: ['M1', 'M2', 'rust', 'linux'],
@@ -599,6 +599,35 @@ const timeline: TimelineEntry[] = [
     layout: 'text',
     tags: ['computer-vision', 'webassembly'],
     project: 'DeepVision-Web-private',
+  },
+  {
+    id: 'qlink-arena-biomes-no-mans-land',
+    status: 'done',
+    date: '2026-11-23',
+    title: {
+      en: 'QLink: Arena duels, Biomes trails and No Man’s Land',
+      de: 'QLink: Arena-Duelle, Biomes-Waldwege und No Man’s Land',
+    },
+    text: {
+      en: 'Three worlds in the PC preview: NPCs duel in the Arena, footsteps press into the muddy Biomes trail, and simulated mortar impacts throw up earth in No Man’s Land.',
+      de: 'Drei Welten in der PC-Vorschau: NPCs duellieren sich in der Arena, Schritte hinterlassen Abdrücke auf dem matschigen Biomes-Waldweg und simulierte Mörsereinschläge werfen in No Man’s Land Erde auf.',
+    },
+    body: {
+      en: 'The Arena supports swords, shields, unarmed fighting and archery. Biomes connects meadows, woods, heath and water with trails and ten named starting points. In No Man’s Land, two NPC teams fight across trenches and capture points. The new images come from offline PC renders.',
+      de: 'Die Arena bietet Schwerter, Schilde, waffenlosen Kampf und Bogenschießen. In Biomes verbinden Pfade Wiesen, Wälder, Heide und Gewässer. Zehn benannte Startpunkte führen in die verschiedenen Landschaften. In No Man’s Land kämpfen zwei NPC-Teams um Schützengräben und Kontrollpunkte. Die neuen Bilder wurden offline am PC gerendert.',
+    },
+    layout: 'gallery',
+    media: [
+      { src: '/timeline/qlink-biomes-mud-footprints.webp', alt: { en: 'Footprints in the rain-soaked Biomes woodland trail', de: 'Fußabdrücke auf dem regennassen Biomes-Waldweg' } },
+      { src: '/timeline/qlink-arena-npc-overhead-guard.webp', alt: { en: 'Two NPCs raising their longswords in the arena', de: 'Zwei NPCs heben in der Arena ihre Langschwerter' } },
+      { src: '/timeline/qlink-no-mans-land-mortar-earth.webp', alt: { en: 'Earth thrown up by a simulated mortar impact', de: 'Aufgeworfene Erde nach einem simulierten Mörsereinschlag' } },
+      { src: '/timeline/qlink-biomes-overview.webp', alt: { en: 'Aerial view of the Biomes lake and woodland', de: 'Luftaufnahme des Sees und der Wälder in Biomes' } },
+    ],
+    tags: ['rust', 'simulation', 'worlds', 'npc'],
+    project: 'QLink-preview',
+    links: [
+      { label: { en: 'Full preview gallery', de: 'Vollständige Preview-Galerie' }, href: 'https://github.com/arn-c0de/QLink-preview#gallery' },
+    ],
   },
   {
     id: 'qlink-aircraft',
