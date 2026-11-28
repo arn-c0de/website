@@ -635,6 +635,39 @@ const timeline: TimelineEntry[] = [
     },
   },
   {
+    id: 'qlink-arena-wars-market-crossroads',
+    status: 'done',
+    date: '2026-11-28',
+    title: {
+      en: 'QLink: Arena wars and Market Crossroads residents',
+      de: 'QLink: Arena-Schlachten und die Bewohner von Market Crossroads',
+    },
+    text: {
+      en: 'Whole battles in the arena: shield walls, pike blocks and archery lines of up to 50 against 50 simulated NPCs. Market Crossroads is now lived in by named residents who trade, work and keep watch.',
+      de: 'Ganze Schlachten in der Arena: Schildwälle, Pikenblöcke und Bogenschützenlinien mit bis zu 50 gegen 50 simulierten NPCs. In Market Crossroads leben jetzt Bewohner mit Namen, die handeln, arbeiten und Wache halten.',
+    },
+    body: {
+      en: 'The arena stages 17 authored wars in four groups: mixed wars, one weapon a side, matchups such as pikes against shields, and armour or skill against the same mix. Every fighter is an NPC in the shared simulation with its own weapon, armour and morale. The images show six of them a few seconds after the start, as the lines meet.\n\nIn Market Crossroads, residents follow their day of work, meals, rest and patrols. A merchant greets customers and shows his goods, and missions send armed intruders to the town watch. All images are offline Vulkan renders on the PC.',
+      de: 'Die Arena bietet 17 vorbereitete Schlachten in vier Gruppen: gemischte Heere, eine Waffe pro Seite, Duelle wie Piken gegen Schilde sowie Rüstung oder Können bei gleicher Aufstellung. Jeder Kämpfer ist ein NPC in der gemeinsamen Simulation mit eigener Waffe, Rüstung und Moral. Die Bilder zeigen sechs davon wenige Sekunden nach dem Start, wenn die Linien aufeinandertreffen.\n\nIn Market Crossroads folgen die Bewohner ihrem Tag aus Arbeit, Mahlzeiten, Ruhe und Patrouillen. Ein Händler begrüßt Kunden und zeigt seine Waren, und Missionen schicken bewaffnete Eindringlinge zur Stadtwache. Alle Bilder sind Offline-Vulkan-Renders am PC.',
+    },
+    layout: 'gallery',
+    media: [
+      { src: '/timeline/qlink-arena-war-pikes-against-shields.webp', alt: { en: 'A red pike block levels its shafts into a blue shield wall', de: 'Ein roter Pikenblock senkt seine Schäfte gegen einen blauen Schildwall' } },
+      { src: '/timeline/qlink-arena-war-shield-wall.webp', alt: { en: 'Two shield walls meet with longswords behind and archers on the flanks', de: 'Zwei Schildwälle treffen aufeinander, Langschwerter dahinter, Bogenschützen an den Flanken' } },
+      { src: '/timeline/qlink-arena-war-great-shield-wall.webp', alt: { en: 'A hundred shield bearers in mail locked across the sand', de: 'Hundert Schildträger in Kettenhemden ineinander verkeilt' } },
+      { src: '/timeline/qlink-arena-war-push-of-pike.webp', alt: { en: 'Two pike walls in gambesons push into each other', de: 'Zwei Pikenwände in Gambesons drängen gegeneinander' } },
+      { src: '/timeline/qlink-arena-war-archery-battle.webp', alt: { en: 'Longbowmen in two lines loosing across the arena', de: 'Langbogenschützen in zwei Linien schießen quer durch die Arena' } },
+      { src: '/timeline/qlink-arena-war-pitched-battle.webp', alt: { en: 'Shields, longswords and archers of both sides mixed in the centre', de: 'Schilde, Langschwerter und Bogenschützen beider Seiten in der Mitte' } },
+      { src: '/timeline/qlink-market-square.webp', alt: { en: 'Residents crossing the market square between timber-framed stalls', de: 'Bewohner überqueren den Marktplatz zwischen Fachwerkständen' } },
+      { src: '/timeline/qlink-market-merchant-greeting.webp', alt: { en: 'The merchant greets a customer behind bread and jugs', de: 'Der Händler begrüßt hinter Brot und Krügen einen Kunden' } },
+    ],
+    tags: ['rust', 'simulation', 'worlds', 'npc'],
+    project: 'QLink-preview',
+    links: [
+      { label: { en: 'Full preview gallery', de: 'Vollständige Preview-Galerie' }, href: 'https://github.com/arn-c0de/QLink-preview#gallery' },
+    ],
+  },
+  {
     id: 'qlink-arena-biomes-no-mans-land',
     status: 'done',
     date: '2026-11-23',
