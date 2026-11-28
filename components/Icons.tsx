@@ -171,6 +171,15 @@ export function RequestTypeIcon({ type }: { type: string }) {
         <path d="M8 6.5v3M8 11.3h.01" />
       </>
     ),
+    licensing: (
+      <>
+        <path d="M3.5 1.8h6l3 3v5.4" />
+        <path d="M3.5 1.8v12.4h4.3" />
+        <path d="M9.5 1.8v3h3M5.6 6.4h4.2M5.6 8.8h2.8" />
+        <circle cx="11.6" cy="12" r="2" />
+        <path d="m10.6 13.7-.5 1.6 1.5-.7 1.5.7-.5-1.6" />
+      </>
+    ),
     other: (
       <>
         <circle cx="3.5" cy="8" r=".9" />

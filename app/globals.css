@@ -4843,6 +4843,11 @@ p {
   gap: 8px;
 }
 
+/* A last card alone in its row takes the whole row instead of leaving a gap. */
+.rq-type:last-child:nth-child(3n + 1) {
+  grid-column: 1 / -1;
+}
+
 .rq-type {
   position: relative;
   display: flex;
@@ -5122,6 +5127,14 @@ p {
 @media (max-width: 860px) {
   .rq-types {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rq-type:last-child:nth-child(3n + 1) {
+    grid-column: auto;
+  }
+
+  .rq-type:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 }
 

@@ -77,6 +77,11 @@ test('every area carries a title and something to search on', () => {
   }
 })
 
+test('a tool can be requested for licensing or sublicensing', () => {
+  assert.ok(INQUIRY_TYPES.some((type) => type.id === 'licensing'))
+  assert.ok(SERVICE_AREAS.some((area) => area.id === 'licensing'))
+})
+
 test('an unknown type falls back rather than throwing', () => {
   assert.equal(typeOf('question').label, 'Question about a project')
   // @ts-expect-error — deliberately not one of the ids.

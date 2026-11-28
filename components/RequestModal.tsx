@@ -129,9 +129,12 @@ export default function RequestModal({
     }
   }, [])
 
+  // Access and licensing requests are about a specific project: tag the
+  // matching focus and open the details so the project can be picked.
   useEffect(() => {
-    if (type !== 'access') return
-    setAreas((current) => (current.includes('privateaccess') ? current : [...current, 'privateaccess']))
+    const area = type === 'access' ? 'privateaccess' : type === 'licensing' ? 'licensing' : null
+    if (!area) return
+    setAreas((current) => (current.includes(area) ? current : [...current.filter((a) => a !== 'unsure'), area]))
     setShowDetails(true)
   }, [type])
 

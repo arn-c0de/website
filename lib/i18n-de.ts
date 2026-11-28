@@ -591,6 +591,8 @@ export const DE: Record<string, string> = {
   Collaboration: 'Zusammenarbeit',
   'Bug or feature request': 'Bug oder Feature-Wunsch',
   'Something else': 'Etwas anderes',
+  'Licence or sublicence for a tool': 'Lizenz oder Unterlizenz für ein Tool',
+  'Licensing & further use of a tool': 'Lizenzierung & Weiternutzung eines Tools',
   Name: 'Name',
   'Jane Doe': 'Max Mustermann',
   'jane@example.com': 'max@beispiel.de',
