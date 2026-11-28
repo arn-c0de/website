@@ -6296,6 +6296,14 @@ p {
   color: #ff0033;
 }
 
+.socials__link[data-id='mastodon']:hover svg {
+  color: #6364ff;
+}
+
+.socials__link[data-id='bluesky']:hover svg {
+  color: #0085ff;
+}
+
 .socials--icons {
   gap: 4px;
 }
