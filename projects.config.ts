@@ -80,6 +80,7 @@ const config: SiteConfig = {
     'Agent-Office-private',
     'Trace-private',
     'anon-WebMirror-private',
+    'PO7-640-Linux-Control-Center',
     'Crawllama',
     'InteractiveChecklists',
     'ANPS-TradeMeUp',
@@ -115,6 +116,18 @@ const config: SiteConfig = {
         { label: 'Offer to help', href: 'https://github.com/arn-c0de/QLink-preview/issues/new?template=offer-help.yml' },
         { label: 'Share an idea', href: 'https://github.com/arn-c0de/QLink-preview/issues/new?template=idea.yml' },
         { label: 'Discussions', href: 'https://github.com/arn-c0de/QLink-preview/discussions' },
+      ],
+    },
+    'PO7-640-Linux-Control-Center': {
+      title: 'PO7-640 Linux Control Center',
+      description:
+        'Fan, temperature and RGB lighting control on Linux for the Acer Predator Orion 7000 (PO7-640): hwmon kernel module for the IT8637E Super I/O, po7ctl command line and Qt 6 interface. Initial release, tested on one machine; hardware reports welcome.',
+      category: 'Embedded',
+      status: 'active',
+      links: [
+        { label: 'Release v0.1.0', href: 'https://github.com/arn-c0de/PO7-640-Linux-Control-Center/releases/tag/v0.1.0' },
+        { label: 'Hardware reports', href: 'https://github.com/arn-c0de/PO7-640-Linux-Control-Center/discussions/categories/hardware-reports' },
+        { label: 'Discussions', href: 'https://github.com/arn-c0de/PO7-640-Linux-Control-Center/discussions' },
       ],
     },
     Crawllama: {

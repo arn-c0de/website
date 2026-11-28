@@ -1,5 +1,35 @@
 [
   {
+    "name": "PO7-640-Linux-Control-Center",
+    "full_name": "arn-c0de/PO7-640-Linux-Control-Center",
+    "description": "Linux fan, temperature, hwmon and RGB/LED control for the Acer Predator Orion 7000 (PO7-640) with IT8637E Super I/O and WMI support",
+    "html_url": "https://github.com/arn-c0de/PO7-640-Linux-Control-Center",
+    "homepage": null,
+    "language": "C",
+    "stargazers_count": 1,
+    "forks_count": 0,
+    "topics": [
+      "acer-predator",
+      "fan-control",
+      "hwmon",
+      "it8637e",
+      "kernel-module",
+      "led-controller",
+      "linux",
+      "orion-7000",
+      "po7-640",
+      "predator-orion",
+      "qt6",
+      "rgb-controller",
+      "rgb-lighting"
+    ],
+    "fork": false,
+    "archived": false,
+    "pushed_at": "2026-11-28T10:50:24Z",
+    "created_at": "2026-11-28T10:43:44Z",
+    "license": "NOASSERTION"
+  },
+  {
     "name": "GDEF-Counterflood-Software",
     "full_name": "arn-c0de/GDEF-Counterflood-Software",
     "description": "Real-time defensive network tool with integrated packet scanner and GUI for detecting flood attacks, ARP spoofing, and DHCP floods, featuring multi-platform firewall support.",
@@ -87,7 +117,7 @@
     ],
     "fork": false,
     "archived": false,
-    "pushed_at": "2026-11-22T05:49:12Z",
+    "pushed_at": "2026-11-28T06:58:14Z",
     "created_at": "2025-12-21T17:16:35Z",
     "license": "NOASSERTION"
   },
@@ -188,7 +218,7 @@
     ],
     "fork": false,
     "archived": false,
-    "pushed_at": "2026-11-10T15:49:55Z",
+    "pushed_at": "2026-11-27T13:44:21Z",
     "created_at": "2026-02-13T13:52:24Z",
     "license": "NOASSERTION"
   },
@@ -305,7 +335,7 @@
     ],
     "fork": false,
     "archived": false,
-    "pushed_at": "2026-11-15T11:55:16Z",
+    "pushed_at": "2026-11-23T14:02:04Z",
     "created_at": "2026-08-04T16:02:40Z",
     "license": null
   },
@@ -460,7 +490,7 @@
     ],
     "fork": false,
     "archived": false,
-    "pushed_at": "2026-11-15T12:35:55Z",
+    "pushed_at": "2026-11-23T13:58:35Z",
     "created_at": "2026-10-04T09:52:03Z",
     "license": "NOASSERTION"
   },

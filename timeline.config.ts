@@ -601,6 +601,40 @@ const timeline: TimelineEntry[] = [
     project: 'DeepVision-Web-private',
   },
   {
+    id: 'po7-640-linux-control-center',
+    status: 'done',
+    date: '2026-11-28',
+    title: {
+      en: 'PO7-640 Linux Control Center: initial release',
+      de: 'PO7-640 Linux Control Center: erste Veröffentlichung',
+    },
+    text: {
+      en: 'Fan, temperature and RGB lighting control on Linux for the Acer Predator Orion 7000 (PO7-640). Version 0.1.0 is out as open source under the GPL.',
+      de: 'Lüfter-, Temperatur- und RGB-Lichtsteuerung unter Linux für den Acer Predator Orion 7000 (PO7-640). Version 0.1.0 ist als Open Source unter der GPL erschienen.',
+    },
+    body: {
+      en: 'On this desktop the usual Linux tools find no fans: its ITE IT8637E Super I/O is in no kernel driver, and Acer’s Linux drivers target the laptops. The release contains a hwmon kernel module with four fan channels and four temperatures that works with sensors and fancontrol, the po7ctl command-line tool with fan groups, and the Qt 6 interface po7cc for the six lighting zones and the fan setpoints.\n\nIf the driver stops, the firmware takes fan control back within seconds. So far it has been tested on one machine, so reports from other PO7-640 units and BIOS versions are very welcome.',
+      de: 'Auf diesem Desktop finden die üblichen Linux-Werkzeuge keine Lüfter: Sein ITE-IT8637E-Super-I/O steht in keinem Kernel-Treiber, und Acers Linux-Treiber zielen auf die Laptops. Die Veröffentlichung enthält ein hwmon-Kernelmodul mit vier Lüfterkanälen und vier Temperaturen, das mit sensors und fancontrol funktioniert, das Kommandozeilenwerkzeug po7ctl mit Lüftergruppen und die Qt-6-Oberfläche po7cc für die sechs Lichtzonen und die Lüfter-Sollwerte.\n\nFällt der Treiber aus, übernimmt die Firmware die Lüfter innerhalb von Sekunden wieder. Bisher ist alles auf einem Rechner getestet, deshalb sind Berichte von weiteren PO7-640 und BIOS-Versionen sehr willkommen.',
+    },
+    layout: 'gallery',
+    media: [
+      { src: '/timeline/po7-640-lighting.webp', alt: { en: 'po7cc lighting tab: six zones on a chassis schematic with colour palette and effects', de: 'po7cc-Reiter Beleuchtung: sechs Zonen auf einem Gehäuseschema mit Farbpalette und Effekten' } },
+      { src: '/timeline/po7-640-fans.webp', alt: { en: 'po7cc fans tab: temperatures, setpoints, live PWM and fan speeds', de: 'po7cc-Reiter Lüfter: Temperaturen, Sollwerte, aktuelle PWM und Drehzahlen' } },
+    ],
+    tags: ['linux', 'kernel-module', 'hwmon', 'qt6'],
+    project: 'PO7-640-Linux-Control-Center',
+    links: [
+      { label: { en: 'Release v0.1.0', de: 'Release v0.1.0' }, href: 'https://github.com/arn-c0de/PO7-640-Linux-Control-Center/releases/tag/v0.1.0' },
+    ],
+    help: {
+      areas: [
+        { en: 'Hardware reports from other PO7-640 units and BIOS versions', de: 'Hardware-Berichte von weiteren PO7-640 und BIOS-Versionen' },
+        { en: 'Testing on related Predator Orion desktops', de: 'Tests auf verwandten Predator-Orion-Desktops' },
+      ],
+      href: 'https://github.com/arn-c0de/PO7-640-Linux-Control-Center/discussions/categories/hardware-reports',
+    },
+  },
+  {
     id: 'qlink-arena-biomes-no-mans-land',
     status: 'done',
     date: '2026-11-23',
