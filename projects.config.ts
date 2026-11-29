@@ -132,19 +132,27 @@ const config: SiteConfig = {
     },
     Crawllama: {
       category: 'AI & Agents',
+      reviewed: '2026-11-29', // 2026-11-13: dependency bumps only
       links: [{ label: 'Contributing', href: 'https://github.com/arn-c0de/Crawllama#contributing' }],
     },
     InteractiveChecklists: {
       category: 'Mobile',
       links: [{ label: 'Project page', href: 'https://arn-c0de.github.io/InteractiveChecklists/' }],
+      reviewed: '2026-11-29', // 2026-09-04: listener binding fix only
     },
-    'ANPS-TradeMeUp': { category: 'AI & Agents' },
+    'ANPS-TradeMeUp': { category: 'AI & Agents', reviewed: '2026-11-29' }, // 2026-10-30: SQLAlchemy 2.0 migration and fixes
     Geograbber: {
       title: 'GeoGrabber',
       category: 'Security & Networking',
+      reviewed: '2026-11-29', // 2026-08-20: CodeQL fixes only
     },
-    'seclog-linux': { category: 'Security & Networking' },
+    'seclog-linux': { category: 'Security & Networking', reviewed: '2026-11-29' }, // 1.0.3 goes out through the social manager
     'GPG-Meister': { category: 'Security & Networking' },
+    'GDEF-Counterflood-Software': { reviewed: '2026-11-29' }, // 2026-01-31: re-initialised, no new feature
+    'ESP-SATDUMP': {
+      description:
+        'GPS satellite tracker firmware for ESP32 with a 4-inch TFT: sky view, signal strength per satellite, fix data and the raw NMEA stream from a u-blox NEO-6M.',
+    },
     'AD8232-EMG': { category: 'Embedded' },
     'Nova.AiLab': {
       title: 'Nova AI Lab',
