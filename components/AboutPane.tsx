@@ -8,14 +8,18 @@ import type { Project } from '@/lib/types'
 import { GitHubIcon, LanguageIcon, RequestIcon } from './Icons'
 
 const FOCUS = [
+  'local AI & agents',
+  'automation',
+  'llm & rag systems',
   'web applications',
   'backends & APIs',
-  'industrial traceability',
-  'embedded systems',
-  'android',
-  'llm & rag systems',
   'databases & vector search',
-  'game AI',
+  'embedded systems',
+  'linux drivers & hardware',
+  'security & network tools',
+  'industrial traceability',
+  'android',
+  'game engines & game AI',
 ]
 export default function AboutPane({
   projects,
@@ -42,7 +46,7 @@ export default function AboutPane({
         <div className="profile__text">
           <h1 className="profile__name">arn-c0de</h1>
           <p className="profile__role">
-            {t('Web apps, backends, embedded systems and AI')}
+            {t('Local AI, automation, web apps and embedded systems')}
           </p>
           <p className="profile__lede">{t('ABOUT_LEDE')}</p>
           <div className="profile__meta">

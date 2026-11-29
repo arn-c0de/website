@@ -305,10 +305,10 @@ export default function OverviewPane({
             action={t('Read about me')}
             onAction={() => onNavigate('about')}
           >
-            <span className="tag">embedded</span>
-            <span className="tag">LLM &amp; RAG</span>
-            <span className="tag">security</span>
-            <span className="tag">game AI</span>
+            <span className="tag">{t('local AI & agents')}</span>
+            <span className="tag">{t('embedded systems')}</span>
+            <span className="tag">{t('security & network tools')}</span>
+            <span className="tag">Rust</span>
           </Tile>
 
           <Tile

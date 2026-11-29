@@ -16,8 +16,8 @@ export const LONG: Record<string, { en: string; de: string }> = {
     de: 'Ich baue lokale KI, die Harnesses drumherum und Automatisierung: Agenten, die auf dem eigenen Rechner laufen, mit Werkzeugen, Budgets und Freigaben. Dazu Web-Apps, Backends und Embedded. Vieles davon ist Open Source auf GitHub.',
   },
   QLINK_TEXT: {
-    en: 'A Rust game and simulation engine for Linux. It runs on Quest 3 without the Quest Link PC app; the same engine also runs in 2D on the desktop. The latest PC preview shows NPC duels in the Arena, muddy trails in Biomes and trench battles in No Man’s Land.',
-    de: 'Eine Spiel- und Simulations-Engine in Rust für Linux. Läuft auf der Quest 3 ohne die Quest-Link-PC-App; dieselbe Engine läuft auch in 2D am Desktop. Die aktuelle PC-Vorschau zeigt NPC-Duelle in der Arena, matschige Pfade in Biomes und Grabengefechte in No Man’s Land.',
+    en: 'A Rust game and simulation engine for Linux. It runs on Quest 3 without the Quest Link PC app; the same engine also runs in 2D on the desktop. The latest PC preview stages arena battles of up to 50 against 50 NPCs, and Market Crossroads is now lived in by residents who trade, work and keep watch.',
+    de: 'Eine Spiel- und Simulations-Engine in Rust für Linux. Läuft auf der Quest 3 ohne die Quest-Link-PC-App; dieselbe Engine läuft auch in 2D am Desktop. Die aktuelle PC-Vorschau zeigt Arena-Schlachten mit bis zu 50 gegen 50 NPCs, und in Market Crossroads leben jetzt Bewohner, die handeln, arbeiten und Wache halten.',
   },
   TILE_TIMELINE: {
     en: 'What is planned, in progress and done — with videos.',
@@ -64,12 +64,12 @@ export const LONG: Record<string, { en: string; de: string }> = {
     de: 'Jedes Repository vom ersten Commit bis zum letzten Push. Ein Klick öffnet es.',
   },
   ABOUT_LEDE: {
-    en: 'I build software from firmware to backends and apps, and work on local AI. At the moment most of my time goes into web apps and their backends. In training as an electronics technician for devices and systems.',
-    de: 'Ich entwickle Software von der Firmware bis zu Backends und Apps und arbeite an lokaler KI. Im Moment fließt die meiste Zeit in Web-Apps und ihre Backends. In Ausbildung zum Elektroniker für Geräte und Systeme.',
+    en: 'I build local AI, the harnesses around it and automation, and software from firmware to backends and apps. Recent work includes a Linux driver for the fans and lighting of a desktop PC, network and security tools, and QLink, a game engine in Rust. In training as an electronics technician for devices and systems.',
+    de: 'Ich baue lokale KI, die Harnesses drumherum und Automatisierung, dazu Software von der Firmware bis zu Backends und Apps. Zuletzt kamen ein Linux-Treiber für Lüfter und Beleuchtung eines Desktop-PCs, Netzwerk- und Sicherheitswerkzeuge und QLink dazu, eine Spiel-Engine in Rust. In Ausbildung zum Elektroniker für Geräte und Systeme.',
   },
   ABOUT_WEB_FOCUS: {
-    en: 'Mostly web apps right now — frontend, API, database and deployment, built end to end.',
-    de: 'Gerade vor allem Web-Apps — Frontend, API, Datenbank und Deployment, komplett aus einer Hand.',
+    en: 'What I am working on right now, public and private.',
+    de: 'Woran ich gerade arbeite, öffentlich und privat.',
   },
   ABOUT_WHY: {
     en: 'Most projects started as tools I needed myself. If they can help others, I clean them up and publish them. Data stays on your own device wherever possible.',
@@ -489,7 +489,14 @@ export const DE: Record<string, string> = {
   Dec: 'Dez',
 
   // About tab
-  'Web apps, backends, embedded systems and AI': 'Web-Apps, Backends, Embedded-Systeme und KI',
+  'Local AI, automation, web apps and embedded systems': 'Lokale KI, Automatisierung, Web-Apps und Embedded-Systeme',
+  'local AI & agents': 'lokale KI & Agenten',
+  automation: 'Automatisierung',
+  'linux drivers & hardware': 'Linux-Treiber & Hardware',
+  'security & network tools': 'Sicherheits- & Netzwerk-Tools',
+  'game engines & game AI': 'Spiel-Engines & Spiel-KI',
+  'llm & rag systems': 'LLM- & RAG-Systeme',
+  android: 'Android',
   '{n} public repositories': '{n} öffentliche Repositories',
   'German · English': 'Deutsch · Englisch',
   Toolbox: 'Werkzeugkasten',
