@@ -1291,6 +1291,18 @@ const timeline: TimelineEntry[] = [
     tags: ['ssh', 'linux', 'security'],
     project: 'seclog-linux',
   },
+  // From the social manager: 2026-11-29-brief-8a1607a6da9a40d981d6075657fe3778.md
+  {
+    id: 'qlink-rain-puddle-reflections',
+    status: 'now',
+    date: '2026-11-29T14:41',
+    title: { en: 'QLink: rain, puddle physics and ground reflections', de: 'QLink: Regen, Pfützenphysik und Spiegelungen am Boden' },
+    text: { en: 'The weather module in QLink now has rain, water and puddle physics. The puddles on the ground show full reflections. This is an early preview of the work in progress.', de: 'Das Wetter-Modul von QLink hat jetzt Regen, Wasser- und Pfützenphysik. Die Pfützen am Boden zeigen volle Spiegelungen. Das ist eine frühe Vorschau auf die laufende Arbeit.' },
+    layout: 'image-right',
+    media: [{ src: '/timeline/qlink-rain-puddle-reflections.webp', alt: { en: 'market rainy', de: 'Markt im Regen' } }],
+    tags: ['rust', 'gamedev', 'weather'],
+    project: 'QLink-preview',
+  },
 ]
 
 export default timeline
