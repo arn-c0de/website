@@ -6304,6 +6304,10 @@ p {
   color: #0085ff;
 }
 
+.socials__link[data-id='reddit']:hover svg {
+  color: #ff4500;
+}
+
 .socials--icons {
   gap: 4px;
 }
