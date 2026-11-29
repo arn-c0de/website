@@ -964,6 +964,61 @@ const timeline: TimelineEntry[] = [
     project: 'Crawllama',
     mentions: ['Geograbber'],
   },
+  {
+    id: 'fritzdump-release',
+    status: 'done',
+    date: '2026-11-28T14:30',
+    title: {
+      en: 'FritzDump: live capture from the FRITZ!Box into Wireshark',
+      de: 'FritzDump: Live-Mitschnitt der FRITZ!Box direkt in Wireshark',
+    },
+    text: {
+      en: 'FritzDump logs in to the hidden packet-capture page of a FRITZ!Box and streams the live traffic of LAN, Wi-Fi or WAN straight into Wireshark, ntopng or a pcap file. Early release, for your own network only.',
+      de: 'FritzDump meldet sich an der versteckten Mitschnitt-Seite einer FRITZ!Box an und leitet den Live-Verkehr von LAN, WLAN oder WAN direkt in Wireshark, ntopng oder eine pcap-Datei. Frühe Version, nur für das eigene Netz.',
+    },
+    body: {
+      en: 'It supports the old MD5 login and the current PBKDF2 login of FRITZ!OS 7.24 and 8.x, and starts the capture without clicking through the web interface.\n\nVersion 0.1.1 followed the same day: every recording gets its own folder, so a new capture no longer replaces the last one, and with --redact unknown link types keep only timestamps and lengths. The 15 automated tests pass; compatibility with real routers and firmware versions is not yet verified, so reports are welcome.',
+      de: 'Es beherrscht den alten MD5-Login und den aktuellen PBKDF2-Login von FRITZ!OS 7.24 und 8.x und startet den Mitschnitt, ohne dass man sich durch die Weboberfläche klicken muss.\n\nVersion 0.1.1 kam am selben Tag: Jede Aufnahme bekommt einen eigenen Ordner, ein neuer Mitschnitt ersetzt also nicht mehr den letzten, und mit --redact behalten unbekannte Link-Typen nur Zeitstempel und Längen. Die 15 automatischen Tests laufen durch; mit echten Routern und Firmware-Versionen ist es noch nicht geprüft, Rückmeldungen sind willkommen.',
+    },
+    layout: 'image-right',
+    media: [
+      {
+        src: '/og/fritzdump.png',
+        alt: { en: 'FritzDump project card', de: 'Projektkarte von FritzDump' },
+      },
+    ],
+    tags: ['fritzbox', 'wireshark', 'packet-capture', 'python'],
+    project: 'fritzdump',
+  },
+  {
+    id: 'qlink-health-simulation',
+    status: 'done',
+    date: '2026-11-28T12:00',
+    title: {
+      en: 'QLink: hits run through organs instead of a health bar',
+      de: 'QLink: Treffer gehen durch Organe statt durch einen Lebensbalken',
+    },
+    text: {
+      en: 'QLink has no health bar. Each projectile path is traced through body regions and internal organs, and bleeding, fractures, breathing, consciousness, movement and weapon grip follow from what was hit.',
+      de: 'QLink hat keinen Lebensbalken. Jede Projektilbahn wird durch Körperregionen und innere Organe verfolgt, und Blutung, Brüche, Atmung, Bewusstsein, Bewegung und Waffengriff ergeben sich aus dem, was getroffen wurde.',
+    },
+    body: {
+      en: 'A desktop player can stop bleeding with a bandage in a body region they can reach. In the training-house scenarios, armed suspects show wound reactions and drop their weapons. The picture shows the overlay with the 17 hit zones and a close-up of the organs and blood vessels in the torso. Very early, offline on the PC.',
+      de: 'Am Desktop kann man eine Blutung mit einem Verband stoppen, wenn man die Körperregion erreicht. In den Szenarien im Trainingshaus zeigen bewaffnete Verdächtige Reaktionen auf Wunden und lassen ihre Waffe fallen. Das Bild zeigt die Einblendung mit den 17 Trefferzonen und eine Nahaufnahme der Organe und Blutgefäße im Oberkörper. Sehr früh, offline am PC.',
+    },
+    layout: 'image-right',
+    media: [
+      {
+        src: '/timeline/qlink-health-hit-zones.webp',
+        alt: {
+          en: 'A holographic overlay shows QLink’s 17 hit zones, with a close-up of the torso’s organs and blood vessels.',
+          de: 'Eine holografische Einblendung zeigt die 17 Trefferzonen von QLink, mit einer Nahaufnahme der Organe und Blutgefäße im Oberkörper.',
+        },
+      },
+    ],
+    tags: ['health-simulation', 'npc', 'rust'],
+    project: 'QLink-preview',
+  },
 ]
 
 export default timeline
