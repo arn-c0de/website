@@ -1327,6 +1327,18 @@ const timeline: TimelineEntry[] = [
     tags: ['qlink', 'rust', 'gamedev'],
     project: 'QLink-preview',
   },
+  // From the social manager: 2026-12-03-brief-6e7e1060a4a24cd3a220fde0680b7f67.md
+  {
+    id: 'brief-6e7e1060a4a24cd3a220fde0680b7f67',
+    status: 'done',
+    date: '2026-12-03T17:56',
+    title: { en: 'QLink engine: chimney smoke at dusk', de: 'QLink-Engine: Schornsteinrauch in der Dämmerung' },
+    text: { en: 'A new smoke simulation test shows two chimneys with different fire intensity. Four additional logs produce a thicker plume on the left, and the rising smoke responds to changing wind as it drifts across the rooftops.', de: 'Ein neuer Rauchsimulations-Test zeigt zwei Schornsteine mit unterschiedlicher Feuerstärke. Vier zusätzliche Holzscheite erzeugen links eine dichtere Rauchsäule, und der aufsteigende Rauch reagiert auf wechselnden Wind, während er über die Dächer zieht.' },
+    layout: 'image-right',
+    media: [{ src: '/timeline/brief-6e7e1060a4a24cd3a220fde0680b7f67.webp', alt: { en: 'smoke', de: 'smoke' } }],
+    tags: ['qlink', 'gamedev', 'simulation'],
+    project: 'QLink-preview',
+  },
 ]
 
 export default timeline
