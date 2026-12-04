@@ -9,6 +9,8 @@ import { localePath, pageAlternates } from '@/lib/localeRoutes'
 import { pageProjects, projectSlug } from '@/lib/projectPages'
 import type { PreparedReadme } from '@/lib/readmeHtml'
 import type { RepoDoc } from '@/lib/repoDocs'
+import historyData from '@/data/repo-history.json'
+import { historyOf, type HistoryFile } from '@/lib/history'
 
 export function projectParams() {
   return pageProjects().map((p) => ({ slug: projectSlug(p) }))
@@ -98,6 +100,9 @@ export function ProjectRoute({ slug, locale }: { slug: string; locale: Locale })
         name={project.name}
         readme={bakedReadme(project.name)}
         docs={bakedDocs(project.name)}
+        history={historyOf(historyData as HistoryFile, project.name)}
+        // The build's day: the lines run on to it, as nothing changed since their last point.
+        historyUntil={new Date().toISOString().slice(0, 10)}
         locale={locale}
       />
     </>

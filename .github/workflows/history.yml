@@ -1,0 +1,56 @@
+name: Snapshot project history
+
+# Stars, forks, commits, watchers and open issues of every public project,
+# once a day, into data/repo-history.json: the history chart on each project
+# page. A repository's first run rebuilds its past from GitHub; later runs
+# add a point only when a number changed, so quiet days commit nothing.
+#
+# Runs before the daily deploy (05:23 UTC), which checks out main and so
+# publishes the new numbers without being started from here.
+on:
+  schedule:
+    # 03:41 UTC, off the hour so it does not queue behind everyone's midnight job.
+    - cron: '41 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: history
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - run: node --import ./scripts/test-setup.mjs scripts/snapshot-history.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # A broken file would break every project page; the test checks it parses
+      # and every series runs forward in time.
+      - run: node --import ./scripts/test-setup.mjs --test test/history.test.ts
+
+      - name: Commit if it changed
+        run: |
+          if git diff --quiet -- data/repo-history.json; then
+            echo "history unchanged"
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Snapshot project history' -- data/repo-history.json
+          # A push to main since the checkout would reject ours; the file is
+          # only ever written here, so rebasing onto it cannot conflict.
+          git pull --rebase --quiet origin main
+          git push

@@ -45,7 +45,7 @@ lib/i18n.tsx, i18n-de.ts translation: t('English text'), LONG keys for paragraph
 lib/localePath.ts        '/x/' → '/de/x/' and back; useI18n().href() makes locale-aware links
 lib/timeline.ts          sorting, dates, visuals, 18+ handling of timeline entries
 lib/github.ts            repos from the API with data/repos.json as the offline snapshot
-data/                    snapshots the build reads (repos, videos, readmes, releases, activity)
+data/                    snapshots the build reads (repos, videos, readmes, releases, activity, history)
 public/                  served as is: timeline/, repo-icons/, projects/, og/
 scripts/                 fetchers, generators, smoke test, content audit
 test/                    node:test suites (npm test)
@@ -149,6 +149,21 @@ overrides: {
 Logic and tests: `lib/repoDocs.ts`, `test/repo-docs.test.ts`. Nothing of this is committed
 (`data/docs/` is ignored), so locally the sections only appear after running the fetch script with
 a `GITHUB_TOKEN`.
+
+### Project history (stars, forks, commits over time)
+
+`.github/workflows/history.yml` runs `scripts/snapshot-history.mjs` every day at 03:41 UTC and
+commits `data/repo-history.json`; the 05:23 deploy publishes it. Each project page shows it as a
+chart (`components/HistoryChart.tsx`) with a switch between stars, forks, commits, watchers and
+open issues.
+
+- A repository seen for the first time gets its past rebuilt from GitHub: when each current star
+  and fork was given and when each commit on the default branch was made. Watchers and open issues
+  have no history on GitHub, so they start with the first snapshot.
+- After that a point is added only when a number changed, so a quiet day commits nothing.
+- To rebuild one repository, delete its entry from the file and run the workflow by hand
+  (Actions → Snapshot project history → Run workflow).
+- Logic and tests: `lib/history.ts`, `test/history.test.ts`.
 
 ### A UI label or text
 

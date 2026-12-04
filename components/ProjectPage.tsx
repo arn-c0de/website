@@ -9,6 +9,7 @@ import { I18nProvider, useI18n, type Locale } from '@/lib/i18n'
 import { projectHref, relatedProjects } from '@/lib/projectPages'
 import { unparkImages, type PreparedReadme } from '@/lib/readmeHtml'
 import type { DocKind, RepoDoc } from '@/lib/repoDocs'
+import type { HistoryPoint } from '@/lib/history'
 import { formatBytes, latestRelease } from '@/lib/releases'
 import { allTimelineEntries, entryVisual, formatTimelineDate, hasVideo, pick, sortTimeline } from '@/lib/timeline'
 import type { Project } from '@/lib/types'
@@ -22,6 +23,7 @@ import {
 } from './Icons'
 import PageChrome, { CopyPageLink } from './PageChrome'
 import Readme from './Readme'
+import HistoryChart from './HistoryChart'
 import ProjectIcon from './ProjectIcon'
 
 /**
@@ -33,21 +35,39 @@ export default function ProjectPage({
   name,
   readme,
   docs = [],
+  history = [],
+  historyUntil = null,
   locale,
 }: {
   name: string
   readme: PreparedReadme | null
   docs?: RepoDoc[]
+  /** The repository's numbers over time, from data/repo-history.json. */
+  history?: HistoryPoint[]
+  /** Day of the latest snapshot across all repositories. */
+  historyUntil?: string | null
   locale: Locale
 }) {
   return (
     <I18nProvider locale={locale}>
-      <Content name={name} readme={readme} docs={docs} />
+      <Content name={name} readme={readme} docs={docs} history={history} historyUntil={historyUntil} />
     </I18nProvider>
   )
 }
 
-function Content({ name, readme, docs }: { name: string; readme: PreparedReadme | null; docs: RepoDoc[] }) {
+function Content({
+  name,
+  readme,
+  docs,
+  history,
+  historyUntil,
+}: {
+  name: string
+  readme: PreparedReadme | null
+  docs: RepoDoc[]
+  history: HistoryPoint[]
+  historyUntil: string | null
+}) {
   const { t, locale, href } = useI18n()
   const [projects, setProjects] = useState<Project[]>(() => snapshotProjects())
 
@@ -148,6 +168,8 @@ function Content({ name, readme, docs }: { name: string; readme: PreparedReadme 
             <div className="metric__k">{t('Last push')}</div>
           </div>
         </div>
+
+        <HistoryChart points={history} until={historyUntil} />
 
         {release && (
           <section className="pp-release">
