@@ -5,17 +5,27 @@ import { localePath } from '@/lib/localePath'
 import { pageProjects, projectSlug } from '@/lib/projectPages'
 import { allTimelineEntries, entriesWithTag, entryHasPage, entryPath, latestEntries, seriesPages, seriesPath, tagPages, tagPath } from '@/lib/timeline'
 import { reviewPath, reviewYears } from '@/lib/review'
+import { sitemapMedia } from '@/lib/sitemapMedia'
 import type { TimelineEntry } from '@/timeline.config'
 
 // Required for `output: 'export'` — the sitemap is generated once at build time.
 export const dynamic = 'force-static'
 
-type Page = { path: string; lastModified?: string; changeFrequency: 'weekly' | 'monthly'; priority: number }
+type Page = {
+  path: string
+  lastModified?: string
+  changeFrequency: 'weekly' | 'monthly'
+  priority: number
+  /** A post: its pictures and videos go into the sitemap with its page. */
+  entry?: TimelineEntry
+}
 
 /**
  * Every prerendered page, in English and German, each listing the other as
  * its alternate. The tabs (?tab=…) are views of the overview and share its
- * canonical address, so they are not listed on their own.
+ * canonical address, so they are not listed on their own. A post's page
+ * also lists its pictures and videos (never an 18+ one), so image and video
+ * search find them on the page they belong to.
  */
 /** The newest post's day, which is when a page listing these posts last changed. */
 function newest(posts: readonly TimelineEntry[]): string | undefined {
@@ -37,9 +47,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
         priority: 0.6,
       }),
     ),
-    ...allTimelineEntries(snapshotProjects())
+    ...entries
       .filter(entryHasPage)
-      .map((e): Page => ({ path: entryPath(e.id), lastModified: e.date, changeFrequency: 'monthly', priority: 0.5 })),
+      .map((e): Page => ({ path: entryPath(e.id), lastModified: e.date, changeFrequency: 'monthly', priority: 0.5, entry: e })),
     ...tagPages(entries).map(
       ({ tag }): Page => ({
         path: tagPath(tag),
@@ -66,12 +76,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ),
   ]
 
-  return pages.flatMap(({ path, ...rest }) => {
+  return pages.flatMap(({ path, entry, ...rest }) => {
     const languages = { en: `${SITE_URL}${path}`, de: `${SITE_URL}${localePath(path, 'de')}` }
-    return (['en', 'de'] as const).map((locale) => ({
-      url: languages[locale],
-      ...rest,
-      alternates: { languages },
-    }))
+    return (['en', 'de'] as const).map((locale) => {
+      const media = entry ? sitemapMedia(entry, locale, SITE_URL) : null
+      return {
+        url: languages[locale],
+        ...rest,
+        alternates: { languages },
+        ...(media?.images.length && { images: media.images }),
+        ...(media?.videos.length && { videos: media.videos }),
+      }
+    })
   })
 }
