@@ -20,7 +20,9 @@ const nextConfig = {
   // TypeScript 5.9's CLI can terminate without writing --showConfig when
   // launched by Node 24. Next's API checker is compatible here and keeps the
   // production build independent of that process-level behaviour.
-  experimental: { useTypeScriptCli: false },
+  // globalNotFound: the 404 page brings its own document, since the pages
+  // have one root layout per language (see app/global-not-found.tsx).
+  experimental: { useTypeScriptCli: false, globalNotFound: true },
 
   basePath,
   // Exposed to the client so raw href/src strings can be prefixed too —

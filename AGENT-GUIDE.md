@@ -35,7 +35,8 @@ server and no database; everything the site says is in the repository.
 ## Where the code lives
 
 ```
-app/                     routes; English at the root, German under app/de/ (same files, locale 'de')
+app/                     routes; English under app/(en)/, German under app/(de)/de/ (same files, locale 'de');
+                         each group has its own root layout so German pages are served as lang="de"
   page.tsx               overview with the tabs (?tab=projects|timeline|stack|about|contact)
   projects/[slug]/       one page per public repo
   timeline/[id]/         one page per timeline entry
@@ -129,7 +130,7 @@ Model it on `/deepvision/` (static content) or `/qlink/` (built from the timelin
    through `href('/path/')`.
 2. `lib/routes/<name>.tsx`: `<name>Metadata(locale)` with `alternates: pageAlternates('/<name>/', locale)`
    and the route component.
-3. `app/<name>/page.tsx` and `app/de/<name>/page.tsx`, three lines each (copy from `app/deepvision/`).
+3. `app/(en)/<name>/page.tsx` and `app/(de)/de/<name>/page.tsx`, three lines each (copy from `app/(en)/deepvision/`).
 4. `app/sitemap.ts`: add `{ path: '/<name>/', … }`.
 5. Strings: short ones into `DE`, paragraphs as `LONG` keys with `en` and `de`.
 6. Styles in a new file at the end of `app/styles/` (and its `@import` at the end of

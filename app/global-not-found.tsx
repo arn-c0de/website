@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { asset } from '@/lib/basePath'
+import { RootDocument, rootMetadata, rootViewport } from '@/lib/rootLayout'
 
 /**
  * GitHub Pages serves this for every path under the site that is not a file,
@@ -9,8 +10,15 @@ import { asset } from '@/lib/basePath'
  * Deliberately static markup — no AppShell, no repository data, nothing to
  * fetch. The tab links are the same query strings the app itself uses. One
  * page serves both languages, so it says it in both.
+ *
+ * A global-not-found rather than a not-found: the pages have two root
+ * layouts, one per language, so there is no single layout to render this in
+ * and it brings its own document.
  */
+export const viewport = rootViewport
+
 export const metadata: Metadata = {
+  metadataBase: rootMetadata.metadataBase,
   title: 'Not found — arn-c0de',
   robots: { index: false, follow: true },
 }
@@ -28,6 +36,7 @@ export default function NotFound() {
   const home = asset('/')
 
   return (
+    <RootDocument lang="en">
     <main className="main">
       <div className="pane">
         <div className="pane__head">
@@ -56,5 +65,6 @@ export default function NotFound() {
         </div>
       </div>
     </main>
+    </RootDocument>
   )
 }

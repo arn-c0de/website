@@ -1,5 +1,9 @@
+/**
+ * Shared by the two root layouts and the 404 page: metadata, the content
+ * security policy and the document itself.
+ */
 import type { Metadata, Viewport } from 'next'
-import { BASE_PATH, OG_IMAGE, SITE_URL, asset } from '@/lib/basePath'
+import { OG_IMAGE, SITE_URL, asset } from '@/lib/basePath'
 import { FEED_PATH } from '@/lib/feed'
 import { fraunces, manrope } from '@/lib/fonts'
 import { pageProjects, projectHref } from '@/lib/projectPages'
@@ -9,12 +13,12 @@ import type { VideoData } from '@/lib/youtube-feed'
 import '@fontsource-variable/manrope'
 import '@fontsource-variable/jetbrains-mono'
 import '@fontsource-variable/fraunces'
-import './globals.css'
+import '@/app/globals.css'
 
 const DESCRIPTION =
   'Open-source projects by arn-c0de: web apps and backends, embedded firmware, local LLM and RAG systems, game AI, network security tooling and Android apps.'
 
-export const metadata: Metadata = {
+export const rootMetadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: 'arn-c0de (arn-code) — project console',
   description: DESCRIPTION,
@@ -48,7 +52,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 }
 
-export const viewport: Viewport = {
+export const rootViewport: Viewport = {
   themeColor: [
     { media: '(prefers-color-scheme: light)', color: '#f6f5f1' },
     { media: '(prefers-color-scheme: dark)', color: '#0e0f11' },
@@ -95,14 +99,8 @@ const CSP = [
 /**
  * Applies the stored theme before first paint. Without this the app flashes
  * the system theme for a frame when the visitor has picked the other one.
- * Also marks the German pages (/de/…) as German before anything renders —
- * the one root layout cannot know the path when it is prerendered.
  */
 const themeBootstrap = `
-try {
-  var p = location.pathname.slice(${JSON.stringify(BASE_PATH)}.length);
-  if (p === '/de' || p.indexOf('/de/') === 0) document.documentElement.lang = 'de';
-} catch (e) {}
 try {
   var t = localStorage.getItem('theme');
   if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
@@ -145,9 +143,16 @@ const videoJsonLd = (videoData as VideoData).videos.map((v) => ({
   author: { '@type': 'Person', name: 'arn-c0de', url: `${SITE_URL}/` },
 }))
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+/**
+ * The document every page sits in. There are two root layouts, one per
+ * language (app/(en)/layout.tsx and app/(de)/layout.tsx), so that a German
+ * page is served as `<html lang="de">` in its markup rather than being
+ * relabelled by a script: crawlers and readers without JavaScript see the
+ * right language. Everything the two share lives here.
+ */
+export function RootDocument({ lang, children }: { lang: 'en' | 'de'; children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${manrope.variable} ${fraunces.variable}`} suppressHydrationWarning>
+    <html lang={lang} className={`${manrope.variable} ${fraunces.variable}`} suppressHydrationWarning>
       <head>
         <meta httpEquiv="Content-Security-Policy" content={CSP} />
         <script dangerouslySetInnerHTML={{ __html: themeBootstrap }} />

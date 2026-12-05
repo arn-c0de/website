@@ -175,7 +175,7 @@ The timeline is also an Atom feed: `/feed.xml` in English and `/feed.de.xml` in 
 build time by `lib/feed.ts`. Only dated entries that are done or in progress go in — planned
 ones are not news yet — and the feed is dated by its newest entry rather than the build, so the
 daily rebuild does not look like an update to every reader. The timeline tab links the feed for
-the current language, and `app/layout.tsx` announces both so readers find them from the address.
+the current language, and `lib/rootLayout.tsx` announces both so readers find them from the address.
 QLink has a feed of its own with only its entries, `/qlink/feed.xml` and `/de/qlink/feed.xml`
 (`QLINK_FEED` in `lib/feed.ts`), linked and announced on the QLink page.
 
@@ -285,7 +285,7 @@ types, which is why the workflow is pinned to Node 24.
 ### The social preview
 
 `public/og.png` is the card a link to the site unfurls into, written by `node scripts/generate-og.mjs`
-and committed. Edit the script and rerun it to change the wording; `app/layout.tsx` points at the
+and committed. Edit the script and rerun it to change the wording; `lib/rootLayout.tsx` points at the
 file by absolute URL. The script screenshots a small HTML card with `playwright-core`, so the card
 uses the site's own fonts and dark palette; it needs a Chromium, either from
 `npx playwright install chromium` or named in `CHROMIUM_PATH`. It is a plain file in `public/` rather than an `app/opengraph-image.tsx`
@@ -404,7 +404,7 @@ No cookies, no tracking, no analytics, no external fonts. The only automatic out
 to `api.github.com`; opening a project additionally fetches that repository's readme. The chosen
 theme and language are stored locally in the browser and are removed with site data.
 
-A content security policy in `app/layout.tsx` makes the browser enforce that rather than take the
+A content security policy in `lib/rootLayout.tsx` makes the browser enforce that rather than take the
 claim on trust: `connect-src` allows nothing but this origin and `api.github.com`, and `img-src`
 nothing but this origin, `data:` and where GitHub serves readme images from. `media-src` is this
 origin only, and `frame-src` allows only `youtube-nocookie.com`, which the timeline embeds after a
