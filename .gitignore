@@ -19,3 +19,7 @@ data/docs/
 
 # Drawn by scripts/generate-og.mjs --posts during the deploy.
 public/og/posts/
+
+# Smaller copies of the timeline pictures, written by
+# scripts/generate-image-variants.mjs during the deploy.
+public/timeline/w/

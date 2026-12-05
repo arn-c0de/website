@@ -13,6 +13,7 @@ import {
   type TimelineYouTube,
 } from '@/timeline.config'
 import { asset } from '@/lib/basePath'
+import { FIGURE_SIZES, responsive } from '@/lib/images'
 import { FEED_PATH } from '@/lib/feed'
 import { useI18n, type Locale } from '@/lib/i18n'
 import type { Project } from '@/lib/types'
@@ -444,11 +445,14 @@ export function Figure({
   locale,
   slot,
   onZoom,
+  sizes = FIGURE_SIZES,
 }: {
   image: TimelineImage
   locale: Locale
   slot: string
   onZoom: (image: TimelineImage) => void
+  /** How wide the picture is shown, for the browser's pick of a smaller copy. */
+  sizes?: string
 }) {
   const { t } = useI18n()
   const alt = pick(image.alt, locale)
@@ -456,7 +460,7 @@ export function Figure({
   return (
     <figure className={slotClass(slot)} data-fit={image.fit ?? 'cover'}>
       <button type="button" className="tl-figure__zoom" onClick={() => onZoom(image)} aria-label={t('Enlarge image: {alt}', { alt })}>
-        <img src={asset(image.src)} alt={alt} loading="lazy" decoding="async" />
+        <img {...responsive(image.src, sizes)} alt={alt} loading="lazy" decoding="async" />
       </button>
       {caption && <figcaption>{caption}</figcaption>}
     </figure>
@@ -490,7 +494,7 @@ export function YouTubeFigure({ video, locale, slot }: { video: TimelineYouTube;
   const label = (
     <>
       <span className="sr-only">{restricted ? t('Watch on YouTube:') : t('Play video:')}</span>
-      {video.poster && <img src={asset(video.poster)} alt="" loading="lazy" decoding="async" />}
+      {video.poster && <img {...responsive(video.poster, FIGURE_SIZES)} alt="" loading="lazy" decoding="async" />}
       {restricted && <span className="tl-video__age">18+</span>}
       <span className="tl-video__play" aria-hidden>
         <PlayIcon />
@@ -515,7 +519,7 @@ export function YouTubeFigure({ video, locale, slot }: { video: TimelineYouTube;
           />
         ) : veiled ? (
           <div className="tl-video__facade tl-video__veil">
-            <img src={asset(video.poster!)} alt="" loading="lazy" decoding="async" data-sensitive />
+            <img {...responsive(video.poster!, FIGURE_SIZES)} alt="" loading="lazy" decoding="async" data-sensitive />
             <span className="tl-video__age">18+</span>
             <span className="tl-video__veil-text">
               <strong>{pick(restricted!, locale)}</strong>

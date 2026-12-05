@@ -1,0 +1,73 @@
+/**
+ * Writes smaller copies of the timeline pictures, so a phone or a card does
+ * not download the 1200 px original for a 300 px slot.
+ *
+ *   node scripts/generate-image-variants.mjs
+ *
+ * For every picture under public/timeline/ it writes a WebP per width in
+ * WIDTHS to public/timeline/w/<width>/… (only widths clearly below the
+ * original's) and lists them in data/image-variants.json, which is what
+ * `lib/images.ts` turns into `srcset`. Neither the copies nor a filled list
+ * are committed: the deploy runs this after the channel's thumbnails are
+ * fetched and before the build. Without a run the list is empty and every
+ * picture is served as it is, so nothing depends on it.
+ *
+ * sharp comes in as a Next dependency; nothing extra needs installing.
+ */
+import sharp from 'sharp'
+import { existsSync, mkdirSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
+import { dirname, join, relative } from 'node:path'
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..')
+const srcDir = join(root, 'public', 'timeline')
+const outDir = join(srcDir, 'w')
+
+/** 480 for cards and thumbnails, 800 for a full-width picture on a phone. */
+const WIDTHS = [480, 800]
+/** A copy barely smaller than the original saves nothing worth a file. */
+const MIN_GAIN = 1.2
+
+function pictures(dir) {
+  return readdirSync(dir, { withFileTypes: true }).flatMap((item) => {
+    const path = join(dir, item.name)
+    if (item.isDirectory()) return path === outDir ? [] : pictures(path)
+    return /\.(webp|jpe?g|png)$/i.test(item.name) ? [path] : []
+  })
+}
+
+const manifest = {}
+const wanted = new Set()
+let written = 0
+
+for (const file of pictures(srcDir).sort()) {
+  const rel = relative(srcDir, file).split('\\').join('/')
+  const { width, height } = await sharp(file).metadata()
+  if (!width || !height) continue
+  const widths = WIDTHS.filter((w) => width >= w * MIN_GAIN)
+  if (widths.length === 0) continue
+  for (const w of widths) {
+    const target = join(outDir, String(w), rel.replace(/\.[^.]+$/, '.webp'))
+    wanted.add(target)
+    // Skipped when the copy is newer than its source, so a second run is quick.
+    if (existsSync(target) && statSync(target).mtimeMs >= statSync(file).mtimeMs) continue
+    mkdirSync(dirname(target), { recursive: true })
+    await sharp(file).resize({ width: w }).webp({ quality: 78, effort: 5 }).toFile(target)
+    written++
+  }
+  manifest[`/timeline/${rel}`] = { w: width, h: height, v: widths }
+}
+
+// A removed or renamed source takes its copies with it.
+function prune(dir) {
+  if (!existsSync(dir)) return
+  for (const item of readdirSync(dir, { withFileTypes: true })) {
+    const path = join(dir, item.name)
+    if (item.isDirectory()) prune(path)
+    else if (!wanted.has(path)) rmSync(path)
+  }
+}
+prune(outDir)
+
+writeFileSync(join(root, 'data', 'image-variants.json'), `${JSON.stringify(manifest, null, 2)}\n`)
+console.log(`${Object.keys(manifest).length} picture(s) with smaller copies, ${written} file(s) written`)

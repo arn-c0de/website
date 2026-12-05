@@ -1,0 +1,35 @@
+import variantData from '@/data/image-variants.json'
+import { asset } from './basePath'
+
+/** Per picture: its own size and the widths a smaller copy exists in. */
+export type ImageVariants = Record<string, { w: number; h: number; v: number[] }>
+
+/** Site-relative path of a picture's smaller copy, as scripts/generate-image-variants.mjs writes it. */
+export function variantPath(src: string, width: number): string {
+  return src.replace(/^\/timeline\//, `/timeline/w/${width}/`).replace(/\.[^.]+$/, '.webp')
+}
+
+/**
+ * What an <img> needs to let the browser pick a smaller copy: `sizes` says
+ * how wide the slot is, the browser does the rest. A picture without copies
+ * (none generated, or already small) gets its plain `src` and nothing else.
+ */
+export function responsive(
+  src: string,
+  sizes: string,
+  variants: ImageVariants = variantData as ImageVariants,
+): { src: string; srcSet?: string; sizes?: string } {
+  const known = variants[src]
+  if (!known || known.v.length === 0) return { src: asset(src) }
+  const srcSet = [...known.v.map((w) => `${asset(variantPath(src, w))} ${w}w`), `${asset(src)} ${known.w}w`].join(', ')
+  return { src: asset(src), srcSet, sizes }
+}
+
+/** A post card: a third of the page on a desktop, a thumbnail beside the text on a phone. */
+export const CARD_SIZES = '(max-width: 860px) 132px, 360px'
+/** A picture inside a timeline card: full width on a phone, about half the page otherwise. */
+export const FIGURE_SIZES = '(max-width: 760px) 100vw, 560px'
+/** A picture on a post's own page. */
+export const POST_SIZES = '(max-width: 760px) 100vw, 1100px'
+/** The small still beside an entry in a list. */
+export const THUMB_SIZES = '96px'

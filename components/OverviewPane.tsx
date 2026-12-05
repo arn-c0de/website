@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { asset } from '@/lib/basePath'
+import { CARD_SIZES, responsive } from '@/lib/images'
 import RelativeTime from '@/components/RelativeTime'
 import { commitDays, commitWeeks } from '@/lib/commits'
 import { sortProjects } from '@/lib/github'
@@ -237,7 +238,7 @@ export default function OverviewPane({
                     {entry.media?.some((m) => 'youtube' in m && ageRestriction(m)) && (
                       <span className="tl-video__age">18+</span>
                     )}
-                    {visual && <img src={asset(visual.src)} alt="" loading="lazy" decoding="async" data-sensitive={visual.sensitive || undefined} />}
+                    {visual && <img {...responsive(visual.src, CARD_SIZES)} alt="" loading="lazy" decoding="async" data-sensitive={visual.sensitive || undefined} />}
                     <span className="latest__badge" data-video={video}>
                       {video ? <PlayIcon /> : <TimelineIcon />}
                     </span>

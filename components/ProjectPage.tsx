@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useState } from 'react'
-import { asset } from '@/lib/basePath'
+import { THUMB_SIZES, responsive } from '@/lib/images'
 import { formatMonth, languageHue } from '@/lib/format'
 import RelativeTime from '@/components/RelativeTime'
 import { loadProjects, snapshotProjects } from '@/lib/github'
@@ -263,7 +263,7 @@ function Content({
                         <a className="pp-entry" href={`${home}?tab=timeline#tl-${entry.id}`}>
                           <span className="pp-entry__media" data-empty={!visual}>
                             {visual ? (
-                              <img src={asset(visual.src)} alt="" loading="lazy" decoding="async" data-sensitive={visual.sensitive || undefined} />
+                              <img {...responsive(visual.src, THUMB_SIZES)} alt="" loading="lazy" decoding="async" data-sensitive={visual.sensitive || undefined} />
                             ) : video ? (
                               <PlayIcon />
                             ) : (

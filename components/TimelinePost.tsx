@@ -1,7 +1,7 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import { asset } from '@/lib/basePath'
+import { POST_SIZES } from '@/lib/images'
 import { snapshotProjects } from '@/lib/github'
 import { I18nProvider, useI18n, type Locale } from '@/lib/i18n'
 import { hasLinkablePage, projectHref } from '@/lib/projectPages'
@@ -66,7 +66,7 @@ function Content({ id }: { id: string }) {
   const figure = (item: TimelineMedia, slot: string) => {
     if ('youtube' in item) return <YouTubeFigure key={slot} video={item} locale={locale} slot={slot} />
     if ('video' in item) return <VideoFigure key={slot} video={item} locale={locale} slot={slot} />
-    return <Figure key={slot} image={item} locale={locale} slot={slot} onZoom={setZoomed} />
+    return <Figure key={slot} image={item} locale={locale} slot={slot} onZoom={setZoomed} sizes={POST_SIZES} />
   }
 
   return (

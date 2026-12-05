@@ -2,6 +2,7 @@
 
 import { useMemo } from 'react'
 import { asset } from '@/lib/basePath'
+import { CARD_SIZES, responsive } from '@/lib/images'
 import { QLINK_FEED } from '@/lib/feed'
 import { snapshotProjects } from '@/lib/github'
 import { I18nProvider, useI18n, type Locale } from '@/lib/i18n'
@@ -146,7 +147,7 @@ function Content() {
                       {adult && <span className="tl-video__age">18+</span>}
                       {visual && (
                         <img
-                          src={asset(visual.src)}
+                          {...responsive(visual.src, CARD_SIZES)}
                           alt=""
                           loading="lazy"
                           decoding="async"

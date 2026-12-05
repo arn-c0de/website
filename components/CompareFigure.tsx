@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { asset } from '@/lib/basePath'
+import { POST_SIZES, responsive } from '@/lib/images'
 import { useI18n, type Locale } from '@/lib/i18n'
 import { pick } from '@/lib/timeline'
 import type { TimelineImage } from '@/timeline.config'
@@ -27,10 +27,10 @@ export default function CompareFigure({
   return (
     <figure className="compare" style={{ '--split': `${split}%` } as React.CSSProperties}>
       <div className="compare__frame">
-        <img className="compare__img" src={asset(after.src)} alt={pick(after.alt, locale)} loading="lazy" decoding="async" />
+        <img className="compare__img" {...responsive(after.src, POST_SIZES)} alt={pick(after.alt, locale)} loading="lazy" decoding="async" />
         <img
           className="compare__img compare__img--before"
-          src={asset(before.src)}
+          {...responsive(before.src, POST_SIZES)}
           alt={pick(before.alt, locale)}
           loading="lazy"
           decoding="async"

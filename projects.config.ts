@@ -154,6 +154,8 @@ const config: SiteConfig = {
         'GPS satellite tracker firmware for ESP32 with a 4-inch TFT: sky view, signal strength per satellite, fix data and the raw NMEA stream from a u-blox NEO-6M.',
     },
     'AD8232-EMG': { category: 'Embedded' },
+    // No topics on GitHub; without any it is hard to find through the filters.
+    'SanDisk-rescue-SDSSDE30': { topics: ['sandisk', 'ssd', 'usb', 'firmware', 'linux'] },
     'Nova.AiLab': {
       title: 'Nova AI Lab',
       description:
