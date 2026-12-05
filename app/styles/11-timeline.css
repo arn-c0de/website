@@ -438,6 +438,14 @@
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
 }
 
+/* With its size known the box has the picture's shape before it loads;
+   the smaller copy fills it (set inline) until the original covers it. */
+.lightbox__figure img[width] {
+  width: min(var(--w), calc(100vw - 48px), calc((100dvh - 140px) * var(--ratio)));
+  height: auto;
+  background: center / contain no-repeat;
+}
+
 .lightbox__figure figcaption {
   font-size: 14px;
   color: #d6dbe5;

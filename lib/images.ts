@@ -25,6 +25,21 @@ export function responsive(
   return { src: asset(src), srcSet, sizes }
 }
 
+/** A picture's own width and height, when known, so its box has its shape before it loads. */
+export function intrinsicSize(
+  src: string,
+  variants: ImageVariants = variantData as ImageVariants,
+): { width: number; height: number } | undefined {
+  const known = variants[src]
+  return known ? { width: known.w, height: known.h } : undefined
+}
+
+/** Site-relative path of a picture's largest smaller copy, or undefined when it has none. */
+export function largestVariant(src: string, variants: ImageVariants = variantData as ImageVariants): string | undefined {
+  const widths = variants[src]?.v ?? []
+  return widths.length ? variantPath(src, Math.max(...widths)) : undefined
+}
+
 /** Where scripts/generate-image-variants.mjs puts the blurred stand-ins, as data URLs by picture. */
 export const PLACEHOLDERS_PATH = '/timeline/w/placeholders.json'
 

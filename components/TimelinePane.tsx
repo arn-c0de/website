@@ -14,7 +14,7 @@ import {
   type TimelineYouTube,
 } from '@/timeline.config'
 import { asset } from '@/lib/basePath'
-import { FIGURE_SIZES, responsive } from '@/lib/images'
+import { FIGURE_SIZES, intrinsicSize, largestVariant, responsive } from '@/lib/images'
 import { usePlaceholder } from '@/lib/usePlaceholder'
 import { reviewPath, reviewYears } from '@/lib/review'
 import { useTimelineTarget } from '@/lib/timelineTarget'
@@ -778,8 +778,21 @@ export function Lightbox({
     }
   }, [])
 
+  // The pictures either side are fetched ahead, so paging shows them at once.
+  useEffect(() => {
+    if (!paged) return
+    for (const by of [1, -1]) {
+      const next = images[(index + by + images.length) % images.length]
+      new Image().src = asset(next.src)
+    }
+  }, [paged, index, images])
+
   const alt = pick(image.alt, locale)
   const caption = pick(image.caption, locale)
+  // The box takes the picture's shape at once, and shows the smaller copy
+  // the page most likely has already, until the original has arrived.
+  const size = intrinsicSize(image.src)
+  const preview = largestVariant(image.src)
   // Portalled to <body>: the pane is animated, and a transformed ancestor
   // would pin a position: fixed overlay to the pane instead of the window.
   return createPortal(
@@ -829,7 +842,21 @@ export function Lightbox({
       )}
       <figure className="lightbox__figure" onClick={(e) => e.stopPropagation()}>
         {/* Keyed by the picture, so the next one does not show the last one's pixels while it loads. */}
-        <img key={image.src} src={asset(image.src)} alt={alt} />
+        <img
+          key={image.src}
+          src={asset(image.src)}
+          alt={alt}
+          {...size}
+          style={
+            size
+              ? ({
+                  '--w': `${size.width}px`,
+                  '--ratio': size.width / size.height,
+                  ...(preview && { backgroundImage: `url(${asset(preview)})` }),
+                } as React.CSSProperties)
+              : undefined
+          }
+        />
         {(caption || alt || paged) && (
           <figcaption>
             {paged && (
