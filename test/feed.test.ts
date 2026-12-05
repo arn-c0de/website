@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import type { TimelineEntry } from '../timeline.config.ts'
-import { QLINK_FEED, buildAtomFeed, escapeXml, feedDate, feedEntries } from '../lib/feed.ts'
+import { QLINK_FEED, buildAtomFeed, tagFeed, escapeXml, feedDate, feedEntries } from '../lib/feed.ts'
 
 const entry = (id: string, status: TimelineEntry['status'], date?: string): TimelineEntry => ({
   id,
@@ -58,4 +58,10 @@ test("a post's picture goes in as an enclosure, an 18+ still never", () => {
     /<link rel="enclosure" type="image\/webp" href="https:\/\/x\.test\/timeline\/p\.webp"\/>/,
   )
   assert.doesNotMatch(buildAtomFeed([entry('q', 'done', '2026-05-02')], 'en', 'https://x.test'), /enclosure/)
+})
+
+test('a tag feed lives at its tag page', () => {
+  const xml = buildAtomFeed([entry('q', 'done', '2026-05-02')], 'en', 'https://x.test', 30, tagFeed('esp32'))
+  assert.match(xml, /<id>https:\/\/x\.test\/timeline\/tag\/esp32\/feed\.xml<\/id>/)
+  assert.match(xml, /<link rel="alternate" type="text\/html" href="https:\/\/x\.test\/timeline\/tag\/esp32\/"\/>/)
 })

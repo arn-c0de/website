@@ -1,9 +1,12 @@
 'use client'
 
 import { useMemo } from 'react'
+import { asset } from '@/lib/basePath'
+import { tagFeed } from '@/lib/feed'
 import { snapshotProjects } from '@/lib/github'
 import { I18nProvider, useI18n, type Locale } from '@/lib/i18n'
 import { allTimelineEntries, entriesWithTag, tagPages, tagPath } from '@/lib/timeline'
+import { FeedIcon } from './Icons'
 import PageChrome, { CopyPageLink } from './PageChrome'
 import PostCard from './PostCard'
 
@@ -20,7 +23,7 @@ export default function TimelineTagPage({ tag, locale }: { tag: string; locale: 
 }
 
 function Content({ tag }: { tag: string }) {
-  const { t, labels, href } = useI18n()
+  const { t, locale, labels, href } = useI18n()
   const all = useMemo(() => allTimelineEntries(snapshotProjects()), [])
   const posts = useMemo(() => entriesWithTag(all, tag), [all, tag])
   const others = useMemo(() => tagPages(all).filter((p) => p.tag !== tag), [all, tag])
@@ -35,6 +38,10 @@ function Content({ tag }: { tag: string }) {
             {t(posts.length === 1 ? '{n} post' : '{n} posts', { n: posts.length })}
           </p>
           <div className="pp-actions">
+            <a className="btn" href={asset(tagFeed(tag).path[locale])} type="application/atom+xml">
+              <FeedIcon />
+              {t('Follow as a feed')}
+            </a>
             <CopyPageLink />
           </div>
         </header>

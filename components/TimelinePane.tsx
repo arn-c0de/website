@@ -96,6 +96,11 @@ export default function TimelinePane({
   }, [scoped])
   const videoCount = useMemo(() => scoped.filter(hasVideo).length, [scoped])
   const narrowed = project !== 'all' || year !== 'all'
+  const lastVisit = useLastVisit()
+  const newCount = useMemo(
+    () => all.filter((e) => e.status !== 'planned' && isNewSince(e.date, lastVisit)).length,
+    [all, lastVisit],
+  )
 
   // The filters live in the address too, so a filtered view can be shared.
   // Read once after mount (the prerendered HTML has no query string), then
@@ -131,6 +136,14 @@ export default function TimelinePane({
           <a className="tl-feed" href={asset(FEED_PATH[locale])} type="application/atom+xml">
             {t('Follow it as a feed')}
           </a>
+          {newCount > 0 && (
+            <>
+              {' '}
+              <span className="new-badge new-badge--text">
+                {newCount === 1 ? t('1 new since your last visit') : t('{n} new since your last visit', { n: newCount })}
+              </span>
+            </>
+          )}
         </p>
       </div>
 

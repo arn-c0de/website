@@ -35,8 +35,22 @@ export interface FeedSpec {
   path: Record<Locale, string>
   /** The page the feed follows, relative to the site root (English). */
   page: string
-  /** Only entries of this repository go in. */
+  /** Only entries of this repository go in; empty when the caller picks the entries. */
   project: string
+}
+
+/** One tag's posts, at its page's address: /timeline/tag/<tag>/feed.xml. */
+export function tagFeed(tag: string): FeedSpec {
+  return {
+    title: { en: `arn-c0de — #${tag}`, de: `arn-c0de — #${tag}` },
+    subtitle: {
+      en: `Posts tagged ${tag} from the arn-c0de timeline.`,
+      de: `Beiträge mit dem Schlagwort ${tag} aus dem arn-c0de-Zeitstrahl.`,
+    },
+    path: { en: `/timeline/tag/${tag}/feed.xml`, de: `/de/timeline/tag/${tag}/feed.xml` },
+    page: `/timeline/tag/${tag}/`,
+    project: '',
+  }
 }
 
 /** QLink only: for those who follow the engine and nothing else. */

@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import TimelineTagPage from '@/components/TimelineTagPage'
 import { OG_IMAGE, SITE_URL } from '@/lib/basePath'
 import { snapshotProjects } from '@/lib/github'
+import { tagFeed } from '@/lib/feed'
 import type { Locale } from '@/lib/i18n'
 import { localePath, pageAlternates } from '@/lib/localeRoutes'
 import { allTimelineEntries, entriesWithTag, entryPath, pick, tagPages, tagPath } from '@/lib/timeline'
@@ -34,7 +35,9 @@ export function tagMetadata(tag: string, locale: Locale): Metadata {
   return {
     title,
     description,
-    alternates: pageAlternates(path, locale),
+    alternates: pageAlternates(path, locale, [
+      { url: `${SITE_URL}${tagFeed(tag).path[locale]}`, title: tagFeed(tag).title[locale] },
+    ]),
     openGraph: {
       title,
       description,

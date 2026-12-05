@@ -317,3 +317,12 @@
 .post__related .pp-label {
   margin-bottom: 14px;
 }
+
+/* As a sentence ("3 new since your last visit") the badge drops the capitals. */
+.new-badge--text {
+  margin-left: 4px;
+  font-family: inherit;
+  font-size: 12px;
+  letter-spacing: 0;
+  text-transform: none;
+}
