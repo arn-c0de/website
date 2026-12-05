@@ -195,11 +195,14 @@ same project counts two, each shared tag one, and the older/newer neighbours are
 they are linked right below.
 
 Posts that continue one another form a series (`series` in `timeline.config.ts`): each post's
-page says which part it is and links the others in order (`seriesOf()` in `lib/timeline.ts`).
+page says which part it is and links the others in order (`seriesOf()` in `lib/timeline.ts`). In the
+timeline tab a card names its series, and the series filter (`&series=<key>` in the address) shows
+only its posts.
 
 A year with three or more posts gets a review at `/review/<year>/`: figures, posts per month,
 the projects and topics of the year and every post in order, all counted at build time
-(`lib/review.ts`, `components/YearReviewPage.tsx`). The timeline tab links the newest one.
+(`lib/review.ts`, `components/YearReviewPage.tsx`). The timeline tab links the newest one. Each
+review has a link-preview card of its own, drawn at deploy with the post cards.
 
 Timeline pictures are served in the size the slot needs: the deploy writes 480 and 800 px copies
 (`scripts/generate-image-variants.mjs`) and `lib/images.ts` lists them in `srcset`. Post and

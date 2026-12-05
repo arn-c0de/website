@@ -936,3 +936,38 @@ a.tl-year__label:focus-visible {
   border-color: var(--accent);
   color: var(--accent);
 }
+
+/* A card whose post is part of a series: the name narrows the timeline to it. */
+.tl-series {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin: 10px 0 0;
+  font-size: var(--fs-sm);
+}
+
+.tl-series__name {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 650;
+  color: var(--text-muted);
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.tl-series__name:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+
+.tl-series__n {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--text-faint);
+}

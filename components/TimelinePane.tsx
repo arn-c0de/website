@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import {
   plannedNote,
+  series as seriesList,
   type Localized,
   type TimelineEntry,
   type TimelineImage,
@@ -30,6 +31,7 @@ import {
   formatTimelineDate,
   hasVideo,
   pick,
+  seriesOf,
   sortTimeline,
   tagPages,
   tagPath,
@@ -60,6 +62,7 @@ export default function TimelinePane({
   const [filter, setFilter] = useState<TimelineStatus | 'all' | 'video'>('all')
   const [project, setProject] = useState('all')
   const [year, setYear] = useState('all')
+  const [series, setSeries] = useState('all')
   const [zoomed, setZoomed] = useState<TimelineImage | null>(null)
 
   // Hand-written entries plus the channel's videos, fetched at build time.
@@ -67,6 +70,19 @@ export default function TimelinePane({
   const sorted = useMemo(() => sortTimeline(all), [all])
   // The most used tags, each a way to its page.
   const topics = useMemo(() => tagPages(all).slice(0, 14), [all])
+  // Which part of which series each post is; a series counts from two posts on.
+  const parts = useMemo(() => {
+    const map = new Map<string, { key: string; title: Localized; n: number; total: number }>()
+    for (const e of all) {
+      const found = seriesOf(all, e)
+      if (found) map.set(e.id, { key: found.key, title: found.title, n: found.index + 1, total: found.parts.length })
+    }
+    return map
+  }, [all])
+  const seriesOptions = useMemo(
+    () => Object.keys(seriesList).filter((key) => [...parts.values()].some((p) => p.key === key)),
+    [parts],
+  )
   // Years with a review page, newest first.
   const reviews = useMemo(() => reviewYears(all), [all])
   const known = useMemo(() => new Set(projects.map((p) => p.name)), [projects])
@@ -89,9 +105,12 @@ export default function TimelinePane({
   const scoped = useMemo(
     () =>
       sorted.filter(
-        (e) => (project === 'all' || e.project === project) && (year === 'all' || e.date?.startsWith(year)),
+        (e) =>
+          (project === 'all' || e.project === project) &&
+          (year === 'all' || e.date?.startsWith(year)) &&
+          (series === 'all' || parts.get(e.id)?.key === series),
       ),
-    [sorted, project, year],
+    [sorted, project, year, series, parts],
   )
   const counts = useMemo(() => {
     const c: Record<TimelineStatus, number> = { planned: 0, now: 0, done: 0 }
@@ -99,7 +118,7 @@ export default function TimelinePane({
     return c
   }, [scoped])
   const videoCount = useMemo(() => scoped.filter(hasVideo).length, [scoped])
-  const narrowed = project !== 'all' || year !== 'all'
+  const narrowed = project !== 'all' || year !== 'all' || series !== 'all'
   const lastVisit = useLastVisit()
   const newCount = useMemo(
     () => all.filter((e) => e.status !== 'planned' && isNewSince(e.date, lastVisit)).length,
@@ -113,18 +132,19 @@ export default function TimelinePane({
   const [restored, setRestored] = useState(false)
   useEffect(() => {
     if (restored) return
-    const f = readFilters(location.search, projectOptions.map((p) => p.name), years)
+    const f = readFilters(location.search, projectOptions.map((p) => p.name), years, seriesOptions)
     setProject(f.project)
     setYear(f.year)
+    setSeries(f.series)
     setFilter(f.status)
     setRestored(true)
-  }, [restored, projectOptions, years])
+  }, [restored, projectOptions, years, seriesOptions])
   useEffect(() => {
     if (!restored) return
-    const search = writeFilters(location.search, { project, year, status: filter })
+    const search = writeFilters(location.search, { project, year, status: filter, series })
     const next = `${location.pathname}${search}${location.hash}`
     if (next !== `${location.pathname}${location.search}${location.hash}`) history.replaceState(history.state, '', next)
-  }, [restored, project, year, filter])
+  }, [restored, project, year, filter, series])
 
   const visible = filter === 'video' ? scoped.filter(hasVideo) : scoped
   const groups = ORDER.filter((s) => filter === 'all' || filter === 'video' || filter === s)
@@ -191,6 +211,21 @@ export default function TimelinePane({
               ))}
             </select>
           )}
+          {seriesOptions.length > 0 && (
+            <select
+              className="select"
+              value={series}
+              onChange={(e) => setSeries(e.target.value)}
+              aria-label={t('Filter by series')}
+            >
+              <option value="all">{t('All series')}</option>
+              {seriesOptions.map((key) => (
+                <option key={key} value={key}>
+                  {pick(seriesList[key].title, locale)}
+                </option>
+              ))}
+            </select>
+          )}
           {narrowed && (
             <button
               type="button"
@@ -198,6 +233,7 @@ export default function TimelinePane({
               onClick={() => {
                 setProject('all')
                 setYear('all')
+                setSeries('all')
               }}
             >
               <CloseIcon />
@@ -300,6 +336,8 @@ export default function TimelinePane({
                   canOpen={!!entry.project && known.has(entry.project)}
                   icon={entry.project ? (icons.get(entry.project)?.icon ?? null) : null}
                   iconDark={entry.project ? icons.get(entry.project)?.iconDark : undefined}
+                  part={parts.get(entry.id)}
+                  onSeries={setSeries}
                   onOpenProject={onOpenProject}
                   onZoom={setZoomed}
                 />,
@@ -321,6 +359,8 @@ function Entry({
   canOpen,
   icon,
   iconDark,
+  part,
+  onSeries,
   onOpenProject,
   onZoom,
 }: {
@@ -331,6 +371,10 @@ function Entry({
   /** The linked project's icon, shown before the title. */
   icon: string | null
   iconDark?: string
+  /** The series the entry is a part of, and which part. */
+  part?: { key: string; title: Localized; n: number; total: number }
+  /** Narrows the timeline to one series. */
+  onSeries: (key: string) => void
   onOpenProject: (name: string) => void
   onZoom: (image: TimelineImage) => void
 }) {
@@ -358,6 +402,14 @@ function Entry({
         {isNew && <span className="new-badge">{t('New')}</span>}
       </h3>
       {pick(entry.text, locale) && <p className="tl-text">{pick(entry.text, locale)}</p>}
+      {part && (
+        <p className="tl-series">
+          <button type="button" className="tl-series__name" onClick={() => onSeries(part.key)} title={t('Show only this series')}>
+            {t('Series')}: {pick(part.title, locale)}
+          </button>
+          <span className="tl-series__n">{t('Part {n} of {total}', { n: part.n, total: part.total })}</span>
+        </p>
+      )}
       {entry.help && <HelpWanted help={entry.help} locale={locale} />}
       {(entry.tags?.length || canOpen || entry.links?.length || entryHasPage(entry)) && (
         <div className="tl-foot">

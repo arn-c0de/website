@@ -1,3 +1,5 @@
+import { existsSync } from 'node:fs'
+import { join } from 'node:path'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import YearReviewPage from '@/components/YearReviewPage'
@@ -28,6 +30,14 @@ const COPY: Record<Locale, (year: string, posts: number, projects: number) => { 
   }),
 }
 
+/** The year's own card from scripts/generate-og.mjs when the deploy has drawn it, else the site's. */
+function reviewImage(year: string, locale: Locale, alt: string) {
+  const file = `review-${year}.${locale}.jpg`
+  return existsSync(join(process.cwd(), 'public', 'og', 'posts', file))
+    ? { ...OG_IMAGE, url: `${SITE_URL}/og/posts/${file}`, type: 'image/jpeg', alt }
+    : OG_IMAGE
+}
+
 function copy(year: string, locale: Locale) {
   const review = yearReview(entries(), snapshotProjects(), commitWeeks(), year)
   return { review, ...COPY[locale](year, review.posts.length, review.projects.length) }
@@ -37,6 +47,7 @@ export function reviewMetadata(year: string, locale: Locale): Metadata {
   if (!reviewYears(entries()).includes(year)) return {}
   const path = reviewPath(year)
   const { title, description } = copy(year, locale)
+  const image = reviewImage(year, locale, title)
   return {
     title,
     description,
@@ -48,9 +59,9 @@ export function reviewMetadata(year: string, locale: Locale): Metadata {
       siteName: 'arn-c0de',
       type: 'website',
       locale: locale === 'de' ? 'de_DE' : 'en_GB',
-      images: [OG_IMAGE],
+      images: [image],
     },
-    twitter: { card: 'summary_large_image', title, description, images: [OG_IMAGE] },
+    twitter: { card: 'summary_large_image', title, description, images: [image] },
   }
 }
 

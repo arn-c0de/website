@@ -31,6 +31,8 @@ import { dirname, join } from 'node:path'
 import { snapshotProjects } from '../lib/github.ts'
 import { pageProjects, projectSlug } from '../lib/projectPages.ts'
 import { PRIVATE_PROJECTS } from '../lib/privateProjects.ts'
+import { commitWeeks } from '../lib/commits.ts'
+import { reviewYears, yearReview } from '../lib/review.ts'
 import { allTimelineEntries, entryHasPage, entryVisual, formatTimelineDate, pick } from '../lib/timeline.ts'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
@@ -195,6 +197,56 @@ function projectHtml(project, path = `/projects/${projectSlug(project)}`) {
 </div></body></html>`
 }
 
+/**
+ * A year review's card: the year, its figures and the posts per month as
+ * bars. Drawn with the post cards at deploy, since it changes with every post.
+ */
+function reviewHtml(review, locale) {
+  const de = locale === 'de'
+  const figures = [
+    [review.posts.length, de ? 'Beiträge' : 'Posts'],
+    [review.projects.length, de ? 'Projekte' : 'Projects'],
+    [review.videos, 'Videos'],
+    [review.started.length, de ? 'Neue Repositories' : 'Repositories started'],
+  ].filter(([n]) => n > 0)
+  const peak = Math.max(1, ...review.months)
+  const month = (m) => new Date(Date.UTC(2000, m, 1)).toLocaleDateString(de ? 'de-DE' : 'en-GB', { month: 'narrow', timeZone: 'UTC' })
+  return /* html */ `<!doctype html>
+<html><head><meta charset="utf-8"><style>
+  @font-face { font-family: Manrope; font-weight: 200 800; src: url('${font('manrope', 'manrope-latin-wght-normal.woff2')}') format('woff2'); }
+  @font-face { font-family: Fraunces; font-weight: 100 900; src: url('${font('fraunces', 'fraunces-latin-wght-normal.woff2')}') format('woff2'); }
+  @font-face { font-family: JBM; font-weight: 100 800; src: url('${font('jetbrains-mono', 'jetbrains-mono-latin-wght-normal.woff2')}') format('woff2'); }
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1200px; height: 630px; overflow: hidden; font-family: Manrope, sans-serif; color: #ececec; background: #0e0f11; }
+  .card { height: 100%; padding: 60px 80px; display: flex; flex-direction: column; }
+  .by { display: flex; align-items: center; gap: 14px; font-size: 22px; font-weight: 700; color: #a5a8af; }
+  .by img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
+  .top { margin-top: 30px; display: flex; align-items: flex-end; justify-content: space-between; gap: 48px; }
+  h1 { font-family: Fraunces, Georgia, serif; font-size: 168px; line-height: 0.9; font-weight: 790; letter-spacing: -0.05em; }
+  .months { flex: 1; max-width: 560px; height: 170px; display: grid; grid-template-columns: repeat(12, 1fr); gap: 10px; align-items: end; }
+  .m { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 8px; height: 100%;
+    font-family: JBM, monospace; font-size: 17px; color: #878a91; }
+  .bar { width: 100%; min-height: 4px; border-radius: 5px 5px 0 0; background: #ec8a5c; }
+  .bar[data-empty] { background: #383b42; }
+  .figures { margin-top: 44px; display: flex; gap: 56px; }
+  .n { font-family: JBM, monospace; font-size: 60px; font-weight: 650; letter-spacing: -0.04em; line-height: 1; }
+  .k { margin-top: 8px; font-size: 22px; font-weight: 600; color: #a5a8af; }
+  .foot { margin-top: auto; display: flex; justify-content: flex-end; }
+  .url { font-size: 22px; font-weight: 650; color: #ec8a5c; }
+</style></head>
+<body><div class="card">
+  <div class="by"><img src="${avatar}" alt="">arn-c0de · ${de ? 'Jahresrückblick' : 'Year in review'}</div>
+  <div class="top">
+    <h1>${escapeHtml(review.year)}</h1>
+    <div class="months">${review.months
+      .map((n, m) => `<div class="m"><div class="bar" ${n ? '' : 'data-empty'} style="height:${(n / peak) * 100}%"></div>${month(m)}</div>`)
+      .join('')}</div>
+  </div>
+  <div class="figures">${figures.map(([n, k]) => `<div><div class="n">${n}</div><div class="k">${escapeHtml(k)}</div></div>`).join('')}</div>
+  <div class="foot"><div class="url">arn-c0de.de${de ? '/de' : ''}/review/${escapeHtml(review.year)}</div></div>
+</div></body></html>`
+}
+
 const onlyPosts = process.argv.includes('--posts')
 
 const browser = await chromium.launch(
@@ -237,6 +289,17 @@ try {
     }
   }
   console.log(`public/og/posts/: ${posts.length * 2} post cards written`)
+
+  // One card per year review, next to the post cards: review-<year>.<locale>.jpg.
+  const entries = allTimelineEntries(all)
+  const years = reviewYears(entries)
+  for (const year of years) {
+    const review = yearReview(entries, all, commitWeeks(), year)
+    for (const locale of ['en', 'de']) {
+      await draw(reviewHtml(review, locale), join(dir, 'posts', `review-${year}.${locale}.jpg`))
+    }
+  }
+  console.log(`public/og/posts/: ${years.length * 2} year review cards written`)
 } finally {
   await browser.close()
 }
