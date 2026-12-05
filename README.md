@@ -97,7 +97,7 @@ that are easy to break:
   ends.
 
 `prefers-reduced-motion` or no `startViewTransition` and the state simply changes; the CSS
-entrance in `globals.css` carries it. The theme wipe uses the same API and marks itself with
+entrance in `app/styles/` carries it. The theme wipe uses the same API and marks itself with
 `data-vt="theme"`, which is what its `::view-transition-old(root)` rules are scoped to.
 
 ## The timeline tab
@@ -122,8 +122,9 @@ first, so entries can be added anywhere in the file.
 ```
 
 Layouts: `text`, `image-left`, `image-right`, `images-sides` (picture, text, picture — two
-images), `image-center` (text, picture, then the `aside` text) and `gallery` (text above two to
-four pictures). On a phone every layout stacks picture-first. Pictures go in `public/timeline/`,
+images), `image-center` (text, picture, then the `aside` text), `gallery` (text above two to
+four pictures) and `compare` (text above a before/after slider: the first picture is "before", the
+second "after"; their captions replace those labels). On a phone every layout stacks picture-first. Pictures go in `public/timeline/`,
 ideally WebP around 1200px wide; `fit: 'contain'` keeps logos and artwork uncropped. Clicking a
 picture opens it full size.
 
@@ -175,6 +176,16 @@ build time by `lib/feed.ts`. Only dated entries that are done or in progress go 
 ones are not news yet — and the feed is dated by its newest entry rather than the build, so the
 daily rebuild does not look like an update to every reader. The timeline tab links the feed for
 the current language, and `app/layout.tsx` announces both so readers find them from the address.
+QLink has a feed of its own with only its entries, `/qlink/feed.xml` and `/de/qlink/feed.xml`
+(`QLINK_FEED` in `lib/feed.ts`), linked and announced on the QLink page.
+
+A tag on at least two posts gets a page, `/timeline/tag/<tag>/`, listing those posts newest first
+with the other tags below (`tagPages()` in `lib/timeline.ts`, `components/TimelineTagPage.tsx`).
+Those tags link to their page wherever a post shows them; a tag on one post stays plain text.
+
+Posts newer than the visitor's last visit carry a "New" badge on the overview and in the
+timeline. The last visit is kept in the browser only (`lib/useLastVisit.ts`); a first visit marks
+nothing.
 
 `test/timeline.test.ts` checks the file on every build: unique ids, valid dates and layouts, both
 languages filled in, every picture, video and poster present in `public/`, every YouTube link
@@ -195,7 +206,7 @@ Four readings of the same repository list, none of them hand-written:
 The aggregation lives in `lib/stats.ts` and the drawing in `components/Charts.tsx` — plain inline
 SVG, no charting library, no canvas. Two things to know before editing them:
 
-- Colour comes from CSS custom properties in `globals.css`, not from the markup, so the charts
+- Colour comes from CSS custom properties in `app/styles/`, not from the markup, so the charts
   follow the theme. Only the per-language hues are computed, by the same `languageHue()` the
   language dots use.
 - Dynamic state travels on `data-*` attributes rather than in `className`. The scroll-reveal

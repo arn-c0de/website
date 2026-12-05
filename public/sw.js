@@ -12,7 +12,8 @@
  *
  * In place since 2026-08-04. Browsers check a registered worker for updates
  * at least once a day on a visit, so anyone who has come back since then is
- * clean. Delete this file on or after 2027-02-01.
+ * clean. Delete this file on or after 2027-02-01; `npm run content:audit`
+ * reports it from that day on (CHORES in lib/contentAudit.ts).
  */
 
 self.addEventListener('install', () => self.skipWaiting())

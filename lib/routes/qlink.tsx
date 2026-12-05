@@ -3,6 +3,7 @@ import { join } from 'node:path'
 import type { Metadata } from 'next'
 import QLinkPage from '@/components/QLinkPage'
 import { OG_IMAGE, SITE_URL } from '@/lib/basePath'
+import { QLINK_FEED } from '@/lib/feed'
 import type { Locale } from '@/lib/i18n'
 import { localePath, pageAlternates } from '@/lib/localeRoutes'
 
@@ -21,7 +22,9 @@ export function qlinkMetadata(locale: Locale): Metadata {
   return {
     title: 'QLink — arn-c0de',
     description,
-    alternates: pageAlternates('/qlink/', locale),
+    alternates: pageAlternates('/qlink/', locale, [
+      { url: `${SITE_URL}${QLINK_FEED.path[locale]}`, title: QLINK_FEED.title[locale] },
+    ]),
     openGraph: { title: 'QLink — arn-c0de', description, url, siteName: 'arn-c0de', type: 'website', images: [image] },
     twitter: { card: 'summary_large_image', title: 'QLink — arn-c0de', description, images: [image] },
   }

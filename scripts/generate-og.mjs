@@ -4,8 +4,9 @@
  *
  *   node --import ./scripts/test-setup.mjs scripts/generate-og.mjs
  *
- * Writes public/og.png (1200×630) and one card per project page to
- * public/og/<slug>.png; commit the results. The cards show nothing that goes
+ * Writes public/og.png (1200×630), one card per project page to
+ * public/og/<slug>.png and one per private project's own page (/deepvision/
+ * → public/og/deepvision.png); commit the results. The cards show nothing that goes
  * stale — no star counts — so they only need redrawing when a project's
  * title, description or icon changes, or a new one appears. It is a screenshot of a
  * small HTML card taken with a real browser, so it uses the site's own fonts
@@ -29,6 +30,7 @@ import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
 import { snapshotProjects } from '../lib/github.ts'
 import { pageProjects, projectSlug } from '../lib/projectPages.ts'
+import { PRIVATE_PROJECTS } from '../lib/privateProjects.ts'
 import { allTimelineEntries, entryHasPage, entryVisual, formatTimelineDate, pick } from '../lib/timeline.ts'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
@@ -144,14 +146,20 @@ function postHtml(entry, project, locale) {
 </div>${picture ? `<img class="pic" src="${picture}" alt="">` : ''}</body></html>`
 }
 
-/** A project's card: its icon and name lead, the site's handle sits above. */
-function projectHtml(project) {
-  const iconFile = project.icon ? join(root, 'public', project.icon.replace(/^\//, '')) : null
+/**
+ * A project's card: its icon and name lead, the site's handle sits above.
+ * `path` is the page the card stands for; a private project with a page of
+ * its own (/deepvision/) passes that.
+ */
+function projectHtml(project, path = `/projects/${projectSlug(project)}`) {
+  // The card is dark, so a project with a dark-theme icon uses that one.
+  const iconPath = project.iconDark ?? project.icon
+  const iconFile = iconPath ? join(root, 'public', iconPath.replace(/^\//, '')) : null
   const icon =
     iconFile && existsSync(iconFile)
       ? `<img class="picon" src="data:image/${iconFile.endsWith('.svg') ? 'svg+xml' : iconFile.split('.').pop()};base64,${readFileSync(iconFile).toString('base64')}" alt="">`
       : `<div class="picon picon--mono">${escapeHtml(project.title.charAt(0))}</div>`
-  const topics = project.topics.slice(0, 3)
+  const topics = project.topics.filter((t) => t !== 'private-access').slice(0, 3)
   return /* html */ `<!doctype html>
 <html><head><meta charset="utf-8"><style>
   @font-face { font-family: Manrope; font-weight: 200 800; src: url('${font('manrope', 'manrope-latin-wght-normal.woff2')}') format('woff2'); }
@@ -178,8 +186,11 @@ function projectHtml(project) {
   <div class="head">${icon}<h1>${escapeHtml(project.title)}</h1></div>
   ${project.description ? `<p class="desc">${escapeHtml(project.description)}</p>` : ''}
   <div class="foot">
-    <div class="tags">${[project.language, ...topics].filter(Boolean).map((t) => `<span>${escapeHtml(t)}</span>`).join('')}</div>
-    <div class="url">arn-c0de.de/projects/${escapeHtml(projectSlug(project))}</div>
+    <div class="tags">${[project.language, ...topics]
+      .filter((t, i, all) => t && all.findIndex((o) => o?.toLowerCase() === t.toLowerCase()) === i)
+      .map((t) => `<span>${escapeHtml(t)}</span>`)
+      .join('')}</div>
+    <div class="url">arn-c0de.de${escapeHtml(path.replace(/\/$/, ''))}</div>
   </div>
 </div></body></html>`
 }
@@ -209,6 +220,12 @@ try {
     const projects = pageProjects()
     for (const project of projects) await draw(projectHtml(project), join(dir, `${projectSlug(project)}.png`))
     console.log(`public/og/: ${projects.length} project cards written`)
+    // Private projects with a page of their own: /deepvision/ → og/deepvision.png.
+    const pages = PRIVATE_PROJECTS.filter((p) => p.page)
+    for (const project of pages) {
+      await draw(projectHtml(project, project.page), join(dir, `${project.page.replace(/\//g, '')}.png`))
+    }
+    console.log(`public/og/: ${pages.length} private page cards written`)
   }
 
   const all = snapshotProjects()

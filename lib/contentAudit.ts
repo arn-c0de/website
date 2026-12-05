@@ -47,6 +47,18 @@ export const NOW_REVIEW_DAYS = 60
 /** Descriptions shorter than this read as a placeholder on a card. */
 export const THIN_DESCRIPTION = 50
 
+/**
+ * Clean-ups that are due on a date, each as long as its file is still in
+ * public/. Remove the entry together with the file.
+ */
+export const CHORES: { path: string; due: string; message: string }[] = [
+  {
+    path: '/sw.js',
+    due: '2027-02-01',
+    message: 'The service-worker tombstone has done its job: delete public/sw.js and this chore (lib/contentAudit.ts).',
+  },
+]
+
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '')
 const tidy = (s: string | null | undefined) => (s ?? '').replace(/\s+/g, ' ').trim()
 
@@ -131,6 +143,10 @@ export function auditContent(input: AuditInput): AuditFinding[] {
     const days = Math.floor((now.getTime() - periodStart(nowReviewed).getTime()) / DAY)
     if (!/^\d{4}-\d{2}-\d{2}$/.test(nowReviewed)) add('error', 'bad-reviewed', 'now.config.ts', `\`reviewed: '${nowReviewed}'\` should be YYYY-MM-DD.`)
     else if (days > NOW_REVIEW_DAYS) add('warn', 'now-list-stale', 'now.config.ts', `"Currently building" last checked ${nowReviewed} (${days} days) — check it and set \`reviewed\` to today.`)
+  }
+
+  for (const chore of CHORES) {
+    if (periodStart(chore.due) <= now && publicFileExists(chore.path)) add('warn', 'chore-due', chore.path, chore.message)
   }
 
   // ── Timeline entries the calendar has overtaken ─────────────────────

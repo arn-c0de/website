@@ -122,3 +122,35 @@ export function ageRestriction(video: TimelineYouTube): Localized | null {
   const restricted = isAgeRestricted(youtubeId(video.youtube), video.title, video.ageRestricted, youtube.ageRestricted)
   return restricted ? (youtube.ageRestricted?.note ?? { en: 'Age-restricted on YouTube (18+).', de: 'Auf YouTube ab 18 freigegeben.' }) : null
 }
+
+/**
+ * Tags with a page of their own: those on at least `min` posts, so a page
+ * never lists a single post. Lowercased, most used first, then by name.
+ */
+export function tagPages(entries: readonly TimelineEntry[], min = 2): { tag: string; count: number }[] {
+  const counts = new Map<string, number>()
+  for (const e of entries) {
+    if (!entryHasPage(e)) continue
+    for (const tag of new Set((e.tags ?? []).map(tagSlug))) counts.set(tag, (counts.get(tag) ?? 0) + 1)
+  }
+  return [...counts]
+    .filter(([, count]) => count >= min)
+    .map(([tag, count]) => ({ tag, count }))
+    .sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag))
+}
+
+/** A tag as it appears in a URL. */
+export function tagSlug(tag: string): string {
+  return tag.toLowerCase()
+}
+
+/** Site-relative path of a tag's page, without the base path. */
+export function tagPath(tag: string): string {
+  return `/timeline/tag/${tagSlug(tag)}/`
+}
+
+/** Posts carrying the tag, newest first. */
+export function entriesWithTag(entries: readonly TimelineEntry[], tag: string): TimelineEntry[] {
+  const slug = tagSlug(tag)
+  return latestEntries(entries, Infinity).filter((e) => entryHasPage(e) && (e.tags ?? []).some((t) => tagSlug(t) === slug))
+}

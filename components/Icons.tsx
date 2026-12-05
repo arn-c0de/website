@@ -65,6 +65,16 @@ export function LinkIcon() {
   )
 }
 
+export function FeedIcon() {
+  return (
+    <svg {...base} width={14} height={14}>
+      <path d="M3.5 7.5a5 5 0 0 1 5 5" />
+      <path d="M3.5 3.5a9 9 0 0 1 9 9" />
+      <circle cx="4" cy="12" r="0.75" fill="currentColor" />
+    </svg>
+  )
+}
+
 export function SunIcon() {
   return (
     <svg {...base} width={15} height={15}>

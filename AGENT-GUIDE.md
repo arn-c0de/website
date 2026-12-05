@@ -37,6 +37,9 @@ app/                     routes; English at the root, German under app/de/ (same
   page.tsx               overview with the tabs (?tab=projects|timeline|stack|about|contact)
   projects/[slug]/       one page per public repo
   timeline/[id]/         one page per timeline entry
+  timeline/tag/[tag]/    one page per tag used on two or more posts
+  qlink/feed.xml/        QLink's own Atom feed (the site's feed is app/feed.xml/)
+  styles/                the CSS, one file per area, imported in cascade order by globals.css
   qlink/, deepvision/    pages of their own
   sitemap.ts             every page in both languages, with hreflang alternates
 lib/routes/*.tsx         metadata + page builders shared by the en and de route files
@@ -46,6 +49,7 @@ lib/localePath.ts        '/x/' → '/de/x/' and back; useI18n().href() makes loc
 lib/timeline.ts          sorting, dates, visuals, 18+ handling of timeline entries
 lib/github.ts            repos from the API with data/repos.json as the offline snapshot
 data/                    snapshots the build reads (repos, videos, readmes, releases, activity, history)
+                         commit-activity.json also feeds the overview's commit heatmap (daily counts)
 public/                  served as is: timeline/, repo-icons/, projects/, og/
 scripts/                 fetchers, generators, smoke test, content audit
 test/                    node:test suites (npm test)
@@ -66,7 +70,7 @@ the tab sorts by status, then date.
   title: { en: 'GPG-Meister 1.2: key expiry warnings', de: 'GPG-Meister 1.2: Warnung vor ablaufenden Schlüsseln' },
   text: { en: 'Two or three sentences.', de: 'Zwei oder drei Sätze.' },
   body: { en: 'Optional longer write-up for the post page.\n\nParagraphs split by a blank line.', de: '…' },
-  layout: 'text',                     // or 'image-left' | 'image-right' | 'images-sides' | 'image-center' | 'gallery'
+  layout: 'text',                     // or 'image-left' | 'image-right' | 'images-sides' | 'image-center' | 'gallery' | 'compare'
   media: [{ src: '/timeline/gpg-meister-1-2.webp', alt: { en: '…', de: '…' } }],
   tags: ['gpg', 'security'],
   project: 'GPG-Meister',             // exact repo name or a private project's name → "Open project"
@@ -79,7 +83,10 @@ the tab sorts by status, then date.
   cell of a row is its heading and figures line up to the right. Shown under the write-up on the
   post's page (`components/DataTable.tsx`), and on a phone it fits or scrolls inside its frame.
 - Every visible text in English **and** German.
-- Every entry gets its own page, a feed item and a sitemap entry automatically.
+- Before/after: `layout: 'compare'` with exactly two pictures in `media`, before first. Same size
+  for both; a `caption` on each replaces the "Before"/"After" labels.
+- Every entry gets its own page, a feed item and a sitemap entry automatically. A tag used on two
+  or more posts gets a page at `/timeline/tag/<tag>/` too, so reuse existing tags where they fit.
 
 ### A video
 
@@ -117,7 +124,8 @@ Model it on `/deepvision/` (static content) or `/qlink/` (built from the timelin
 3. `app/<name>/page.tsx` and `app/de/<name>/page.tsx`, three lines each (copy from `app/deepvision/`).
 4. `app/sitemap.ts`: add `{ path: '/<name>/', … }`.
 5. Strings: short ones into `DE`, paragraphs as `LONG` keys with `en` and `de`.
-6. Styles at the end of `app/globals.css` under a `/* ── <Name> page ── */` heading, built from
+6. Styles in a new file at the end of `app/styles/` (and its `@import` at the end of
+   `app/globals.css`) under a `/* ── <Name> page ── */` heading, built from
    the existing tokens (`--text`, `--border`, `--accent`, …) so both themes work.
 7. Link to it from where visitors look: `now.config.ts` (`href`), a private project's `page`, or a
    timeline entry's `links`.

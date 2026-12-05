@@ -17,10 +17,12 @@ import {
 } from '@/lib/timeline'
 import type { TimelineImage, TimelineMedia } from '@/timeline.config'
 import { LinkIcon } from './Icons'
+import CompareFigure from './CompareFigure'
 import DataTable from './DataTable'
 import PageChrome, { CopyPageLink } from './PageChrome'
 import { Figure, HelpWanted, Lightbox, VideoFigure, YouTubeFigure } from './TimelinePane'
 import ProjectIcon from './ProjectIcon'
+import TagRow from './TagRow'
 
 /**
  * A timeline entry as a post of its own: the short text, every picture and
@@ -50,6 +52,8 @@ function Content({ id }: { id: string }) {
   const older = index < posts.length - 1 ? posts[index + 1] : null
   const project = entry.project ? projects.find((p) => p.name === entry.project) : undefined
   const media: TimelineMedia[] = entry.media ?? entry.images ?? []
+  const pictures = media.filter((m): m is TimelineImage => 'src' in m)
+  const compare = entry.layout === 'compare' && pictures.length >= 2 ? pictures : null
   const home = href('/')
 
   const figure = (item: TimelineMedia, slot: string) => {
@@ -79,8 +83,12 @@ function Content({ id }: { id: string }) {
         </h1>
         {pick(entry.text, locale) && <p className="post__lede">{pick(entry.text, locale)}</p>}
 
-        {media.length > 0 && (
-          <div className="post__media">{media.map((item, i) => figure(item, `m${i}`))}</div>
+        {compare ? (
+          <div className="post__media">
+            <CompareFigure before={compare[0]} after={compare[1]} locale={locale} />
+          </div>
+        ) : (
+          media.length > 0 && <div className="post__media">{media.map((item, i) => figure(item, `m${i}`))}</div>
         )}
 
         {[...paragraphs(entry.aside, locale), ...paragraphs(entry.body, locale)].map((p, i) => (
@@ -95,13 +103,7 @@ function Content({ id }: { id: string }) {
 
         <div className="post__foot">
           {entry.tags?.length ? (
-            <span className="tagrow">
-              {entry.tags.map((tag) => (
-                <span key={tag} className="tag">
-                  {tag}
-                </span>
-              ))}
-            </span>
+            <TagRow tags={entry.tags} />
           ) : null}
           <div className="post__actions">
             {project && hasLinkablePage(project) && (

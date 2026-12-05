@@ -3,7 +3,7 @@ import { SITE_URL } from '@/lib/basePath'
 import { snapshotProjects } from '@/lib/github'
 import { localePath } from '@/lib/localePath'
 import { pageProjects, projectSlug } from '@/lib/projectPages'
-import { allTimelineEntries, entryHasPage, entryPath } from '@/lib/timeline'
+import { allTimelineEntries, entryHasPage, entryPath, tagPages, tagPath } from '@/lib/timeline'
 
 // Required for `output: 'export'` — the sitemap is generated once at build time.
 export const dynamic = 'force-static'
@@ -32,6 +32,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...allTimelineEntries(snapshotProjects())
       .filter(entryHasPage)
       .map((e): Page => ({ path: entryPath(e.id), lastModified: e.date, changeFrequency: 'monthly', priority: 0.5 })),
+    ...tagPages(allTimelineEntries(snapshotProjects())).map(
+      ({ tag }): Page => ({ path: tagPath(tag), changeFrequency: 'weekly', priority: 0.4 }),
+    ),
   ]
 
   return pages.flatMap(({ path, ...rest }) => {

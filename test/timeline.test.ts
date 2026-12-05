@@ -5,7 +5,7 @@ import timeline, { type Localized } from '../timeline.config.ts'
 import { youtubeId } from '../lib/video.ts'
 
 const STATUSES = ['planned', 'now', 'done']
-const LAYOUTS = ['text', 'image-left', 'image-right', 'images-sides', 'image-center', 'gallery']
+const LAYOUTS = ['text', 'image-left', 'image-right', 'images-sides', 'image-center', 'gallery', 'compare']
 
 function bothLanguages(value: Localized | undefined, where: string) {
   if (value === undefined || typeof value === 'string') return
@@ -20,6 +20,10 @@ test('timeline entries have unique ids and known statuses and layouts', () => {
     assert.ok(/^[a-z0-9-]+$/.test(e.id), `${e.id}: id should be lowercase-with-dashes`)
     assert.ok(STATUSES.includes(e.status), `${e.id}: unknown status ${e.status}`)
     if (e.layout) assert.ok(LAYOUTS.includes(e.layout), `${e.id}: unknown layout ${e.layout}`)
+    if (e.layout === 'compare') {
+      const pictures = (e.media ?? e.images ?? []).filter((m) => 'src' in m)
+      assert.equal(pictures.length, 2, `${e.id}: 'compare' needs exactly two pictures, before and after`)
+    }
   }
 })
 
@@ -85,4 +89,17 @@ test('every table row has one cell per column', () => {
       }
     }
   }
+})
+
+test('tags get a page once two posts share them, and the page lists exactly those posts', async () => {
+  const { entriesWithTag, tagPages, tagPath } = await import('../lib/timeline.ts')
+  const e = (id: string, tags: string[], status: 'done' | 'planned' = 'done', date = '2026-05-01') =>
+    ({ id, status, date, title: id, tags }) as never
+  const entries = [e('a', ['Rust', 'gpu']), e('b', ['rust']), e('c', ['gpu', 'gpu']), e('d', ['rust'], 'planned')]
+  assert.deepEqual(tagPages(entries), [
+    { tag: 'gpu', count: 2 },
+    { tag: 'rust', count: 2 },
+  ])
+  assert.deepEqual(entriesWithTag(entries, 'rust').map((x: { id: string }) => x.id), ['a', 'b'])
+  assert.equal(tagPath('M1'), '/timeline/tag/m1/')
 })

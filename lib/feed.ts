@@ -27,6 +27,30 @@ const STATUS: Record<Locale, Record<'now' | 'done', string>> = {
 /** Feed path per language, relative to the site root. */
 export const FEED_PATH: Record<Locale, string> = { en: '/feed.xml', de: '/feed.de.xml' }
 
+/** A feed of its own for one project, at its page's address. */
+export interface FeedSpec {
+  title: Record<Locale, string>
+  subtitle: Record<Locale, string>
+  /** Feed path per language, relative to the site root. */
+  path: Record<Locale, string>
+  /** The page the feed follows, relative to the site root (English). */
+  page: string
+  /** Only entries of this repository go in. */
+  project: string
+}
+
+/** QLink only: for those who follow the engine and nothing else. */
+export const QLINK_FEED: FeedSpec = {
+  title: { en: 'QLink — devlog', de: 'QLink — Entwicklungstagebuch' },
+  subtitle: {
+    en: 'Progress, videos and releases of QLink, the Rust engine for Linux and Quest 3.',
+    de: 'Fortschritt, Videos und Releases von QLink, der Rust-Engine für Linux und Quest 3.',
+  },
+  path: { en: '/qlink/feed.xml', de: '/de/qlink/feed.xml' },
+  page: '/qlink/',
+  project: 'QLink-preview',
+}
+
 export function escapeXml(text: string): string {
   return text
     .replace(/&/g, '&amp;')
@@ -55,9 +79,17 @@ export function feedEntries(entries: readonly TimelineEntry[]): TimelineEntry[] 
     .sort((a, b) => (a.date! < b.date! ? 1 : a.date! > b.date! ? -1 : 0))
 }
 
-export function buildAtomFeed(entries: readonly TimelineEntry[], locale: Locale, siteUrl: string, max = 30): string {
+export function buildAtomFeed(
+  entries: readonly TimelineEntry[],
+  locale: Locale,
+  siteUrl: string,
+  max = 30,
+  spec?: FeedSpec,
+): string {
   const items = feedEntries(entries).slice(0, max)
   const home = `${siteUrl}/`
+  const self = `${siteUrl}${spec ? spec.path[locale] : FEED_PATH[locale]}`
+  const html = spec ? `${siteUrl}${localePath(spec.page, locale)}` : `${home}?tab=timeline`
   const updated = items[0] ? feedDate(items[0].date!) : '1970-01-01T00:00:00Z'
   const lang = locale === 'de' ? 'de' : 'en'
 
@@ -82,11 +114,11 @@ export function buildAtomFeed(entries: readonly TimelineEntry[], locale: Locale,
 
   return `<?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="${lang}">
-  <id>${escapeXml(`${siteUrl}${FEED_PATH[locale]}`)}</id>
-  <title>${escapeXml(TITLE[locale])}</title>
-  <subtitle>${escapeXml(SUBTITLE[locale])}</subtitle>
-  <link rel="self" type="application/atom+xml" href="${escapeXml(`${siteUrl}${FEED_PATH[locale]}`)}"/>
-  <link rel="alternate" type="text/html" href="${escapeXml(`${home}?tab=timeline`)}"/>
+  <id>${escapeXml(self)}</id>
+  <title>${escapeXml((spec?.title ?? TITLE)[locale])}</title>
+  <subtitle>${escapeXml((spec?.subtitle ?? SUBTITLE)[locale])}</subtitle>
+  <link rel="self" type="application/atom+xml" href="${escapeXml(self)}"/>
+  <link rel="alternate" type="text/html" href="${escapeXml(html)}"/>
   <author><name>arn-c0de</name><uri>https://github.com/arn-c0de</uri></author>
   <updated>${updated}</updated>
 ${body.join('\n')}

@@ -9,10 +9,15 @@ export { counterpartPath, localePath } from './localePath'
 /**
  * Canonical and hreflang for a page that exists in both languages, plus the
  * timeline feed in the page's language first. A page's `alternates` replaces
- * the layout's, so the feeds are repeated here.
+ * the layout's, so the feeds are repeated here. A page with a feed of its
+ * own passes it as `extraFeeds`; it is listed first.
  */
-export function pageAlternates(path: string, locale: Locale): NonNullable<Metadata['alternates']> {
-  const feeds = [
+export function pageAlternates(
+  path: string,
+  locale: Locale,
+  extraFeeds: { url: string; title: string }[] = [],
+): NonNullable<Metadata['alternates']> {
+  const site = [
     { url: `${SITE_URL}${FEED_PATH.en}`, title: 'arn-c0de — timeline' },
     { url: `${SITE_URL}${FEED_PATH.de}`, title: 'arn-c0de — Zeitstrahl (Deutsch)' },
   ]
@@ -23,6 +28,6 @@ export function pageAlternates(path: string, locale: Locale): NonNullable<Metada
       de: `${SITE_URL}${localePath(path, 'de')}`,
       'x-default': `${SITE_URL}${path}`,
     },
-    types: { 'application/atom+xml': locale === 'de' ? [feeds[1], feeds[0]] : feeds },
+    types: { 'application/atom+xml': [...extraFeeds, ...(locale === 'de' ? [site[1], site[0]] : site)] },
   }
 }

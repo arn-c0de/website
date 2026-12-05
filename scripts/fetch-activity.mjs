@@ -1,6 +1,7 @@
 /**
- * Sums the weekly commit counts of every public repository over the last
- * year into data/commit-activity.json, for the stack tab's commit chart.
+ * Sums the weekly and daily commit counts of every public repository over
+ * the last year into data/commit-activity.json, for the stack tab's commit
+ * chart and the overview's heatmap.
  *
  *   node --import ./scripts/test-setup.mjs scripts/fetch-activity.mjs
  *
@@ -44,6 +45,7 @@ async function weeksOf(repo) {
 
 async function main() {
   const totals = new Map()
+  const dayTotals = new Map()
   let counted = 0
   const repos = pageProjects().map((p) => p.name)
   // Ask for all of them first: a 202 starts GitHub's computation, so the
@@ -56,7 +58,12 @@ async function main() {
     }
     if (!result.value) return
     counted += 1
-    for (const { week, total } of result.value) totals.set(week, (totals.get(week) ?? 0) + total)
+    for (const { week, total, days } of result.value) {
+      totals.set(week, (totals.get(week) ?? 0) + total)
+      const sum = dayTotals.get(week) ?? [0, 0, 0, 0, 0, 0, 0]
+      if (Array.isArray(days)) days.forEach((n, i) => (sum[i] += n))
+      dayTotals.set(week, sum)
+    }
   })
 
   if (counted === 0) {
@@ -70,7 +77,12 @@ async function main() {
   const weeks = [...totals.entries()]
     .filter(([week]) => week > newest - 52 * 7 * 86_400)
     .sort((a, b) => a[0] - b[0])
-    .map(([week, commits]) => ({ week: new Date(week * 1000).toISOString().slice(0, 10), commits }))
+    .map(([week, commits]) => ({
+      week: new Date(week * 1000).toISOString().slice(0, 10),
+      commits,
+      // Sunday first, as GitHub counts them.
+      days: dayTotals.get(week),
+    }))
   writeFileSync(file, `${JSON.stringify({ fetchedAt: new Date().toISOString(), repos: counted, weeks }, null, 2)}\n`)
   console.log(`activity: ${weeks.length} weeks from ${counted} of ${repos.length} repositories`)
 }

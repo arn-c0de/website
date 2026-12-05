@@ -2,6 +2,7 @@
 
 import { useMemo } from 'react'
 import { asset } from '@/lib/basePath'
+import { QLINK_FEED } from '@/lib/feed'
 import { snapshotProjects } from '@/lib/github'
 import { I18nProvider, useI18n, type Locale } from '@/lib/i18n'
 import { projectHref } from '@/lib/projectPages'
@@ -18,7 +19,7 @@ import {
   pick,
 } from '@/lib/timeline'
 import { qlinkHelp, type TimelineEntry, type TimelineYouTube } from '@/timeline.config'
-import { ArrowIcon, CheckIcon, GitHubIcon, PlayIcon, TimelineIcon, YouTubeIcon } from './Icons'
+import { ArrowIcon, CheckIcon, FeedIcon, GitHubIcon, PlayIcon, TimelineIcon, YouTubeIcon } from './Icons'
 import PageChrome, { CopyPageLink } from './PageChrome'
 import { HelpWanted, YouTubeFigure } from './TimelinePane'
 
@@ -90,6 +91,10 @@ function Content() {
           <a className="btn btn--youtube" href={YOUTUBE.href} target="_blank" rel="me noopener noreferrer">
             <YouTubeIcon />
             {t('YouTube channel')}
+          </a>
+          <a className="btn" href={asset(QLINK_FEED.path[locale])} type="application/atom+xml">
+            <FeedIcon />
+            {t('Follow QLink as a feed')}
           </a>
           <CopyPageLink />
         </div>

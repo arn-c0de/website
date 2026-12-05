@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import type { TimelineEntry } from '../timeline.config.ts'
-import { buildAtomFeed, escapeXml, feedDate, feedEntries } from '../lib/feed.ts'
+import { QLINK_FEED, buildAtomFeed, escapeXml, feedDate, feedEntries } from '../lib/feed.ts'
 
 const entry = (id: string, status: TimelineEntry['status'], date?: string): TimelineEntry => ({
   id,
@@ -42,4 +42,11 @@ test('text is escaped and the language is picked', () => {
   assert.match(buildAtomFeed([e], 'en', 'https://x.test'), /A &lt;b&gt; &amp; &quot;c&quot;/)
   assert.match(buildAtomFeed([e], 'de', 'https://x.test'), /<title>Deutsch<\/title>/)
   assert.equal(escapeXml(`'`), '&apos;')
+})
+
+test('a project feed has its own address, title and page', () => {
+  const xml = buildAtomFeed([entry('q', 'done', '2026-05-02')], 'de', 'https://x.test', 30, QLINK_FEED)
+  assert.match(xml, /<link rel="self" type="application\/atom\+xml" href="https:\/\/x\.test\/de\/qlink\/feed\.xml"\/>/)
+  assert.match(xml, /<title>QLink — Entwicklungstagebuch<\/title>/)
+  assert.match(xml, /<link rel="alternate" type="text\/html" href="https:\/\/x\.test\/de\/qlink\/"\/>/)
 })

@@ -3,11 +3,15 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { asset } from '@/lib/basePath'
 import RelativeTime from '@/components/RelativeTime'
+import { commitDays, commitWeeks } from '@/lib/commits'
 import { sortProjects } from '@/lib/github'
 import { useI18n } from '@/lib/i18n'
 import type { Project } from '@/lib/types'
+import { isNewSince } from '@/lib/lastVisit'
+import { useLastVisit } from '@/lib/useLastVisit'
 import { ageRestriction, allTimelineEntries, entryPath, entryVisual, formatTimelineDate, hasVideo, latestEntries, pick } from '@/lib/timeline'
 import type { Tab } from '@/lib/useAppState'
+import CommitHeatmap from './CommitHeatmap'
 import Metric from './Metric'
 import ProjectCard from './ProjectCard'
 import HelpWanted from './HelpWanted'
@@ -58,6 +62,8 @@ export default function OverviewPane({
   const { t, locale, labels, href } = useI18n()
   const timelineEntries = useMemo(() => allTimelineEntries(projects), [projects])
   const latest = useMemo(() => latestEntries(timelineEntries, 3), [timelineEntries])
+  const lastVisit = useLastVisit()
+  const hasHeat = useMemo(() => commitDays(commitWeeks()).length > 0, [])
   const qlinkIcon = projects.find((p) => p.name === 'QLink-preview')?.icon ?? null
   const stats = useMemo(() => {
     const languages = new Map<string, number>()
@@ -241,12 +247,25 @@ export default function OverviewPane({
                     {entry.date && formatTimelineDate(entry.date, locale)}
                     <span aria-hidden>·</span>
                     {video ? t('Video') : entry.status === 'now' ? t('In progress') : t('Milestone')}
+                    {isNewSince(entry.date, lastVisit) && <span className="new-badge">{t('New')}</span>}
                   </span>
                   <span className="latest__title">{pick(entry.title, locale)}</span>
                 </a>
               )
             })}
           </div>
+        </section>
+      )}
+
+      {hasHeat && (
+        <section className="band">
+          <div className="band__head" data-reveal>
+            <div>
+              <h2 className="band__title">{t('Activity')}</h2>
+              <p className="band__hint">{t('Commits per day across the public repositories.')}</p>
+            </div>
+          </div>
+          <CommitHeatmap />
         </section>
       )}
 

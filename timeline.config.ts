@@ -17,6 +17,9 @@
  *   'images-sides'  picture left, text in the middle, picture right (2 images)
  *   'image-center'  text left, picture in the middle, `aside` text right
  *   'gallery'       text on top, a row of pictures below (2–4 images)
+ *   'compare'       text on top, a before/after slider below: the first picture
+ *                   is "before", the second "after"; their captions, if set,
+ *                   replace those two labels. Both should have the same size.
  *
  * On a phone every layout stacks: picture(s) first, then the text.
  *
@@ -45,6 +48,7 @@ export type TimelineLayout =
   | 'images-sides'
   | 'image-center'
   | 'gallery'
+  | 'compare'
 
 export interface TimelineImage {
   /** Path under public/, e.g. '/timeline/zombieescape.webp'. */

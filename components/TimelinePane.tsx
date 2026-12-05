@@ -16,6 +16,8 @@ import { asset } from '@/lib/basePath'
 import { FEED_PATH } from '@/lib/feed'
 import { useI18n, type Locale } from '@/lib/i18n'
 import type { Project } from '@/lib/types'
+import { isNewSince } from '@/lib/lastVisit'
+import { useLastVisit } from '@/lib/useLastVisit'
 import { usePrefersReducedMotion } from '@/lib/useMotion'
 import {
   ageRestriction,
@@ -29,8 +31,10 @@ import {
 } from '@/lib/timeline'
 import { youtubeEmbedUrl, youtubeId, youtubeStart, youtubeWatchUrl } from '@/lib/video'
 import { ArrowIcon, CheckIcon, CloseIcon, LinkIcon, PlayIcon } from './Icons'
+import CompareFigure from './CompareFigure'
 import HelpWanted from './HelpWanted'
 import ProjectIcon from './ProjectIcon'
+import TagRow from './TagRow'
 
 const ORDER: TimelineStatus[] = ['planned', 'now', 'done']
 
@@ -259,6 +263,9 @@ function Entry({
   onZoom: (image: TimelineImage) => void
 }) {
   const { t, href } = useI18n()
+  // Plans carry future dates; only what happened can be new.
+  const lastVisit = useLastVisit()
+  const isNew = entry.status !== 'planned' && isNewSince(entry.date, lastVisit)
   const images: TimelineMedia[] = entry.media ?? entry.images ?? []
   // A layout that needs pictures falls back to plain text without them.
   const layout = images.length === 0 ? 'text' : (entry.layout ?? 'image-right')
@@ -276,19 +283,14 @@ function Entry({
       <h3 className="tl-title">
         {icon && <ProjectIcon src={icon} dark={iconDark} className="tl-title__icon" size={28} lazy />}
         {pick(entry.title, locale)}
+        {isNew && <span className="new-badge">{t('New')}</span>}
       </h3>
       {pick(entry.text, locale) && <p className="tl-text">{pick(entry.text, locale)}</p>}
       {entry.help && <HelpWanted help={entry.help} locale={locale} />}
       {(entry.tags?.length || canOpen || entry.links?.length || entryHasPage(entry)) && (
         <div className="tl-foot">
           {entry.tags?.length ? (
-            <span className="tagrow">
-              {entry.tags.map((tag) => (
-                <span key={tag} className="tag">
-                  {tag}
-                </span>
-              ))}
-            </span>
+            <TagRow tags={entry.tags} />
           ) : null}
           <span className="tl-actions">
             {entry.links?.map((link) => (
@@ -342,6 +344,19 @@ function Entry({
         </div>,
       ]
       break
+    case 'compare': {
+      const [before, after] = images.filter((m): m is TimelineImage => 'src' in m)
+      content =
+        before && after
+          ? [
+              body,
+              <div key="compare" className="tl-compare">
+                <CompareFigure before={before} after={after} locale={locale} />
+              </div>,
+            ]
+          : body
+      break
+    }
     default:
       content = body
   }
@@ -416,8 +431,11 @@ export function YouTubeFigure({ video, locale, slot }: { video: TimelineYouTube;
   if (!id) return null
   const veiled = restricted !== null && !!video.poster && !revealed
 
+  // The visible title and hint are the accessible name; the hidden prefix
+  // says what pressing it does (WCAG 2.5.3: the name contains what is shown).
   const label = (
     <>
+      <span className="sr-only">{restricted ? t('Watch on YouTube:') : t('Play video:')}</span>
       {video.poster && <img src={asset(video.poster)} alt="" loading="lazy" decoding="async" />}
       {restricted && <span className="tl-video__age">18+</span>}
       <span className="tl-video__play" aria-hidden>
@@ -458,7 +476,6 @@ export function YouTubeFigure({ video, locale, slot }: { video: TimelineYouTube;
             href={youtubeWatchUrl(id, start)}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={t('Watch on YouTube (18+): {title}', { title })}
           >
             {label}
           </a>
@@ -467,7 +484,6 @@ export function YouTubeFigure({ video, locale, slot }: { video: TimelineYouTube;
             type="button"
             className="tl-video__facade"
             onClick={() => setPlaying(true)}
-            aria-label={t('Play video: {title}', { title })}
           >
             {label}
           </button>

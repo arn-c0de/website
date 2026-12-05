@@ -121,3 +121,12 @@ test('every item of the "Currently building" list is complete in both languages'
     assert.ok(item.about || item.overview, `${JSON.stringify(item.name)} is shown nowhere`)
   }
 })
+
+test('a dated chore is reported once due, and only while its file is still there', () => {
+  const before = audit({ now: new Date('2027-01-31T12:00:00Z') })
+  const due = audit({ now: new Date('2027-02-01T00:00:00Z') })
+  const gone = audit({ now: new Date('2027-03-01T00:00:00Z'), publicFileExists: (p) => p !== '/sw.js' })
+  assert.ok(!kinds(before).includes('chore-due:/sw.js'))
+  assert.ok(kinds(due).includes('chore-due:/sw.js'))
+  assert.ok(!kinds(gone).includes('chore-due:/sw.js'))
+})
