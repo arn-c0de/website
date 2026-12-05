@@ -1,5 +1,6 @@
 'use client'
 
+import SmoothImg from './SmoothImg'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import {
@@ -630,7 +631,7 @@ export function YouTubeFigure({ video, locale, slot }: { video: TimelineYouTube;
   const label = (
     <>
       <span className="sr-only">{restricted ? t('Watch on YouTube:') : t('Play video:')}</span>
-      {video.poster && <img {...responsive(video.poster, FIGURE_SIZES)} alt="" loading="lazy" decoding="async" />}
+      {video.poster && <SmoothImg src={video.poster} sizes={FIGURE_SIZES} alt="" />}
       {restricted && <span className="tl-video__age">18+</span>}
       <span className="tl-video__play" aria-hidden>
         <PlayIcon />

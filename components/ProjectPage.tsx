@@ -1,7 +1,8 @@
 'use client'
 
+import SmoothImg from './SmoothImg'
 import { useEffect, useMemo, useState } from 'react'
-import { THUMB_SIZES, responsive } from '@/lib/images'
+import { THUMB_SIZES } from '@/lib/images'
 import { formatMonth, languageHue } from '@/lib/format'
 import RelativeTime from '@/components/RelativeTime'
 import { loadProjects, snapshotProjects } from '@/lib/github'
@@ -263,7 +264,7 @@ function Content({
                         <a className="pp-entry" href={`${home}?tab=timeline#tl-${entry.id}`}>
                           <span className="pp-entry__media" data-empty={!visual}>
                             {visual ? (
-                              <img {...responsive(visual.src, THUMB_SIZES)} alt="" loading="lazy" decoding="async" data-sensitive={visual.sensitive || undefined} />
+                              <SmoothImg src={visual.src} sizes={THUMB_SIZES} alt="" sensitive={visual.sensitive} />
                             ) : video ? (
                               <PlayIcon />
                             ) : (

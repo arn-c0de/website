@@ -1,8 +1,9 @@
 'use client'
 
+import SmoothImg from './SmoothImg'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { asset } from '@/lib/basePath'
-import { CARD_SIZES, responsive } from '@/lib/images'
+import { CARD_SIZES } from '@/lib/images'
 import RelativeTime from '@/components/RelativeTime'
 import { commitDays, commitWeeks } from '@/lib/commits'
 import { sortProjects } from '@/lib/github'
@@ -238,7 +239,7 @@ export default function OverviewPane({
                     {entry.media?.some((m) => 'youtube' in m && ageRestriction(m)) && (
                       <span className="tl-video__age">18+</span>
                     )}
-                    {visual && <img {...responsive(visual.src, CARD_SIZES)} alt="" loading="lazy" decoding="async" data-sensitive={visual.sensitive || undefined} />}
+                    {visual && <SmoothImg src={visual.src} sizes={CARD_SIZES} alt="" sensitive={visual.sensitive} />}
                     <span className="latest__badge" data-video={video}>
                       {video ? <PlayIcon /> : <TimelineIcon />}
                     </span>

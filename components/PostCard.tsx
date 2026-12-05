@@ -1,6 +1,7 @@
 'use client'
 
-import { CARD_SIZES, responsive } from '@/lib/images'
+import SmoothImg from './SmoothImg'
+import { CARD_SIZES } from '@/lib/images'
 import { useI18n } from '@/lib/i18n'
 import { isNewSince } from '@/lib/lastVisit'
 import { useLastVisit } from '@/lib/useLastVisit'
@@ -19,7 +20,7 @@ export default function PostCard({ entry }: { entry: TimelineEntry }) {
       <span className="latest__media" data-empty={!visual}>
         {adult && <span className="tl-video__age">18+</span>}
         {visual && (
-          <img {...responsive(visual.src, CARD_SIZES)} alt="" loading="lazy" decoding="async" data-sensitive={visual.sensitive || undefined} />
+          <SmoothImg src={visual.src} sizes={CARD_SIZES} alt="" sensitive={visual.sensitive} />
         )}
         {hasVideo(entry) && (
           <span className="latest__badge" data-video>

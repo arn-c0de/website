@@ -1,8 +1,9 @@
 'use client'
 
+import SmoothImg from './SmoothImg'
 import { useMemo } from 'react'
 import { asset } from '@/lib/basePath'
-import { CARD_SIZES, responsive } from '@/lib/images'
+import { CARD_SIZES } from '@/lib/images'
 import { QLINK_FEED } from '@/lib/feed'
 import { snapshotProjects } from '@/lib/github'
 import { I18nProvider, useI18n, type Locale } from '@/lib/i18n'
@@ -146,13 +147,7 @@ function Content() {
                     <span className="latest__media" data-empty={!visual}>
                       {adult && <span className="tl-video__age">18+</span>}
                       {visual && (
-                        <img
-                          {...responsive(visual.src, CARD_SIZES)}
-                          alt=""
-                          loading="lazy"
-                          decoding="async"
-                          data-sensitive={visual.sensitive || undefined}
-                        />
+                        <SmoothImg src={visual.src} sizes={CARD_SIZES} alt="" sensitive={visual.sensitive} />
                       )}
                       <span className="latest__badge" data-video>
                         <PlayIcon />
