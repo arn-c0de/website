@@ -1307,18 +1307,6 @@ const timeline: TimelineEntry[] = [
     tags: ['rust', 'gamedev', 'weather'],
     project: 'QLink-preview',
   },
-  // From the social manager: 2026-12-03-brief-1dcab9baef5b4f24ac4b46b88962a251.md
-  {
-    id: 'brief-1dcab9baef5b4f24ac4b46b88962a251',
-    status: 'done',
-    date: '2026-12-03T17:03',
-    title: { en: 'QLink: new textures, polished meshes and assets in the Market map', de: 'QLink: neue Texturen, überarbeitete Meshes und Assets in der Markt-Map' },
-    text: { en: 'The Market map in QLink has received new textures, polished meshes and additional assets. The work is still in progress and the project remains an early development preview.', de: 'Die Markt-Map in QLink hat neue Texturen, überarbeitete Meshes und zusätzliche Assets erhalten. Die Arbeit ist noch im Gange, das Projekt bleibt eine frühe Entwicklungsvorschau.' },
-    layout: 'gallery',
-    media: [{ src: '/timeline/brief-1dcab9baef5b4f24ac4b46b88962a251.webp', alt: { en: 'Residents crossing the QLink market square between timber-framed stalls, and a merchant greeting a customer behind bread and jugs', de: 'Bewohner überqueren den Marktplatz zwischen Fachwerkständen' } }, { src: '/timeline/brief-1dcab9baef5b4f24ac4b46b88962a251-2.webp', alt: { en: 'Residents crossing the QLink market square between timber-framed stalls, and a merchant greeting a customer behind bread and jugs', de: 'Bewohner überqueren den Marktplatz zwischen Fachwerkständen' } }, { src: '/timeline/brief-1dcab9baef5b4f24ac4b46b88962a251-3.webp', alt: { en: 'Residents crossing the QLink market square between timber-framed stalls, and a merchant greeting a customer behind bread and jugs', de: 'Bewohner überqueren den Marktplatz zwischen Fachwerkständen' } }],
-    tags: ['qlink', 'rust', 'gamedev'],
-    project: 'QLink-preview',
-  },
   // From the social manager: 2026-12-03-brief-0bacec29bc83402bb64b2b114e270bc4.md
   {
     id: 'brief-0bacec29bc83402bb64b2b114e270bc4',
