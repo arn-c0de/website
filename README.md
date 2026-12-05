@@ -208,7 +208,9 @@ the projects and topics of the year and every post in order, all counted at buil
 review has a link-preview card of its own, drawn at deploy with the post cards.
 
 Timeline pictures are served in the size the slot needs: the deploy writes 480 and 800 px copies
-(`scripts/generate-image-variants.mjs`) and `lib/images.ts` lists them in `srcset`. Post and
+(`scripts/generate-image-variants.mjs`) and `lib/images.ts` lists them in `srcset`. The same
+script makes a 16 px stand-in per picture, shown blurred in the frame until the picture fades in;
+pointing at a picture swaps in the original at full resolution. Post and
 project pages have a print stylesheet, and `prefers-contrast: more` strengthens edges and
 secondary text (`app/styles/22-print-contrast.css`).
 

@@ -2,7 +2,7 @@ import variantData from '@/data/image-variants.json'
 import { asset } from './basePath'
 
 /** Per picture: its own size and the widths a smaller copy exists in. */
-export type ImageVariants = Record<string, { w: number; h: number; v: number[] }>
+export type ImageVariants = Record<string, { w: number; h: number; v: number[]; p?: string }>
 
 /** Site-relative path of a picture's smaller copy, as scripts/generate-image-variants.mjs writes it. */
 export function variantPath(src: string, width: number): string {
@@ -23,6 +23,14 @@ export function responsive(
   if (!known || known.v.length === 0) return { src: asset(src) }
   const srcSet = [...known.v.map((w) => `${asset(variantPath(src, w))} ${w}w`), `${asset(src)} ${known.w}w`].join(', ')
   return { src: asset(src), srcSet, sizes }
+}
+
+/**
+ * The tiny blurred stand-in of a picture, as a data URL, for its frame's
+ * background while the picture loads; undefined when none was generated.
+ */
+export function placeholder(src: string, variants: ImageVariants = variantData as ImageVariants): string | undefined {
+  return variants[src]?.p
 }
 
 /** A post card: a third of the page on a desktop, a thumbnail beside the text on a phone. */

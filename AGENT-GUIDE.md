@@ -92,7 +92,8 @@ the tab sorts by status, then date.
   `series` object of the same file (title in both languages). The post pages then show "Part n of m"
   and link the parts oldest first; order comes from the dates, nothing is numbered by hand.
 - Smaller copies of the pictures (480 and 800 px) are written at deploy by
-  `scripts/generate-image-variants.mjs` and picked by the browser through `srcset` (`lib/images.ts`).
+  `scripts/generate-image-variants.mjs` and picked by the browser through `srcset` (`lib/images.ts`),
+  with a 16 px blurred stand-in per picture for its frame while it loads (`placeholder()`).
   Nothing to do per picture; run the script locally to see them in `npm run dev`.
 - Every entry gets its own page, a feed item and a sitemap entry automatically. A tag used on two
   or more posts gets a page at `/timeline/tag/<tag>/` too, so reuse existing tags where they fit.

@@ -7,7 +7,8 @@
  * For every picture under public/timeline/ it writes a WebP per width in
  * WIDTHS to public/timeline/w/<width>/… (only widths clearly below the
  * original's) and lists them in data/image-variants.json, which is what
- * `lib/images.ts` turns into `srcset`. Neither the copies nor a filled list
+ * `lib/images.ts` turns into `srcset`, together with a tiny blurred stand-in
+ * per picture for the frame while it loads. Neither the copies nor a filled list
  * are committed: the deploy runs this after the channel's thumbnails are
  * fetched and before the build. Without a run the list is empty and every
  * picture is served as it is, so nothing depends on it.
@@ -25,6 +26,8 @@ const outDir = join(srcDir, 'w')
 
 /** 480 for cards and thumbnails, 800 for a full-width picture on a phone. */
 const WIDTHS = [480, 800]
+/** Width of the blurred stand-in shown while a picture loads. */
+const PLACEHOLDER_WIDTH = 16
 /** A copy barely smaller than the original saves nothing worth a file. */
 const MIN_GAIN = 1.2
 
@@ -45,7 +48,6 @@ for (const file of pictures(srcDir).sort()) {
   const { width, height } = await sharp(file).metadata()
   if (!width || !height) continue
   const widths = WIDTHS.filter((w) => width >= w * MIN_GAIN)
-  if (widths.length === 0) continue
   for (const w of widths) {
     const target = join(outDir, String(w), rel.replace(/\.[^.]+$/, '.webp'))
     wanted.add(target)
@@ -55,7 +57,10 @@ for (const file of pictures(srcDir).sort()) {
     await sharp(file).resize({ width: w }).webp({ quality: 78, effort: 5 }).toFile(target)
     written++
   }
-  manifest[`/timeline/${rel}`] = { w: width, h: height, v: widths }
+  // A 16 px copy, about 90 bytes, shown stretched (and so blurred) in the
+  // picture's frame until the picture itself has loaded.
+  const tiny = await sharp(file).resize({ width: PLACEHOLDER_WIDTH }).webp({ quality: 40 }).toBuffer()
+  manifest[`/timeline/${rel}`] = { w: width, h: height, v: widths, p: `data:image/webp;base64,${tiny.toString('base64')}` }
 }
 
 // A removed or renamed source takes its copies with it.
@@ -70,4 +75,4 @@ function prune(dir) {
 prune(outDir)
 
 writeFileSync(join(root, 'data', 'image-variants.json'), `${JSON.stringify(manifest, null, 2)}\n`)
-console.log(`${Object.keys(manifest).length} picture(s) with smaller copies, ${written} file(s) written`)
+console.log(`${Object.keys(manifest).length} picture(s) listed, ${written} file(s) written`)

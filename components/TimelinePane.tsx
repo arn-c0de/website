@@ -14,7 +14,7 @@ import {
   type TimelineYouTube,
 } from '@/timeline.config'
 import { asset } from '@/lib/basePath'
-import { FIGURE_SIZES, responsive } from '@/lib/images'
+import { FIGURE_SIZES, placeholder, responsive } from '@/lib/images'
 import { reviewPath, reviewYears } from '@/lib/review'
 import { useTimelineTarget } from '@/lib/timelineTarget'
 import { FEED_PATH } from '@/lib/feed'
@@ -559,10 +559,43 @@ export function Figure({
   const { t } = useI18n()
   const alt = pick(image.alt, locale)
   const caption = pick(image.caption, locale)
+  const fit = image.fit ?? 'cover'
+  // Until the picture has loaded its frame shows a 16 px copy stretched to
+  // fit, so a blurred hint of it is there at once; the picture then fades
+  // in over it. Only marked as loading once the page runs, and only when it
+  // has not arrived yet, so without script nothing is ever hidden.
+  const blur = fit === 'cover' ? placeholder(image.src) : undefined
+  const [loading, setLoading] = useState(false)
+  const imgRef = useRef<HTMLImageElement>(null)
+  useEffect(() => {
+    if (imgRef.current && !imgRef.current.complete) setLoading(true)
+  }, [])
+  // Pointing at a picture swaps in the original at full resolution, which
+  // also has it ready when it is enlarged.
+  const [full, setFull] = useState(false)
+  const sharpen = () => setFull(true)
+  const picture = full ? { src: asset(image.src) } : responsive(image.src, sizes)
   return (
-    <figure className={slotClass(slot)} data-fit={image.fit ?? 'cover'}>
-      <button type="button" className="tl-figure__zoom" onClick={() => onZoom(image)} aria-label={t('Enlarge image: {alt}', { alt })}>
-        <img {...responsive(image.src, sizes)} alt={alt} loading="lazy" decoding="async" />
+    <figure className={slotClass(slot)} data-fit={fit}>
+      <button
+        type="button"
+        className="tl-figure__zoom"
+        onClick={() => onZoom(image)}
+        onPointerEnter={sharpen}
+        onFocus={sharpen}
+        aria-label={t('Enlarge image: {alt}', { alt })}
+        style={blur ? { backgroundImage: `url(${blur})` } : undefined}
+      >
+        <img
+          ref={imgRef}
+          {...picture}
+          alt={alt}
+          loading="lazy"
+          decoding="async"
+          data-loading={loading || undefined}
+          onLoad={() => setLoading(false)}
+          onError={() => setLoading(false)}
+        />
       </button>
       {caption && <figcaption>{caption}</figcaption>}
     </figure>

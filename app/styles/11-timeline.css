@@ -325,6 +325,33 @@
   transform: scale(1.04);
 }
 
+/* The blurred stand-in: a 16 px copy stretched over the frame (set inline),
+   which the browser's smoothing turns into a soft hint of the picture. */
+.tl-figure__zoom[style] {
+  background-size: cover;
+  background-position: center;
+}
+
+.tl-figure img {
+  opacity: 1;
+  filter: none;
+  transition:
+    transform 0.5s var(--ease),
+    opacity 0.35s ease,
+    filter 0.5s ease;
+}
+
+.tl-figure img[data-loading] {
+  opacity: 0;
+  filter: blur(8px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tl-figure img {
+    transition: none;
+  }
+}
+
 .tl-figure figcaption {
   position: absolute;
   left: 12px;
