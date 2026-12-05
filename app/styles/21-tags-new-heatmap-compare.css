@@ -294,3 +294,26 @@
 .prow__icon--mono::before {
   content: attr(data-initial);
 }
+
+/* Timeline tab: the most used tags under the filters. */
+.tl-topics {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 14px 0 6px;
+}
+
+.tl-topics__label {
+  font-size: 12px;
+  color: var(--text-faint);
+}
+
+/* Post page: related posts above the older/newer links. */
+.post__related {
+  margin-top: 40px;
+}
+
+.post__related .pp-label {
+  margin-bottom: 14px;
+}

@@ -14,6 +14,7 @@ import {
   latestEntries,
   paragraphs,
   pick,
+  relatedEntries,
 } from '@/lib/timeline'
 import type { TimelineImage, TimelineMedia } from '@/timeline.config'
 import { LinkIcon } from './Icons'
@@ -21,6 +22,7 @@ import CompareFigure from './CompareFigure'
 import DataTable from './DataTable'
 import PageChrome, { CopyPageLink } from './PageChrome'
 import { Figure, HelpWanted, Lightbox, VideoFigure, YouTubeFigure } from './TimelinePane'
+import PostCard from './PostCard'
 import ProjectIcon from './ProjectIcon'
 import TagRow from './TagRow'
 
@@ -50,6 +52,11 @@ function Content({ id }: { id: string }) {
   const entry = posts[index]
   const newer = index > 0 ? posts[index - 1] : null
   const older = index < posts.length - 1 ? posts[index + 1] : null
+  // Older and newer are linked below already; related posts skip them.
+  const related = useMemo(
+    () => relatedEntries(posts.filter((e) => e !== older && e !== newer), entry),
+    [posts, entry, older, newer],
+  )
   const project = entry.project ? projects.find((p) => p.name === entry.project) : undefined
   const media: TimelineMedia[] = entry.media ?? entry.images ?? []
   const pictures = media.filter((m): m is TimelineImage => 'src' in m)
@@ -120,6 +127,17 @@ function Content({ id }: { id: string }) {
             <CopyPageLink />
           </div>
         </div>
+
+        {related.length > 0 && (
+          <section className="post__related">
+            <h2 className="pp-label">{t('Related posts')}</h2>
+            <div className="latest">
+              {related.map((e) => (
+                <PostCard key={e.id} entry={e} />
+              ))}
+            </div>
+          </section>
+        )}
 
         {(older || newer) && (
           <nav className="post__nav" aria-label={labels.timeline}>

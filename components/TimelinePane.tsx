@@ -28,6 +28,8 @@ import {
   hasVideo,
   pick,
   sortTimeline,
+  tagPages,
+  tagPath,
 } from '@/lib/timeline'
 import { youtubeEmbedUrl, youtubeId, youtubeStart, youtubeWatchUrl } from '@/lib/video'
 import { ArrowIcon, CheckIcon, CloseIcon, LinkIcon, PlayIcon } from './Icons'
@@ -51,7 +53,7 @@ export default function TimelinePane({
   projects: Project[]
   onOpenProject: (name: string) => void
 }) {
-  const { t, locale, labels } = useI18n()
+  const { t, locale, labels, href } = useI18n()
   const [filter, setFilter] = useState<TimelineStatus | 'all' | 'video'>('all')
   const [project, setProject] = useState('all')
   const [year, setYear] = useState('all')
@@ -60,6 +62,8 @@ export default function TimelinePane({
   // Hand-written entries plus the channel's videos, fetched at build time.
   const all = useMemo(() => allTimelineEntries(projects), [projects])
   const sorted = useMemo(() => sortTimeline(all), [all])
+  // The most used tags, each a way to its page.
+  const topics = useMemo(() => tagPages(all).slice(0, 14), [all])
   const known = useMemo(() => new Set(projects.map((p) => p.name)), [projects])
   const icons = useMemo(() => new Map(projects.map((p) => [p.name, p])), [projects])
   const titles = useMemo(() => new Map(projects.map((p) => [p.name, p.title])), [projects])
@@ -193,6 +197,22 @@ export default function TimelinePane({
           </button>
         )}
       </div>
+
+      {topics.length > 0 && (
+        <nav className="tl-topics" aria-label={t('Tags')}>
+          <span className="tl-topics__label">{t('Tags')}</span>
+          <ul className="tagp__cloud">
+            {topics.map(({ tag, count }) => (
+              <li key={tag}>
+                <a className="tagp__chip" href={href(tagPath(tag))}>
+                  #{tag}
+                  <span className="tagp__n">{count}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
 
       {groups.length === 0 && <p className="tl-empty">{t('No entries match these filters.')}</p>}
 

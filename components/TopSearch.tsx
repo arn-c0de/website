@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { asset } from '@/lib/basePath'
 import { searchProjects } from '@/lib/github'
-import { allTimelineEntries, entryHasPage, entryPath, formatTimelineDate, latestEntries, pick } from '@/lib/timeline'
+import { allTimelineEntries, entryHasPage, entryPath, formatTimelineDate, latestEntries, pick, tagPages, tagPath } from '@/lib/timeline'
 import type { Project } from '@/lib/types'
 import { useI18n } from '@/lib/i18n'
 import type { Tab } from '@/lib/useAppState'
@@ -11,7 +11,7 @@ import { SearchIcon, StarIcon } from './Icons'
 
 interface Command {
   id: string
-  group: 'Navigate' | 'Projects' | 'Posts' | 'Links'
+  group: 'Navigate' | 'Projects' | 'Posts' | 'Tags' | 'Links'
   name: string
   hint?: string
   meta?: string
@@ -86,6 +86,7 @@ export default function TopSearch({
     () => latestEntries(allTimelineEntries(projects), Infinity).filter(entryHasPage),
     [projects],
   )
+  const tags = useMemo(() => tagPages(allTimelineEntries(projects)), [projects])
   const commands = useMemo<Command[]>(() => {
     const tabs: { tab: Tab; label: string; hint: string }[] = [
       { tab: 'overview', label: labels.overview, hint: tr('A bit of everything on one page') },
@@ -109,6 +110,8 @@ export default function TopSearch({
           )
           .slice(0, 6)
       : []
+    // Tags with a page, matched by name: a way into everything on one topic.
+    const matchedTags = q ? tags.filter(({ tag }) => tag.includes(q)).slice(0, 4) : []
 
     return [
       ...tabs.map<Command>((t) => ({
@@ -130,6 +133,16 @@ export default function TopSearch({
         run: () => {
           onOpenProject(p.name)
           close()
+        },
+      })),
+      ...matchedTags.map<Command>(({ tag, count }) => ({
+        id: `tag:${tag}`,
+        group: 'Tags',
+        name: `#${tag}`,
+        hint: tr(count === 1 ? '{n} post' : '{n} posts', { n: count }),
+        run: () => {
+          close()
+          location.href = href(tagPath(tag))
         },
       })),
       ...matchedPosts.map<Command>((e) => ({
@@ -164,7 +177,7 @@ export default function TopSearch({
         },
       },
     ]
-  }, [projects, posts, query, locale, onNavigate, onOpenProject, onStartRequest, close, tr, labels])
+  }, [projects, posts, tags, query, locale, onNavigate, onOpenProject, onStartRequest, close, tr, labels])
 
   // Tab entries are filtered by name, project entries are pre-filtered above.
   const results = useMemo(() => {
@@ -174,6 +187,7 @@ export default function TopSearch({
       (c) =>
         c.group === 'Projects' ||
         c.group === 'Posts' ||
+        c.group === 'Tags' ||
         `${c.name} ${c.hint ?? ''}`.toLowerCase().includes(q),
     )
   }, [commands, query])

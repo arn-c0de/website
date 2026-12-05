@@ -154,3 +154,25 @@ export function entriesWithTag(entries: readonly TimelineEntry[], tag: string): 
   const slug = tagSlug(tag)
   return latestEntries(entries, Infinity).filter((e) => entryHasPage(e) && (e.tags ?? []).some((t) => tagSlug(t) === slug))
 }
+
+/**
+ * Posts close to `entry`, for the end of its page: a shared tag counts one,
+ * the same project two. Posts sharing nothing are left out; ties go to the
+ * newer post.
+ */
+export function relatedEntries(entries: readonly TimelineEntry[], entry: TimelineEntry, count = 3): TimelineEntry[] {
+  const tags = new Set((entry.tags ?? []).map(tagSlug))
+  return latestEntries(entries, Infinity)
+    .filter((e) => e.id !== entry.id && entryHasPage(e))
+    .map((e, index) => ({
+      e,
+      index,
+      score:
+        (entry.project && e.project === entry.project ? 2 : 0) +
+        new Set((e.tags ?? []).map(tagSlug).filter((t) => tags.has(t))).size,
+    }))
+    .filter(({ score }) => score > 0)
+    .sort((a, b) => b.score - a.score || a.index - b.index)
+    .slice(0, count)
+    .map(({ e }) => e)
+}

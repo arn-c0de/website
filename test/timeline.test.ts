@@ -103,3 +103,19 @@ test('tags get a page once two posts share them, and the page lists exactly thos
   assert.deepEqual(entriesWithTag(entries, 'rust').map((x: { id: string }) => x.id), ['a', 'b'])
   assert.equal(tagPath('M1'), '/timeline/tag/m1/')
 })
+
+test('related posts: same project and shared tags, closest first, never the post itself', async () => {
+  const { relatedEntries } = await import('../lib/timeline.ts')
+  const e = (id: string, date: string, tags: string[], project?: string) =>
+    ({ id, status: 'done', date, title: id, tags, project }) as never
+  const post = e('p', '2026-05-10', ['rust', 'gpu'], 'Q')
+  const entries = [
+    post,
+    e('same-project', '2026-05-01', [], 'Q'),
+    e('two-tags', '2026-05-02', ['Rust', 'gpu']),
+    e('one-tag-new', '2026-05-09', ['rust']),
+    e('one-tag-old', '2026-01-01', ['gpu']),
+    e('nothing', '2026-05-11', ['other']),
+  ]
+  assert.deepEqual(relatedEntries(entries, post).map((x: { id: string }) => x.id), ['two-tags', 'same-project', 'one-tag-new'])
+})

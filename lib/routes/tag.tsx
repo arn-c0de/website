@@ -5,7 +5,7 @@ import { OG_IMAGE, SITE_URL } from '@/lib/basePath'
 import { snapshotProjects } from '@/lib/github'
 import type { Locale } from '@/lib/i18n'
 import { localePath, pageAlternates } from '@/lib/localeRoutes'
-import { allTimelineEntries, tagPages, tagPath } from '@/lib/timeline'
+import { allTimelineEntries, entriesWithTag, entryPath, pick, tagPages, tagPath } from '@/lib/timeline'
 
 function tags() {
   return tagPages(allTimelineEntries(snapshotProjects()))
@@ -49,6 +49,38 @@ export function tagMetadata(tag: string, locale: Locale): Metadata {
 }
 
 export function TagRoute({ tag, locale }: { tag: string; locale: Locale }) {
-  if (!tags().some((t) => t.tag === tag)) notFound()
-  return <TimelineTagPage tag={tag} locale={locale} />
+  const found = tags().find((t) => t.tag === tag)
+  if (!found) notFound()
+  const posts = entriesWithTag(allTimelineEntries(snapshotProjects()), tag)
+  const { title, description } = COPY[locale](tag, found.count)
+
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: title,
+    description,
+    inLanguage: locale,
+    url: `${SITE_URL}${localePath(tagPath(tag), locale)}`,
+    about: tag,
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: posts.length,
+      itemListElement: posts.map((e, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        url: `${SITE_URL}${localePath(entryPath(e.id), locale)}`,
+        name: pick(e.title, locale),
+      })),
+    },
+  }
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
+      />
+      <TimelineTagPage tag={tag} locale={locale} />
+    </>
+  )
 }

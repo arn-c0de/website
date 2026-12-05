@@ -182,6 +182,12 @@ QLink has a feed of its own with only its entries, `/qlink/feed.xml` and `/de/ql
 A tag on at least two posts gets a page, `/timeline/tag/<tag>/`, listing those posts newest first
 with the other tags below (`tagPages()` in `lib/timeline.ts`, `components/TimelineTagPage.tsx`).
 Those tags link to their page wherever a post shows them; a tag on one post stays plain text.
+The timeline tab lists the most used ones under its filters, and the search (⌘K) finds them
+by name. Each tag page carries `CollectionPage` structured data with its posts.
+
+A post's page ends with up to three related posts (`relatedEntries()` in `lib/timeline.ts`): the
+same project counts two, each shared tag one, and the older/newer neighbours are left out since
+they are linked right below.
 
 Posts newer than the visitor's last visit carry a "New" badge on the overview and in the
 timeline. The last visit is kept in the browser only (`lib/useLastVisit.ts`); a first visit marks
