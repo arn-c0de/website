@@ -423,6 +423,7 @@ export const DE: Record<string, string> = {
   'Other tags': 'Weitere Schlagwörter',
   'Related posts': 'Ähnliche Beiträge',
   Series: 'Serie',
+  'Show {n} older entries': '{n} ältere Einträge anzeigen',
   'Filter by series': 'Nach Serie filtern',
   'All series': 'Alle Serien',
   'Show only this series': 'Nur diese Serie anzeigen',

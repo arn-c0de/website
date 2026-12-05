@@ -1,5 +1,6 @@
 'use client'
 
+import { setTimelineTarget } from '@/lib/timelineTarget'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { asset } from '@/lib/basePath'
@@ -293,12 +294,14 @@ function AppShellContent() {
   const openTimeline = useCallback(
     (id?: string) => {
       selectTab('timeline')
+      // Older entries are folded away; this tells the tab which one is wanted.
+      setTimelineTarget(id ?? null)
       if (!id) return
       let tries = 0
       const seek = () => {
         const el = document.getElementById(`tl-${id}`)
         if (el) el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' })
-        else if (++tries < 20) requestAnimationFrame(seek)
+        else if (++tries < 60) requestAnimationFrame(seek)
       }
       requestAnimationFrame(seek)
     },

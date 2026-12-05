@@ -209,6 +209,11 @@ Timeline pictures are served in the size the slot needs: the deploy writes 480 a
 project pages have a print stylesheet, and `prefers-contrast: more` strengthens edges and
 secondary text (`app/styles/22-print-contrast.css`).
 
+Unfiltered, the tab starts with the newest fifteen done entries and a button for the rest; a
+filter, or a link to an older entry (`#tl-<id>`), shows them all (`DONE_FIRST` in
+`components/TimelinePane.tsx`, `lib/timelineTarget.ts`). Post, tag, review and project pages carry
+`BreadcrumbList` structured data: overview, tab, page (`lib/breadcrumbs.ts`).
+
 Posts newer than the visitor's last visit carry a "New" badge on the overview and in the
 timeline. The last visit is kept in the browser only (`lib/useLastVisit.ts`); a first visit marks
 nothing.

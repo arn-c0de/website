@@ -971,3 +971,9 @@ a.tl-year__label:focus-visible {
   font-size: var(--fs-xs);
   color: var(--text-faint);
 }
+
+/* The rest of the done list, on request. */
+.tl-older {
+  display: flex;
+  margin: 8px auto 0;
+}

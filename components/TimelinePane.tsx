@@ -16,6 +16,7 @@ import {
 import { asset } from '@/lib/basePath'
 import { FIGURE_SIZES, responsive } from '@/lib/images'
 import { reviewPath, reviewYears } from '@/lib/review'
+import { useTimelineTarget } from '@/lib/timelineTarget'
 import { FEED_PATH } from '@/lib/feed'
 import { useI18n, type Locale } from '@/lib/i18n'
 import type { Project } from '@/lib/types'
@@ -51,6 +52,10 @@ const STATUS_LABEL: Record<TimelineStatus, string> = {
   done: 'Done',
 }
 
+/** How many done entries the unfiltered tab starts with, and how few more are not worth a button. */
+const DONE_FIRST = 15
+const DONE_SLACK = 5
+
 export default function TimelinePane({
   projects,
   onOpenProject,
@@ -63,6 +68,9 @@ export default function TimelinePane({
   const [project, setProject] = useState('all')
   const [year, setYear] = useState('all')
   const [series, setSeries] = useState('all')
+  // The done list starts with its newest entries; the rest come on request.
+  const [older, setOlder] = useState(false)
+  const target = useTimelineTarget()
   const [zoomed, setZoomed] = useState<TimelineImage | null>(null)
 
   // Hand-written entries plus the channel's videos, fetched at build time.
@@ -150,6 +158,16 @@ export default function TimelinePane({
   const groups = ORDER.filter((s) => filter === 'all' || filter === 'video' || filter === s)
     .map((status) => ({ status, entries: visible.filter((e) => e.status === status) }))
     .filter((g) => g.entries.length > 0)
+
+  // Everything that is done, in full, is sixty cards and their pictures and
+  // growing. Unfiltered, the tab starts with the newest; a filter, the
+  // button or a link to an older entry shows them all.
+  const shown = (status: TimelineStatus, entries: TimelineEntry[]) => {
+    if (status !== 'done' || older || narrowed || filter !== 'all') return entries
+    if (entries.length <= DONE_FIRST + DONE_SLACK) return entries
+    if (target && entries.findIndex((e) => e.id === target) >= DONE_FIRST) return entries
+    return entries.slice(0, DONE_FIRST)
+  }
 
   return (
     <div className="pane timeline">
@@ -309,7 +327,7 @@ export default function TimelinePane({
           )}
 
           <ol className="tl-list">
-            {entries.map((entry, i) => {
+            {shown(status, entries).map((entry, i, entries) => {
               // Done entries span years; a marker where the year changes keeps
               // a long list scannable. The first year is the section itself.
               const year = entry.date?.slice(0, 4)
@@ -344,6 +362,11 @@ export default function TimelinePane({
               ]
             })}
           </ol>
+          {shown(status, entries).length < entries.length && (
+            <button type="button" className="btn tl-older" onClick={() => setOlder(true)}>
+              {t('Show {n} older entries', { n: entries.length - shown(status, entries).length })}
+            </button>
+          )}
         </section>
       ))}
 

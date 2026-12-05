@@ -1,3 +1,4 @@
+import Breadcrumbs from '@/components/Breadcrumbs'
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import type { Metadata } from 'next'
@@ -96,6 +97,7 @@ export function ProjectRoute({ slug, locale }: { slug: string; locale: Locale })
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
+      <Breadcrumbs section="projects" name={project.title} path={`/projects/${projectSlug(project)}/`} locale={locale} />
       <ProjectPage
         name={project.name}
         readme={bakedReadme(project.name)}

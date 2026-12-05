@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import TimelineTagPage from '@/components/TimelineTagPage'
 import { OG_IMAGE, SITE_URL } from '@/lib/basePath'
+import Breadcrumbs from '@/components/Breadcrumbs'
 import { snapshotProjects } from '@/lib/github'
 import { tagFeed } from '@/lib/feed'
 import type { Locale } from '@/lib/i18n'
@@ -83,6 +84,7 @@ export function TagRoute({ tag, locale }: { tag: string; locale: Locale }) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
+      <Breadcrumbs section="timeline" name={`#${tag}`} path={tagPath(tag)} locale={locale} />
       <TimelineTagPage tag={tag} locale={locale} />
     </>
   )
