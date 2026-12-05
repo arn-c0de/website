@@ -1339,6 +1339,18 @@ const timeline: TimelineEntry[] = [
     tags: ['qlink', 'gamedev', 'simulation'],
     project: 'QLink-preview',
   },
+  // From the social manager: 2026-12-05-brief-e0fe61fcf0b04af3bbc227500443ccd4.md
+  {
+    id: 'brief-e0fe61fcf0b04af3bbc227500443ccd4',
+    status: 'done',
+    date: '2026-12-05T12:24',
+    title: { en: 'QLink engine: indoor smoke escapes through a shutter', de: 'QLink-Engine: Rauch im Innenraum entweicht durch eine Klappe' },
+    text: { en: 'A wood fire\'s smoke collects under the ceiling and drifts upstairs. When the shutter opens, it slips outside just beneath it. Captured in real time in the QLink engine and shown in time-lapse.', de: 'Der Rauch eines Holzfeuers sammelt sich unter der Decke und zieht nach oben. Öffnet sich die Klappe, entweicht er direkt unterhalb davon nach draußen. In Echtzeit in der QLink-Engine aufgenommen und im Zeitraffer gezeigt.' },
+    layout: 'image-right',
+    media: [{ src: '/timeline/brief-e0fe61fcf0b04af3bbc227500443ccd4.webp', alt: { en: 'Smoke simulation test in the QLink engine: chimney smoke drifting over rooftops at dusk', de: 'Rauchsimulation in der QLink-Engine: Schornsteinrauch zieht in der Dämmerung über die Dächer' } }],
+    tags: ['qlink', 'simulation', 'smoke'],
+    project: 'QLink-preview',
+  },
 ]
 
 export default timeline
