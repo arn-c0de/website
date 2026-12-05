@@ -27,9 +27,11 @@ import {
 } from './Icons'
 
 /*
- * Only the overview is in the first load. The other tabs, the project panel
- * and the request dialog are chunks of their own, fetched in the background
- * once the page is idle (see `preloadPanes`), so switching stays instant.
+ * Only the overview is in the first load. The other tabs are chunks of their
+ * own, fetched in the background once the page is idle (see `preloadPanes`),
+ * so switching stays instant. The project panel and the request dialog, which
+ * most visits never open, are fetched on the first touch, click or key press
+ * instead (see `preloadOnIntent`), still well before either can be opened.
  */
 const loadAbout = () => import('./AboutPane')
 const loadContact = () => import('./ContactPane')
@@ -49,9 +51,24 @@ const ProjectPanel = dynamic(loadPanel)
 const RequestModal = dynamic(loadRequest)
 
 function preloadPanes() {
-  for (const load of [loadProjectsPane, loadTimeline, loadPanel, loadRequest, loadAbout, loadContact, loadStack]) {
+  for (const load of [loadProjectsPane, loadTimeline, loadAbout, loadContact, loadStack]) {
     load().catch(() => {})
   }
+}
+
+const INTENT_EVENTS = ['pointerdown', 'keydown', 'touchstart'] as const
+
+/** Fetches the panel and the dialog at the visitor's first interaction; returns the cleanup. */
+function preloadOnIntent(): () => void {
+  const load = () => {
+    stop()
+    for (const chunk of [loadPanel, loadRequest]) chunk().catch(() => {})
+  }
+  const stop = () => {
+    for (const type of INTENT_EVENTS) window.removeEventListener(type, load, true)
+  }
+  for (const type of INTENT_EVENTS) window.addEventListener(type, load, { capture: true, passive: true })
+  return stop
 }
 
 
@@ -168,6 +185,7 @@ function AppShellContent() {
   useEffect(() => {
     const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 1500))
     idle(preloadPanes)
+    return preloadOnIntent()
   }, [])
 
   useEffect(() => {
