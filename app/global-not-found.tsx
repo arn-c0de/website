@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { asset } from '@/lib/basePath'
+import { BASE_PATH, asset } from '@/lib/basePath'
 import { RootDocument, rootMetadata, rootViewport } from '@/lib/rootLayout'
 
 /**
@@ -23,6 +23,24 @@ export const metadata: Metadata = {
   robots: { index: false, follow: true },
 }
 
+/**
+ * English lives at the root and German under /de/, so /en/… is a natural
+ * guess that is not a page. GitHub Pages cannot redirect, but it serves this
+ * file for the miss: forward to the same address without the /en, before
+ * anything is painted. replace() keeps the wrong address out of the history.
+ */
+const forwardEnglish = `
+try {
+  var base = ${JSON.stringify(BASE_PATH)};
+  var p = location.pathname.slice(base.length);
+  if (p === '/en' || p.indexOf('/en/') === 0) {
+    // Asking for /en is choosing English: remember it, or a German browser is sent on to /de/.
+    try { localStorage.setItem('locale', 'en'); } catch (e) {}
+    location.replace(base + (p.slice(3) || '/') + location.search + location.hash);
+  }
+} catch (e) {}
+`
+
 const WAYS_IN = [
   { href: '?tab=projects', label: 'Projects' },
   { href: '?tab=timeline', label: 'Timeline' },
@@ -36,7 +54,7 @@ export default function NotFound() {
   const home = asset('/')
 
   return (
-    <RootDocument lang="en">
+    <RootDocument lang="en" headScript={forwardEnglish}>
     <main className="main">
       <div className="pane">
         <div className="pane__head">

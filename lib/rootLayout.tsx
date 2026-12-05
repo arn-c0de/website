@@ -150,12 +150,22 @@ const videoJsonLd = (videoData as VideoData).videos.map((v) => ({
  * relabelled by a script: crawlers and readers without JavaScript see the
  * right language. Everything the two share lives here.
  */
-export function RootDocument({ lang, children }: { lang: 'en' | 'de'; children: React.ReactNode }) {
+export function RootDocument({
+  lang,
+  children,
+  headScript,
+}: {
+  lang: 'en' | 'de'
+  children: React.ReactNode
+  /** Runs before anything is painted; the 404 page uses it to forward /en/… addresses. */
+  headScript?: string
+}) {
   return (
     <html lang={lang} className={`${manrope.variable} ${fraunces.variable}`} suppressHydrationWarning>
       <head>
         <meta httpEquiv="Content-Security-Policy" content={CSP} />
         <script dangerouslySetInnerHTML={{ __html: themeBootstrap }} />
+        {headScript && <script dangerouslySetInnerHTML={{ __html: headScript }} />}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
