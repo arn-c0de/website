@@ -75,9 +75,10 @@ export default function ThemeToggle() {
       .catch(() => {})
   }
 
+  // The visible "AUTO" leads the name, so the button is found by what it shows (WCAG 2.5.3).
   const label =
     theme === 'system'
-      ? t('Theme: follows system')
+      ? `AUTO – ${t('Theme: follows system')}`
       : t(theme === 'dark' ? 'Theme: dark (click to change)' : 'Theme: light (click to change)')
 
   return (

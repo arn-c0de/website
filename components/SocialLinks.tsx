@@ -21,7 +21,8 @@ export default function SocialLinks({ variant = 'pills' }: { variant?: 'pills' |
             href={s.href}
             target="_blank"
             rel="me noopener noreferrer"
-            aria-label={t('{name}: {handle}', { name: s.name, handle: s.handle })}
+            // Pills show name and handle, which then are the name; icons need the label.
+            aria-label={variant === 'icons' ? t('{name}: {handle}', { name: s.name, handle: s.handle }) : undefined}
             title={variant === 'icons' ? `${s.name} ${s.handle}` : undefined}
           >
             <SocialIcon id={s.id} size={variant === 'icons' ? 15 : 16} />

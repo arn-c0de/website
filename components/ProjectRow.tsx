@@ -19,8 +19,7 @@ export default function ProjectRow({ project, onOpen }: { project: Project; onOp
         type="button"
         className="prow"
         onClick={() => onOpen(project.name)}
-        aria-label={t('Open details for {name}', { name: project.title })}
-      >
+        >
         {project.icon ? (
           <ProjectIcon src={project.icon} dark={project.iconDark} className="prow__icon" size={24} lazy />
         ) : project.language ? (
@@ -28,9 +27,7 @@ export default function ProjectRow({ project, onOpen }: { project: Project; onOp
             <LanguageIcon language={project.language} size={16} />
           </span>
         ) : (
-          <span className="prow__icon prow__icon--mono" aria-hidden>
-            {project.title.charAt(0)}
-          </span>
+          <span className="prow__icon prow__icon--mono" data-initial={project.title.charAt(0)} aria-hidden />
         )}
         <span className="prow__main">
           <span className="prow__title">

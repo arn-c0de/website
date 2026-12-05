@@ -49,7 +49,6 @@ export default function ProjectCard({
       style={{ '--i': index } as React.CSSProperties}
       data-reveal
       onClick={() => onOpen(project.name)}
-      aria-label={t('Open details for {name}', { name: project.title })}
     >
       <div className="card__head">
         {project.icon ? (
@@ -59,9 +58,7 @@ export default function ProjectCard({
             <LanguageIcon language={project.language} size={18} />
           </span>
         ) : (
-          <span className="card__icon card__icon--mono" aria-hidden>
-            {project.title.charAt(0)}
-          </span>
+          <span className="card__icon card__icon--mono" data-initial={project.title.charAt(0)} aria-hidden />
         )}
         {/* Not a heading: headings may not sit inside a button. */}
         <span className="card__title">{project.title}</span>

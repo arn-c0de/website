@@ -426,6 +426,17 @@ const S = { w: 800, label: 168, plot: 176, right: 12, head: 22, row: 20 }
 const S_PLOT_W = S.w - S.plot - S.right
 /** Names longer than this are cut — the lane, not the label, is the content. */
 const S_NAME_MAX = 21
+
+/**
+ * A lane's name cut to fit, at a word boundary where there is one, so every
+ * word shown is a whole word of the accessible name (WCAG 2.5.3).
+ */
+function shortName(title: string): string {
+  if (title.length <= S_NAME_MAX) return title
+  const cut = title.slice(0, S_NAME_MAX - 1)
+  const at = Math.max(cut.lastIndexOf('-'), cut.lastIndexOf(' '), cut.lastIndexOf('_'), cut.lastIndexOf('.'))
+  return `${at >= S_NAME_MAX / 2 ? cut.slice(0, at + 1) : cut}…`
+}
 /** A lane counts as current when its last push is this close to the newest one. */
 const RECENT_MS = 30 * 86_400_000
 
@@ -481,7 +492,7 @@ export function SpanChart({
               const start = x(Math.max(span.from, from))
               // A repository pushed the day it was created still needs a mark.
               const width = Math.max(6, x(span.to) - start)
-              const name = span.title.length > S_NAME_MAX ? `${span.title.slice(0, S_NAME_MAX - 1)}…` : span.title
+              const name = shortName(span.title)
 
               return (
                 <g

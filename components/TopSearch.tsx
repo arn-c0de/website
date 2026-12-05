@@ -225,7 +225,8 @@ export default function TopSearch({
         type="button"
         className="iconbtn tsearch__toggle"
         onClick={() => (open ? close() : openSearch())}
-        aria-label={open ? tr('Close search') : tr('Open search')}
+        aria-label={open ? tr('Close search') : `${tr('Open search')} ⌘K`}
+        aria-keyshortcuts="Meta+K Control+K"
         aria-expanded={open}
       >
         <SearchIcon />

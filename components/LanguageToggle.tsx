@@ -13,7 +13,10 @@ export default function LanguageToggle() {
   const { locale, setLocale } = useI18n()
   const other = locale === 'en' ? 'de' : 'en'
   const href = asset(counterpartPath(usePathname() || '/', other))
-  const label = locale === 'en' ? 'Auf Deutsch anzeigen' : 'Show in English'
+  const short = locale === 'en' ? 'DE' : 'EN'
+  // The visible "DE"/"EN" leads the accessible name, so speech control
+  // ("click DE") finds the link by what it shows (WCAG 2.5.3).
+  const label = locale === 'en' ? 'DE – Auf Deutsch anzeigen' : 'EN – Show in English'
   return (
     <a
       className="iconbtn langtoggle"
@@ -27,7 +30,7 @@ export default function LanguageToggle() {
         setLocale(other)
       }}
     >
-      {locale === 'en' ? 'DE' : 'EN'}
+      {short}
     </a>
   )
 }
