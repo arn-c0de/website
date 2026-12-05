@@ -2,13 +2,16 @@
 
 import { asset } from '@/lib/basePath'
 import { useI18n } from '@/lib/i18n'
+import { isNewSince } from '@/lib/lastVisit'
+import { useLastVisit } from '@/lib/useLastVisit'
 import { ageRestriction, entryPath, entryVisual, formatTimelineDate, hasVideo, pick } from '@/lib/timeline'
 import type { TimelineEntry } from '@/timeline.config'
 import { PlayIcon } from './Icons'
 
 /** A post as a card with its picture, date and title, linking to its page. Goes in a `.latest` grid. */
 export default function PostCard({ entry }: { entry: TimelineEntry }) {
-  const { locale, href } = useI18n()
+  const { t, locale, href } = useI18n()
+  const lastVisit = useLastVisit()
   const visual = entryVisual(entry)
   const adult = entry.media?.some((m) => 'youtube' in m && ageRestriction(m))
   return (
@@ -27,6 +30,7 @@ export default function PostCard({ entry }: { entry: TimelineEntry }) {
       <span className="latest__meta">
         <span className={`tl-dot tl-dot--${entry.status}`} aria-hidden />
         {entry.date && formatTimelineDate(entry.date, locale)}
+        {entry.status !== 'planned' && isNewSince(entry.date, lastVisit) && <span className="new-badge">{t('New')}</span>}
       </span>
       <span className="latest__title">{pick(entry.title, locale)}</span>
     </a>

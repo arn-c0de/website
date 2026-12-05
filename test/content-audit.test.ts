@@ -141,3 +141,14 @@ test('the same title twice within a week is reported once, as a likely double po
   })
   assert.deepEqual(kinds(findings).filter((k) => k.startsWith('duplicate-post')), ['duplicate-post:b'])
 })
+
+test('pictures over the size limit are reported, videos are not', () => {
+  const findings = audit({
+    timeline: [
+      entry('big', { images: [{ src: '/timeline/big.webp', alt: 'x' }] }),
+      entry('small', { images: [{ src: '/timeline/small.webp', alt: 'x' }] }),
+    ],
+    publicFileSize: (p) => (p.includes('big') ? 900_000 : 120_000),
+  })
+  assert.deepEqual(kinds(findings).filter((k) => k.startsWith('heavy-image')), ['heavy-image:big'])
+})

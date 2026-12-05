@@ -9,7 +9,7 @@
  * refresh keeps current, so "pushed after the newest timeline entry" is as
  * fresh as that snapshot.
  */
-import { existsSync } from 'node:fs'
+import { existsSync, statSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import config from '../projects.config.ts'
@@ -32,6 +32,7 @@ const findings = auditContent({
   icons,
   nowReviewed: nowList.reviewed,
   publicFileExists: (path) => existsSync(join(root, 'public', path)),
+  publicFileSize: (path) => statSync(join(root, 'public', path)).size,
   now,
 })
 

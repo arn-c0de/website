@@ -61,6 +61,8 @@ visible under Actions without running anything.
   date, and update `plannedNote` when a whole plan moved.
 - **`now-stale`**: an entry marked `now` for more than 45 days. Mark it `done`, or add a newer entry
   about what has happened since and keep that one as `now`.
+- **`heavy-image`**: a timeline picture over 350 KB. Re-encode it as WebP around 1200 px wide
+  (`cwebp -q 80 -resize 1200 0`).
 - **`duplicate-post`**: two entries with the same title within a week, usually a draft published
   twice. Keep one. Both pages are already live, so ask arn-c0de before deleting the other.
 - **`chore-due`**: a clean-up with a date (`CHORES` in `lib/contentAudit.ts`) is due and its file

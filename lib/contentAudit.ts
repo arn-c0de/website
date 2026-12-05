@@ -34,6 +34,8 @@ export interface AuditInput {
   nowReviewed?: string
   /** Whether a path under public/ exists, e.g. '/timeline/x.webp'. */
   publicFileExists: (path: string) => boolean
+  /** Size in bytes of a file under public/, when the caller can tell. */
+  publicFileSize?: (path: string) => number
   now: Date
 }
 
@@ -44,6 +46,8 @@ export const STALE_NOW_DAYS = 45
 export const ACTIVITY_GAP_DAYS = 30
 /** The "Currently building" list is checked again after this long. */
 export const NOW_REVIEW_DAYS = 60
+/** A timeline picture heavier than this slows every page that shows it. */
+export const HEAVY_IMAGE_KB = 350
 /** Descriptions shorter than this read as a placeholder on a card. */
 export const THIN_DESCRIPTION = 50
 
@@ -107,7 +111,7 @@ function mediaPaths(entry: TimelineEntry): string[] {
 const RANK: Record<AuditLevel, number> = { error: 0, warn: 1, info: 2 }
 
 export function auditContent(input: AuditInput): AuditFinding[] {
-  const { repos, config, privateNames, timeline, icons, nowReviewed, publicFileExists, now } = input
+  const { repos, config, privateNames, timeline, icons, nowReviewed, publicFileExists, publicFileSize, now } = input
   const findings: AuditFinding[] = []
   const add = (level: AuditLevel, kind: string, subject: string, message: string) =>
     findings.push({ level, kind, subject, message })
@@ -135,6 +139,10 @@ export function auditContent(input: AuditInput): AuditFinding[] {
     }
     for (const path of mediaPaths(entry)) {
       if (!publicFileExists(path)) add('error', 'missing-media', entry.id, `${path} is not in public/.`)
+      else if (publicFileSize && /\.(webp|jpe?g|png)$/i.test(path)) {
+        const kb = Math.round(publicFileSize(path) / 1000)
+        if (kb > HEAVY_IMAGE_KB) add('warn', 'heavy-image', entry.id, `${path} is ${kb} KB — re-encode it (WebP, ~1200 px wide) to stay under ${HEAVY_IMAGE_KB} KB.`)
+      }
     }
   }
 
