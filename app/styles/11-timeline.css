@@ -925,3 +925,14 @@
   font-size: 13px;
   color: var(--text-faint);
 }
+
+/* A year with a review page: its marker is the way there. */
+a.tl-year__label {
+  text-decoration: none;
+}
+
+a.tl-year__label:hover,
+a.tl-year__label:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}

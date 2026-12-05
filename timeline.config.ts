@@ -126,6 +126,11 @@ export interface TimelineEntry {
   /** Older name for `media` — pictures only; still read. */
   images?: TimelineImage[]
   tags?: string[]
+  /**
+   * Key of a series in `series` below: posts that continue one another. The
+   * post's page then says which part it is and links the others in order.
+   */
+  series?: string
   /** Repository name — adds an "Open project" button that opens its panel. */
   project?: string
   /**
@@ -195,6 +200,20 @@ export const youtube: YouTubeSettings = {
     },
   },
   overrides: {},
+}
+
+/**
+ * Series: posts that follow one another on one subject. Give a post
+ * `series: '<key>'` and it joins; the parts are ordered by date, oldest
+ * first, so nothing is numbered by hand. A series shows from its second
+ * post on.
+ */
+export const series: Record<string, { title: Localized }> = {
+  'qlink-weather': { title: { en: 'QLink: weather', de: 'QLink: Wetter' } },
+  'qlink-worlds': { title: { en: 'QLink: worlds and their residents', de: 'QLink: Welten und ihre Bewohner' } },
+  'qlink-smoke': { title: { en: 'QLink engine: smoke simulation', de: 'QLink-Engine: Rauchsimulation' } },
+  'deepvision-tracking': { title: { en: 'DeepVision-Web: Deep Zoom and tracking', de: 'DeepVision-Web: Deep Zoom und Tracking' } },
+  'deepvision-inspection': { title: { en: 'DeepVision-Web: inspection results', de: 'DeepVision-Web: Prüfergebnisse' } },
 }
 
 /** Shown under the "Planned" heading; leave empty for none. */
@@ -425,6 +444,7 @@ const timeline: TimelineEntry[] = [
   },
   {
     id: 'deepvision-simpleaoi-first-run',
+    series: 'deepvision-inspection',
     status: 'done',
     date: '2026-10-23',
     title: {
@@ -456,6 +476,7 @@ const timeline: TimelineEntry[] = [
   },
   {
     id: 'deepvision-update-2026-10-15-bridges',
+    series: 'deepvision-inspection',
     status: 'done',
     date: '2026-10-15T20:00',
     title: { en: 'DeepVision-Web: solder bridges are found better', de: 'DeepVision-Web: Lötbrücken werden besser erkannt' },
@@ -496,6 +517,7 @@ const timeline: TimelineEntry[] = [
   },
   {
     id: 'deepvision-update-2026-10-15',
+    series: 'deepvision-inspection',
     status: 'done',
     date: '2026-10-15',
     title: { en: 'DeepVision-Web: AI inspection on an unseen board', de: 'DeepVision-Web: KI-Prüfung an einer unbekannten Platine' },
@@ -542,6 +564,7 @@ const timeline: TimelineEntry[] = [
   },
   {
     id: 'deepvision-smooth-tracking',
+    series: 'deepvision-tracking',
     status: 'now',
     date: '2026-10-12T21:00',
     title: {
@@ -569,6 +592,7 @@ const timeline: TimelineEntry[] = [
   },
   {
     id: 'deepvision-fastaoi',
+    series: 'deepvision-tracking',
     status: 'now',
     date: '2026-10',
     title: { en: 'DeepVision-Web: FastAOI with Deep Zoom', de: 'DeepVision-Web: FastAOI mit Deep Zoom' },
@@ -596,6 +620,7 @@ const timeline: TimelineEntry[] = [
   // ── Done ───────────────────────────────────────────────────────────────
   {
     id: 'deepvision-deep-zoom',
+    series: 'deepvision-tracking',
     status: 'done',
     date: '2026-10-12',
     title: { en: 'DeepVision-Web: Deep Zoom with stabilized tracking works', de: 'DeepVision-Web: Deep Zoom mit stabilisiertem Tracking funktioniert' },
@@ -643,6 +668,7 @@ const timeline: TimelineEntry[] = [
   },
   {
     id: 'qlink-arena-wars-market-crossroads',
+    series: 'qlink-worlds',
     status: 'done',
     date: '2026-11-28',
     title: {
@@ -676,6 +702,7 @@ const timeline: TimelineEntry[] = [
   },
   {
     id: 'qlink-arena-biomes-no-mans-land',
+    series: 'qlink-worlds',
     status: 'done',
     date: '2026-11-23',
     title: {
@@ -753,6 +780,7 @@ const timeline: TimelineEntry[] = [
   },
   {
     id: 'qlink-weather-sound',
+    series: 'qlink-weather',
     status: 'done',
     date: '2026-10-11T17:00',
     title: {
@@ -775,6 +803,7 @@ const timeline: TimelineEntry[] = [
   },
   {
     id: 'qlink-weather',
+    series: 'qlink-weather',
     status: 'done',
     date: '2026-10-11T12:00',
     title: {
@@ -1298,6 +1327,7 @@ const timeline: TimelineEntry[] = [
   // From the social manager: 2026-11-29-brief-8a1607a6da9a40d981d6075657fe3778.md
   {
     id: 'qlink-rain-puddle-reflections',
+    series: 'qlink-weather',
     status: 'now',
     date: '2026-11-29T14:41',
     title: { en: 'QLink: rain, puddle physics and ground reflections', de: 'QLink: Regen, Pfützenphysik und Spiegelungen am Boden' },
@@ -1310,6 +1340,7 @@ const timeline: TimelineEntry[] = [
   // From the social manager: 2026-12-03-brief-0bacec29bc83402bb64b2b114e270bc4.md
   {
     id: 'brief-0bacec29bc83402bb64b2b114e270bc4',
+    series: 'qlink-worlds',
     status: 'done',
     date: '2026-12-03T17:17',
     title: { en: 'QLink: new textures, polished meshes and assets in the Market map', de: 'QLink: neue Texturen, überarbeitete Meshes und Assets in der Markt-Map' },
@@ -1322,6 +1353,7 @@ const timeline: TimelineEntry[] = [
   // From the social manager: 2026-12-03-brief-6e7e1060a4a24cd3a220fde0680b7f67.md
   {
     id: 'brief-6e7e1060a4a24cd3a220fde0680b7f67',
+    series: 'qlink-smoke',
     status: 'done',
     date: '2026-12-03T17:56',
     title: { en: 'QLink engine: chimney smoke at dusk', de: 'QLink-Engine: Schornsteinrauch in der Dämmerung' },
@@ -1334,6 +1366,7 @@ const timeline: TimelineEntry[] = [
   // From the social manager: 2026-12-05-brief-e0fe61fcf0b04af3bbc227500443ccd4.md
   {
     id: 'brief-e0fe61fcf0b04af3bbc227500443ccd4',
+    series: 'qlink-smoke',
     status: 'done',
     date: '2026-12-05T12:24',
     title: { en: 'QLink engine: indoor smoke escapes through a shutter', de: 'QLink-Engine: Rauch im Innenraum entweicht durch eine Klappe' },

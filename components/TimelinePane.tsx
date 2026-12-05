@@ -14,6 +14,7 @@ import {
 } from '@/timeline.config'
 import { asset } from '@/lib/basePath'
 import { FIGURE_SIZES, responsive } from '@/lib/images'
+import { reviewPath, reviewYears } from '@/lib/review'
 import { FEED_PATH } from '@/lib/feed'
 import { useI18n, type Locale } from '@/lib/i18n'
 import type { Project } from '@/lib/types'
@@ -66,6 +67,8 @@ export default function TimelinePane({
   const sorted = useMemo(() => sortTimeline(all), [all])
   // The most used tags, each a way to its page.
   const topics = useMemo(() => tagPages(all).slice(0, 14), [all])
+  // Years with a review page, newest first.
+  const reviews = useMemo(() => reviewYears(all), [all])
   const known = useMemo(() => new Set(projects.map((p) => p.name)), [projects])
   const icons = useMemo(() => new Map(projects.map((p) => [p.name, p])), [projects])
   const titles = useMemo(() => new Map(projects.map((p) => [p.name, p.title])), [projects])
@@ -137,6 +140,14 @@ export default function TimelinePane({
           <a className="tl-feed" href={asset(FEED_PATH[locale])} type="application/atom+xml">
             {t('Follow it as a feed')}
           </a>
+          {reviews[0] && (
+            <>
+              {' · '}
+              <a className="tl-feed" href={href(reviewPath(reviews[0]))}>
+                {t('{year} in review', { year: reviews[0] })}
+              </a>
+            </>
+          )}
           {newCount > 0 && (
             <>
               {' '}
@@ -272,7 +283,13 @@ export default function TimelinePane({
                 marker ? (
                   <li key={`year-${year}`} className="tl-year">
                     <span className="tl-year__rail" aria-hidden />
-                    <span className="tl-year__label">{year}</span>
+                    {reviews.includes(year) ? (
+                      <a className="tl-year__label" href={href(reviewPath(year))} title={t('{year} in review', { year })}>
+                        {year}
+                      </a>
+                    ) : (
+                      <span className="tl-year__label">{year}</span>
+                    )}
                   </li>
                 ) : null,
                 <Entry

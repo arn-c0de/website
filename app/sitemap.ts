@@ -4,6 +4,7 @@ import { snapshotProjects } from '@/lib/github'
 import { localePath } from '@/lib/localePath'
 import { pageProjects, projectSlug } from '@/lib/projectPages'
 import { allTimelineEntries, entriesWithTag, entryHasPage, entryPath, latestEntries, tagPages, tagPath } from '@/lib/timeline'
+import { reviewPath, reviewYears } from '@/lib/review'
 import type { TimelineEntry } from '@/timeline.config'
 
 // Required for `output: 'export'` — the sitemap is generated once at build time.
@@ -43,6 +44,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ({ tag }): Page => ({
         path: tagPath(tag),
         lastModified: newest(entriesWithTag(entries, tag)),
+        changeFrequency: 'weekly',
+        priority: 0.4,
+      }),
+    ),
+    ...reviewYears(entries).map(
+      (year): Page => ({
+        path: reviewPath(year),
+        lastModified: newest(entries.filter((e) => e.date?.startsWith(`${year}-`))),
         changeFrequency: 'weekly',
         priority: 0.4,
       }),

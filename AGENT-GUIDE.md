@@ -20,6 +20,8 @@ server and no database; everything the site says is in the repository.
 | Fill a project page with roadmap, milestones, features, changelog | in **that repo**: add `ROADMAP.md`, `MILESTONES.md`, `FEATURES.md`, `CHANGELOG.md` | 0 min here |
 | Show a different or extra markdown file on a project page | `projects.config.ts` → `overrides['<repo>'].docs` | 1 min |
 | Add or change a private project | `lib/privateProjects.ts` (+ `featured` in `projects.config.ts`) | 5 min |
+| Put posts into a series ("Part 2 of 3") | `timeline.config.ts` → `series`, then `series: '<key>'` on each post | 2 min |
+| Year in review (`/review/<year>/`) | nothing: counted from the timeline once a year has three posts | 0 min |
 | Hide, retitle or mark 18+ a channel video | `timeline.config.ts` → `youtube` | 1 min |
 | Change a long text (intro, About, QLink, DeepVision) | `lib/i18n-de.ts` → `LONG` (en + de side by side) | 2 min |
 | Translate a UI label | `lib/i18n-de.ts` → `DE` (key = the English text) | 1 min |
@@ -85,6 +87,12 @@ the tab sorts by status, then date.
 - Every visible text in English **and** German.
 - Before/after: `layout: 'compare'` with exactly two pictures in `media`, before first. Same size
   for both; a `caption` on each replaces the "Before"/"After" labels.
+- Series: posts that continue one another get `series: '<key>'`, with the key named once in the
+  `series` object of the same file (title in both languages). The post pages then show "Part n of m"
+  and link the parts oldest first; order comes from the dates, nothing is numbered by hand.
+- Smaller copies of the pictures (480 and 800 px) are written at deploy by
+  `scripts/generate-image-variants.mjs` and picked by the browser through `srcset` (`lib/images.ts`).
+  Nothing to do per picture; run the script locally to see them in `npm run dev`.
 - Every entry gets its own page, a feed item and a sitemap entry automatically. A tag used on two
   or more posts gets a page at `/timeline/tag/<tag>/` too, so reuse existing tags where they fit.
 

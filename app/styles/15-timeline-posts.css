@@ -129,3 +129,74 @@
     text-align: left;
   }
 }
+
+/* A post that is part of a series: which part, and the others in order. */
+.post__series {
+  margin: 32px 0 0;
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-panel);
+}
+
+.post__series-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin: 0 0 12px;
+}
+
+.post__series-head .pp-label {
+  margin: 0;
+}
+
+.post__series-title {
+  font-weight: 700;
+}
+
+.post__series-count {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--text-faint);
+}
+
+.post__series-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 22px;
+  font-size: 15px;
+}
+
+.post__series-list li::marker {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--text-faint);
+}
+
+.post__series-list a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 3px;
+}
+
+.post__series-list a:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+
+.post__series-list [aria-current] {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.post__series-list time {
+  margin-left: 10px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--text-faint);
+  white-space: nowrap;
+}

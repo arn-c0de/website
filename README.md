@@ -194,6 +194,18 @@ A post's page ends with up to three related posts (`relatedEntries()` in `lib/ti
 same project counts two, each shared tag one, and the older/newer neighbours are left out since
 they are linked right below.
 
+Posts that continue one another form a series (`series` in `timeline.config.ts`): each post's
+page says which part it is and links the others in order (`seriesOf()` in `lib/timeline.ts`).
+
+A year with three or more posts gets a review at `/review/<year>/`: figures, posts per month,
+the projects and topics of the year and every post in order, all counted at build time
+(`lib/review.ts`, `components/YearReviewPage.tsx`). The timeline tab links the newest one.
+
+Timeline pictures are served in the size the slot needs: the deploy writes 480 and 800 px copies
+(`scripts/generate-image-variants.mjs`) and `lib/images.ts` lists them in `srcset`. Post and
+project pages have a print stylesheet, and `prefers-contrast: more` strengthens edges and
+secondary text (`app/styles/22-print-contrast.css`).
+
 Posts newer than the visitor's last visit carry a "New" badge on the overview and in the
 timeline. The last visit is kept in the browser only (`lib/useLastVisit.ts`); a first visit marks
 nothing.

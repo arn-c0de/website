@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { existsSync } from 'node:fs'
-import timeline, { type Localized } from '../timeline.config.ts'
+import timeline, { series, type Localized } from '../timeline.config.ts'
 import { youtubeId } from '../lib/video.ts'
 
 const STATUSES = ['planned', 'now', 'done']
@@ -118,4 +118,30 @@ test('related posts: same project and shared tags, closest first, never the post
     e('nothing', '2026-05-11', ['other']),
   ]
   assert.deepEqual(relatedEntries(entries, post).map((x: { id: string }) => x.id), ['two-tags', 'same-project', 'one-tag-new'])
+})
+
+test('every series is named in both languages and every post names a known one', () => {
+  for (const [key, value] of Object.entries(series)) {
+    assert.ok(/^[a-z0-9-]+$/.test(key), `${key}: series key should be lowercase-with-dashes`)
+    bothLanguages(value.title, `series.${key}.title`)
+    assert.ok(timeline.some((e) => e.series === key), `series '${key}' has no post`)
+  }
+  for (const e of timeline) if (e.series) assert.ok(series[e.series], `${e.id}: unknown series '${e.series}'`)
+})
+
+test('a series orders its parts oldest first and needs a second part to show', async () => {
+  const { seriesOf } = await import('../lib/timeline.ts')
+  const known = { s: { title: 'S' } }
+  const post = (id: string, date: string, extra = {}) =>
+    ({ id, status: 'done' as const, date, title: id, text: '', series: 's', ...extra })
+  const a = post('a', '2026-01-10')
+  const b = post('b', '2026-03-01')
+  const c = post('c', '2026-02')
+  const planned = { ...post('p', '2027-01'), status: 'planned' as const }
+  const found = seriesOf([b, planned, a, c], c, known)
+  assert.deepEqual(found?.parts.map((e) => e.id), ['a', 'c', 'b'])
+  assert.equal(found?.index, 1)
+  assert.equal(seriesOf([a, planned], a, known), null, 'one part with a page is not a series yet')
+  assert.equal(seriesOf([a, b], { ...a, series: 'unknown' }, known), null)
+  assert.equal(seriesOf([a, b], { ...a, series: undefined }, known), null)
 })

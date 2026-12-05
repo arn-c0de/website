@@ -1,5 +1,5 @@
 import videoData from '@/data/videos.json'
-import timeline, { youtube, type Localized, type TimelineEntry, type TimelineStatus, type TimelineYouTube } from '@/timeline.config'
+import timeline, { series, youtube, type Localized, type TimelineEntry, type TimelineStatus, type TimelineYouTube } from '@/timeline.config'
 import type { Locale } from './i18n'
 import type { Project } from './types'
 import { isAgeRestricted, videoEntries } from './videos'
@@ -175,4 +175,23 @@ export function relatedEntries(entries: readonly TimelineEntry[], entry: Timelin
     .sort((a, b) => b.score - a.score || a.index - b.index)
     .slice(0, count)
     .map(({ e }) => e)
+}
+
+/**
+ * The series a post belongs to: its title, the parts oldest first and where
+ * the post sits among them. Null without a series, or while it is the only
+ * part with a page.
+ */
+export function seriesOf(
+  entries: readonly TimelineEntry[],
+  entry: TimelineEntry,
+  known: Record<string, { title: Localized }> = series,
+): { key: string; title: Localized; parts: TimelineEntry[]; index: number } | null {
+  const key = entry.series
+  if (!key || !known[key]) return null
+  const parts = latestEntries(entries, Infinity)
+    .filter((e) => e.series === key && entryHasPage(e))
+    .reverse()
+  const index = parts.findIndex((e) => e.id === entry.id)
+  return parts.length > 1 && index >= 0 ? { key, title: known[key].title, parts, index } : null
 }

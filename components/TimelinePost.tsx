@@ -15,6 +15,7 @@ import {
   paragraphs,
   pick,
   relatedEntries,
+  seriesOf,
 } from '@/lib/timeline'
 import type { TimelineImage, TimelineMedia } from '@/timeline.config'
 import { LinkIcon } from './Icons'
@@ -57,6 +58,7 @@ function Content({ id }: { id: string }) {
     () => relatedEntries(posts.filter((e) => e !== older && e !== newer), entry),
     [posts, entry, older, newer],
   )
+  const partOf = useMemo(() => seriesOf(posts, entry), [posts, entry])
   const project = entry.project ? projects.find((p) => p.name === entry.project) : undefined
   const media: TimelineMedia[] = entry.media ?? entry.images ?? []
   const pictures = media.filter((m): m is TimelineImage => 'src' in m)
@@ -107,6 +109,30 @@ function Content({ id }: { id: string }) {
         {entry.tables?.map((table, i) => <DataTable key={i} table={table} locale={locale} />)}
 
         {entry.help && <HelpWanted help={entry.help} locale={locale} />}
+
+        {partOf && (
+          <nav className="post__series" aria-label={t('Series')}>
+            <p className="post__series-head">
+              <span className="pp-label">{t('Series')}</span>
+              <span className="post__series-title">{pick(partOf.title, locale)}</span>
+              <span className="post__series-count">
+                {t('Part {n} of {total}', { n: partOf.index + 1, total: partOf.parts.length })}
+              </span>
+            </p>
+            <ol className="post__series-list">
+              {partOf.parts.map((part) => (
+                <li key={part.id}>
+                  {part.id === entry.id ? (
+                    <span aria-current="page">{pick(part.title, locale)}</span>
+                  ) : (
+                    <a href={href(entryPath(part.id))}>{pick(part.title, locale)}</a>
+                  )}
+                  <time dateTime={part.date}>{formatTimelineDate(part.date!, locale)}</time>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )}
 
         <div className="post__foot">
           {entry.tags?.length ? (
