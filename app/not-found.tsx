@@ -7,7 +7,8 @@ import { asset } from '@/lib/basePath'
  * default otherwise: black on white, no styling, and no way back.
  *
  * Deliberately static markup — no AppShell, no repository data, nothing to
- * fetch. The tab links are the same query strings the app itself uses.
+ * fetch. The tab links are the same query strings the app itself uses. One
+ * page serves both languages, so it says it in both.
  */
 export const metadata: Metadata = {
   title: 'Not found — arn-c0de',
@@ -20,6 +21,7 @@ const WAYS_IN = [
   { href: '?tab=stack', label: 'Stack' },
   { href: '?tab=about', label: 'About' },
   { href: '?tab=contact', label: 'Contact' },
+  { href: 'qlink/', label: 'QLink' },
 ]
 
 export default function NotFound() {
@@ -32,8 +34,13 @@ export default function NotFound() {
           <p className="tag">404</p>
           <h1 className="pane__title">Nothing at this address</h1>
           <p className="pane__lede">
-            The link is either out of date or was never a page here. Everything on this site lives
-            behind one address, so the way back is short.
+            The link is out of date or was never a page here. Every project, post and topic is
+            reachable from the overview, and the search there (⌘K) finds them by name.
+          </p>
+          <p className="pane__lede" lang="de" style={{ marginTop: 12 }}>
+            Unter dieser Adresse gibt es nichts. Alle Projekte, Beiträge und Themen sind von der{' '}
+            <a href={`${home}de/`}>deutschen Übersicht</a> aus erreichbar, die Suche dort (⌘K) findet
+            sie über den Namen.
           </p>
         </div>
 

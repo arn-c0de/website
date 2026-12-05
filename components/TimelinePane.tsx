@@ -18,6 +18,7 @@ import { useI18n, type Locale } from '@/lib/i18n'
 import type { Project } from '@/lib/types'
 import { isNewSince } from '@/lib/lastVisit'
 import { useLastVisit } from '@/lib/useLastVisit'
+import { readFilters, writeFilters } from '@/lib/timelineFilters'
 import { usePrefersReducedMotion } from '@/lib/useMotion'
 import {
   ageRestriction,
@@ -95,6 +96,26 @@ export default function TimelinePane({
   }, [scoped])
   const videoCount = useMemo(() => scoped.filter(hasVideo).length, [scoped])
   const narrowed = project !== 'all' || year !== 'all'
+
+  // The filters live in the address too, so a filtered view can be shared.
+  // Read once after mount (the prerendered HTML has no query string), then
+  // written on every change with replaceState: filtering is not a step the
+  // back button should walk through.
+  const [restored, setRestored] = useState(false)
+  useEffect(() => {
+    if (restored) return
+    const f = readFilters(location.search, projectOptions.map((p) => p.name), years)
+    setProject(f.project)
+    setYear(f.year)
+    setFilter(f.status)
+    setRestored(true)
+  }, [restored, projectOptions, years])
+  useEffect(() => {
+    if (!restored) return
+    const search = writeFilters(location.search, { project, year, status: filter })
+    const next = `${location.pathname}${search}${location.hash}`
+    if (next !== `${location.pathname}${location.search}${location.hash}`) history.replaceState(history.state, '', next)
+  }, [restored, project, year, filter])
 
   const visible = filter === 'video' ? scoped.filter(hasVideo) : scoped
   const groups = ORDER.filter((s) => filter === 'all' || filter === 'video' || filter === s)

@@ -185,6 +185,10 @@ Those tags link to their page wherever a post shows them; a tag on one post stay
 The timeline tab lists the most used ones under its filters, and the search (⌘K) finds them
 by name. Each tag page carries `CollectionPage` structured data with its posts.
 
+The timeline tab's filters (project, year, status) are kept in the address next to
+`?tab=timeline`, e.g. `?tab=timeline&project=QLink-preview&status=done`, so a filtered view can
+be shared (`lib/timelineFilters.ts`).
+
 A post's page ends with up to three related posts (`relatedEntries()` in `lib/timeline.ts`): the
 same project counts two, each shared tag one, and the older/newer neighbours are left out since
 they are linked right below.
