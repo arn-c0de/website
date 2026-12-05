@@ -177,6 +177,10 @@ open issues.
 - A repository seen for the first time gets its past rebuilt from GitHub: when each current star
   and fork was given and when each commit on the default branch was made. Watchers and open issues
   have no history on GitHub, so they start with the first snapshot.
+- The workflow's own token may not list other repositories' stargazers (GitHub answers 403);
+  the past is then rebuilt without stars, which count from the first snapshot on. A
+  fine-grained token with read access to all public repositories, saved as the secret
+  `HISTORY_TOKEN`, brings the star history back (delete the file's entries to rebuild).
 - After that a point is added only when a number changed, so a quiet day commits nothing.
 - To rebuild one repository, delete its entry from the file and run the workflow by hand
   (Actions → Snapshot project history → Run workflow).

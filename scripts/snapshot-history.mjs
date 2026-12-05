@@ -28,7 +28,8 @@ const API = 'https://api.github.com'
 const MAX_COMMIT_PAGES = 100
 
 const headers = { Accept: 'application/vnd.github+json', 'User-Agent': 'arn-c0de-site' }
-if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`
+const token = process.env.HISTORY_TOKEN || process.env.GITHUB_TOKEN
+if (token) headers.Authorization = `Bearer ${token}`
 
 const today = new Date().toISOString().slice(0, 10)
 
@@ -72,15 +73,31 @@ async function commitTotal(repo, branch) {
   return (await res.json()).length
 }
 
+/**
+ * A list GitHub may refuse: the workflow's token is only for this repository,
+ * and GitHub answers 403 to it for the stargazers of every other one. The
+ * rebuild then goes without that number instead of failing as a whole; a
+ * token with read access to all repositories (HISTORY_TOKEN) gets it back.
+ */
+async function optional(path, accept, pick) {
+  try {
+    return (await all(path, accept)).items.map(pick).filter(Boolean)
+  } catch (error) {
+    if (!/: 40[13]$/.test(error.message)) throw error
+    console.warn(`  ${error.message} — rebuilt without it`)
+    return null
+  }
+}
+
 async function rebuild(repo, info, total) {
   const base = `/repos/${config.username}/${repo}`
-  const stars = await all(`${base}/stargazers`, 'application/vnd.github.star+json')
-  const forks = await all(`${base}/forks?sort=oldest`)
+  const stars = await optional(`${base}/stargazers`, 'application/vnd.github.star+json', (s) => s.starred_at)
+  const forks = await optional(`${base}/forks?sort=oldest`, undefined, (f) => f.created_at)
   const commits = await all(`${base}/commits?sha=${encodeURIComponent(info.default_branch)}`, undefined, MAX_COMMIT_PAGES)
   return rebuildPast({
     created: info.created_at,
-    stars: stars.items.map((s) => s.starred_at).filter(Boolean),
-    forks: forks.items.map((f) => f.created_at).filter(Boolean),
+    stars,
+    forks,
     commits: commits.items.map((c) => c.commit?.committer?.date ?? c.commit?.author?.date).filter(Boolean),
     commitTotal: total,
   })

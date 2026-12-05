@@ -36,6 +36,10 @@ jobs:
       - run: node --import ./scripts/test-setup.mjs scripts/snapshot-history.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Optional: a token that may read every repository's stargazers.
+          # Without it the past is rebuilt without stars, and stars count
+          # from the first snapshot on.
+          HISTORY_TOKEN: ${{ secrets.HISTORY_TOKEN }}
 
       # A broken file would break every project page; the test checks it parses
       # and every series runs forward in time.

@@ -15,8 +15,9 @@ export type HistoryMetric = (typeof HISTORY_METRICS)[number]
 export interface HistoryPoint {
   /** 'YYYY-MM-DD' (UTC). */
   date: string
-  stars: number
-  forks: number
+  /** Left out of rebuilt days when GitHub did not hand out the list of stars or forks. */
+  stars?: number
+  forks?: number
   commits: number
   /** Only in daily snapshots: the past cannot be rebuilt for these. */
   watchers?: number
@@ -37,8 +38,9 @@ export interface HistoryFile {
 /** What the rebuild reads from GitHub: one ISO timestamp per star, fork and commit. */
 export interface PastEvents {
   created: string
-  stars: string[]
-  forks: string[]
+  /** null when GitHub refused the list: the rebuilt days then carry no such number. */
+  stars: string[] | null
+  forks: string[] | null
   /** Dates of the commits fetched, newest first or in any order. */
   commits: string[]
   /** Commits on the default branch today; more than `commits.length` when the fetch was cut short. */
@@ -65,8 +67,8 @@ function countUpTo(sorted: readonly string[], date: string): number {
  * commit cannot be counted and are left out rather than guessed.
  */
 export function rebuildPast(events: PastEvents): HistoryPoint[] {
-  const stars = events.stars.map(day).sort()
-  const forks = events.forks.map(day).sort()
+  const stars = (events.stars ?? []).map(day).sort()
+  const forks = (events.forks ?? []).map(day).sort()
   const commits = events.commits.map(day).sort()
   const missing = Math.max(0, events.commitTotal - commits.length)
   const created = day(events.created)
@@ -75,10 +77,10 @@ export function rebuildPast(events: PastEvents): HistoryPoint[] {
   const days = [...new Set([created, ...stars, ...forks, ...commits])].filter((d) => d >= from).sort()
   const points: HistoryPoint[] = []
   for (const date of days) {
-    const point = {
+    const point: HistoryPoint = {
       date,
-      stars: countUpTo(stars, date),
-      forks: countUpTo(forks, date),
+      ...(events.stars && { stars: countUpTo(stars, date) }),
+      ...(events.forks && { forks: countUpTo(forks, date) }),
       commits: missing + countUpTo(commits, date),
     }
     const last = points.at(-1)

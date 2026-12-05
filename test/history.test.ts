@@ -40,6 +40,22 @@ test('rebuild: a cut-short commit list starts at its oldest commit, not at zero'
   assert.equal(points.at(-1)!.commits, 50)
 })
 
+test('rebuild: a refused list of stars leaves stars out of the rebuilt days', () => {
+  const points = rebuildPast({
+    created: '2026-01-01T00:00:00Z',
+    stars: null,
+    forks: ['2026-01-03T00:00:00Z'],
+    commits: ['2026-01-01T00:00:00Z', '2026-01-02T00:00:00Z'],
+    commitTotal: 2,
+  })
+  assert.deepEqual(points, [
+    { date: '2026-01-01', forks: 0, commits: 1 },
+    { date: '2026-01-02', forks: 0, commits: 2 },
+    { date: '2026-01-03', forks: 1, commits: 2 },
+  ])
+  assert.deepEqual(metricsOf(points), ['forks', 'commits'])
+})
+
 test('snapshot: added when a number changed, skipped when not, replaced on the same day', () => {
   const start = [{ date: '2026-01-01', stars: 1, forks: 0, commits: 5, watchers: 1, issues: 0 }]
   const same = addSnapshot(start, { ...start[0], date: '2026-01-02' })
