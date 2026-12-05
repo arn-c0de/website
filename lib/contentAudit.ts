@@ -48,6 +48,8 @@ export const ACTIVITY_GAP_DAYS = 30
 export const NOW_REVIEW_DAYS = 60
 /** A timeline picture heavier than this slows every page that shows it. */
 export const HEAVY_IMAGE_KB = 350
+/** A picture's description shorter than this says too little to someone who cannot see it. */
+export const THIN_ALT = 8
 /** Descriptions shorter than this read as a placeholder on a card. */
 export const THIN_DESCRIPTION = 50
 
@@ -136,6 +138,14 @@ export function auditContent(input: AuditInput): AuditFinding[] {
     }
     for (const name of entry.mentions ?? []) {
       if (!known.has(name)) add('error', 'unknown-project', entry.id, `\`mentions\` names '${name}', which is not a known repository.`)
+    }
+    for (const m of [...(entry.media ?? []), ...(entry.images ?? [])]) {
+      if (!('src' in m)) continue
+      const en = typeof m.alt === 'string' ? m.alt : m.alt.en
+      const same = typeof m.alt !== 'string' && m.alt.en.trim() === m.alt.de.trim()
+      if (en.trim().length < THIN_ALT || same) {
+        add('warn', 'thin-alt', entry.id, `${m.src} is described as '${en}'${same ? ' in both languages' : ''} — say what the picture shows, in English and German.`)
+      }
     }
     for (const path of mediaPaths(entry)) {
       if (!publicFileExists(path)) add('error', 'missing-media', entry.id, `${path} is not in public/.`)

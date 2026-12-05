@@ -29,3 +29,13 @@ test('related projects share the category and exclude the project itself', () =>
     }
   }
 })
+
+test('related projects: shared topics and language rank before stars', () => {
+  const make = (name: string, topics: string[], language: string | null, stars: number) =>
+    ({ name, title: name, category: 'Embedded', topics, language, stargazers_count: stars, isPrivate: false }) as never
+  const self = make('self', ['esp32', 'lora'], 'C++', 0)
+  const popular = make('popular', [], 'Python', 50)
+  const close = make('close', ['esp32', 'lora'], 'C', 1)
+  const closer = make('closer', ['esp32', 'lora'], 'C++', 0)
+  assert.deepEqual(relatedProjects(self, [popular, self, close, closer]).map((p) => p.name), ['closer', 'close', 'popular'])
+})

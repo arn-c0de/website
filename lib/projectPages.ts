@@ -36,10 +36,16 @@ export function pageProjects(): Project[] {
   return snapshotProjects().filter(hasPage)
 }
 
-/** Up to `count` other projects from the same category, most starred first. */
+/**
+ * Up to `count` other projects from the same category: those sharing the
+ * most topics first (the same language counts as one), then most starred.
+ */
 export function relatedProjects(project: Project, all: readonly Project[], count = 3): Project[] {
+  const topics = new Set(project.topics)
+  const closeness = (p: Project) =>
+    p.topics.filter((t) => topics.has(t)).length + (project.language && p.language === project.language ? 1 : 0)
   return all
     .filter((p) => p.name !== project.name && hasPage(p) && p.category === project.category)
-    .sort((a, b) => b.stargazers_count - a.stargazers_count)
+    .sort((a, b) => closeness(b) - closeness(a) || b.stargazers_count - a.stargazers_count)
     .slice(0, count)
 }

@@ -152,3 +152,16 @@ test('pictures over the size limit are reported, videos are not', () => {
   })
   assert.deepEqual(kinds(findings).filter((k) => k.startsWith('heavy-image')), ['heavy-image:big'])
 })
+
+test('a picture described too briefly, or with the same words in both languages, is reported', () => {
+  const picture = (alt: TimelineEntry['title']) => ({ media: [{ src: '/timeline/p.webp', alt }] })
+  const findings = audit({
+    timeline: [
+      entry('short', picture('smoke')),
+      entry('same', picture({ en: 'A long enough description', de: 'A long enough description' })),
+      entry('fine', picture({ en: 'Two chimneys smoking at dusk', de: 'Zwei rauchende Schornsteine in der Dämmerung' })),
+      entry('plain', picture('GPG-Meister main window')),
+    ],
+  })
+  assert.deepEqual(kinds(findings).filter((k) => k.startsWith('thin-alt')), ['thin-alt:same', 'thin-alt:short'])
+})

@@ -63,6 +63,9 @@ visible under Actions without running anything.
   about what has happened since and keep that one as `now`.
 - **`heavy-image`**: a timeline picture over 350 KB. Re-encode it as WebP around 1200 px wide
   (`cwebp -q 80 -resize 1200 0`).
+- **`thin-alt`**: a picture described in under 8 characters, or with the same words in both
+  languages. Look at the picture and write one sentence on what it shows (`alt: { en, de }`); it is
+  what a screen reader says and what shows when the picture does not load.
 - **`duplicate-post`**: two entries with the same title within a week, usually a draft published
   twice. Keep one. Both pages are already live, so ask arn-c0de before deleting the other.
 - **`chore-due`**: a clean-up with a date (`CHORES` in `lib/contentAudit.ts`) is due and its file

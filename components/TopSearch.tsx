@@ -4,6 +4,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { asset } from '@/lib/basePath'
 import { searchProjects } from '@/lib/github'
 import { allTimelineEntries, entryHasPage, entryPath, formatTimelineDate, latestEntries, pick, tagPages, tagPath } from '@/lib/timeline'
+import { reviewPath, reviewYears } from '@/lib/review'
+import { series } from '@/timeline.config'
 import type { Project } from '@/lib/types'
 import { useI18n } from '@/lib/i18n'
 import type { Tab } from '@/lib/useAppState'
@@ -110,6 +112,16 @@ export default function TopSearch({
           )
           .slice(0, 6)
       : []
+    // Series and year reviews, found by their name.
+    const matchedSeries = q
+      ? Object.entries(series)
+          .map(([key, { title }]) => ({ key, title, parts: posts.filter((e) => e.series === key) }))
+          .filter(({ title, parts }) => parts.length > 1 && `${pick(title, 'en')} ${pick(title, 'de')}`.toLowerCase().includes(q))
+          .slice(0, 3)
+      : []
+    const matchedYears = q
+      ? reviewYears(posts).filter((year) => [`${year} in review`, `rückblick ${year}`, 'year in review', 'jahresrückblick'].some((n) => n.includes(q)))
+      : []
     // Tags with a page, matched by name: a way into everything on one topic.
     const matchedTags = q ? tags.filter(({ tag }) => tag.includes(q)).slice(0, 4) : []
 
@@ -143,6 +155,27 @@ export default function TopSearch({
         run: () => {
           close()
           location.href = href(tagPath(tag))
+        },
+      })),
+      ...matchedSeries.map<Command>(({ key, title, parts }) => ({
+        id: `series:${key}`,
+        group: 'Tags',
+        name: pick(title, locale),
+        hint: `${tr('Series')} · ${tr('{n} posts', { n: parts.length })}`,
+        run: () => {
+          close()
+          // Posts are newest first; a series is read from its first part.
+          location.href = href(entryPath(parts[parts.length - 1].id))
+        },
+      })),
+      ...matchedYears.map<Command>((year) => ({
+        id: `review:${year}`,
+        group: 'Tags',
+        name: tr('{year} in review', { year }),
+        hint: tr('Year in review'),
+        run: () => {
+          close()
+          location.href = href(reviewPath(year))
         },
       })),
       ...matchedPosts.map<Command>((e) => ({
