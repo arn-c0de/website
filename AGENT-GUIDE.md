@@ -196,11 +196,16 @@ any `t('…')` without a German entry.
 | `npm test` | logic, translations, dates, content audit errors | 10 s |
 | `npm run content:audit` | what is stale or missing (report, not a gate) | 5 s |
 | `PAGES_BASE_PATH="" npm run build` | the static export builds | 1–2 min |
-| `CHROMIUM_PATH=/opt/pw-browsers/chromium node scripts/smoke.mjs` | every page on desktop and phone: no script errors, no 404s, nothing cut off, no axe a11y violations, no broken internal links, first load within `BUDGET` (script, CSS, fonts, images, HTML) | 5–10 min |
+| `CHROMIUM_PATH=/opt/pw-browsers/chromium npm run smoke` | builds, then every page on desktop and phone: no script errors, no 404s, nothing cut off, no axe a11y violations, no broken internal links, first load within `BUDGET` (script, CSS, fonts, images, HTML). Fills the empty commit data with a sample year for the run, so the heatmap and commit chart are checked too | 3–4 min |
 
 For a text-only change (timeline, now, projects config) typecheck + test is enough; the deploy
 runs the rest and does not publish when it fails. For a change to components, routes or CSS, run
 the build and the smoke test before pushing.
+
+When a deploy fails, the site keeps showing the last version that went through. The workflow's
+`report` job then opens an issue "Deploy failed: the site is not up to date" with a link to the
+failing run, comments on it for every further failure and closes it with the next deploy that
+succeeds. An open issue of that name means: nothing pushed since is live.
 
 ## Performance rules
 

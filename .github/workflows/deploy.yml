@@ -10,7 +10,8 @@ on:
     - cron: '23 5 * * *'
   workflow_dispatch:
 
-# Only the built site is published; nothing writes back to the repository.
+# Only the built site is published; nothing writes back to the repository,
+# apart from the `report` job at the end, which may write issues.
 permissions:
   contents: read
   pages: write
@@ -88,7 +89,8 @@ jobs:
       # Every page in a real browser, desktop and phone: no script errors, no
       # 404s from the site itself, nothing cut off at the edge, no broken
       # internal links, no axe findings, first loads within the size budget.
-      # A failure here stops the deploy.
+      # A failure here stops the deploy. `npm run smoke` runs the same locally,
+      # with a sample year of commits so the heatmap is on the page there too.
       - run: node scripts/smoke.mjs
 
       # Pages serves the artifact as-is; without this file it would run the
@@ -111,3 +113,30 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+
+  # A failed deploy leaves the old site up, which looks like nothing happened.
+  # This keeps one open issue while the deploy is failing and closes it with
+  # the next one that goes through. The only job allowed to write issues.
+  report:
+    needs: [build, deploy]
+    if: always() && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TITLE: 'Deploy failed: the site is not up to date'
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      FAILED: ${{ needs.build.result == 'failure' || needs.deploy.result == 'failure' }}
+      PASSED: ${{ needs.deploy.result == 'success' }}
+    steps:
+      - name: Open, update or close the deploy issue
+        run: |
+          open=$(gh issue list --state open --search "in:title \"$TITLE\"" --json number --jq '.[0].number // empty')
+          if [ "$FAILED" = "true" ]; then
+            body="The deploy of ${GITHUB_SHA::7} failed, so arn-c0de.de still shows the last version that went through. The failing step and its output: $RUN_URL"
+            if [ -n "$open" ]; then gh issue comment "$open" --body "$body"; else gh issue create --title "$TITLE" --body "$body"; fi
+          elif [ "$PASSED" = "true" ] && [ -n "$open" ]; then
+            gh issue close "$open" --comment "Deployed again with ${GITHUB_SHA::7}: $RUN_URL"
+          fi

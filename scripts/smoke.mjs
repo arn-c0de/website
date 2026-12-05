@@ -103,94 +103,117 @@ const links = new Set()
 const browser = await chromium.launch(
   process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : { channel: 'chrome' },
 )
+
+/** One page in one viewport: every check from the header, findings into `failures`. */
+async function check(context, viewport, path) {
+  const page = await context.newPage()
+  const where = `${viewport.name} ${path}`
+  page.on('pageerror', (error) => failures.push(`${where}: script error: ${error.message}`))
+  page.on('console', (message) => {
+    // A request that failed shows up twice: as a response below, and as
+    // this console line. Other hosts (the GitHub API's rate limit) are
+    // not this site's fault, and the response check covers our own.
+    if (message.type() === 'error' && !message.text().startsWith('Failed to load resource')) {
+      failures.push(`${where}: console error: ${message.text().slice(0, 300)}`)
+    }
+  })
+  const loaded = []
+  page.on('response', (response) => {
+    if (response.url().startsWith(origin) && response.status() >= 400) {
+      failures.push(`${where}: ${response.status()} for ${response.url().slice(origin.length)}`)
+    }
+    if (response.url().startsWith(origin) && response.status() < 300) {
+      const type = response.request().resourceType()
+      loaded.push(response.body().then((b) => [type, b.length], () => [type, 0]))
+    }
+  })
+
+  await page.goto(origin + path, { waitUntil: 'networkidle' })
+  if (viewport.name === 'desktop') {
+    const bytes = {}
+    for (const [type, size] of await Promise.all(loaded)) bytes[type] = (bytes[type] ?? 0) + size
+    for (const [type, max] of Object.entries(BUDGET)) {
+      if ((bytes[type] ?? 0) > max) {
+        failures.push(`${where}: ${type} ${Math.round(bytes[type] / 1000)} KB over the ${max / 1000} KB budget`)
+      }
+    }
+  }
+  // Scroll through once so reveal-on-scroll content and lazy parts mount.
+  await page.evaluate(async () => {
+    for (let y = 0; y < document.body.scrollHeight; y += 600) {
+      window.scrollTo(0, y)
+      await new Promise((r) => setTimeout(r, 30))
+    }
+  })
+
+  // The page clips sideways overflow, so measure elements, not the page:
+  // anything poking past the viewport edge that no scrolling or clipping
+  // container of its own catches would be cut off.
+  const sticking = await page.evaluate(() => {
+    const out = []
+    const caught = (el) => {
+      for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) {
+        if (/(auto|scroll|hidden|clip)/.test(getComputedStyle(a).overflowX)) return true
+      }
+      return false
+    }
+    for (const el of document.body.querySelectorAll('*')) {
+      const r = el.getBoundingClientRect()
+      if (r.width === 0 || r.height === 0) continue
+      if (r.right <= window.innerWidth + 1 && r.left >= -1) continue
+      const style = getComputedStyle(el)
+      if (style.position === 'fixed' || style.visibility === 'hidden') continue
+      if (caught(el)) continue
+      out.push(`${el.tagName.toLowerCase()}${el.className && typeof el.className === 'string' ? '.' + el.className.trim().split(/\s+/).join('.') : ''}`)
+    }
+    return out
+  })
+  if (sticking.length) failures.push(`${where}: sticks out of the viewport: ${sticking.slice(0, 3).join(', ')}`)
+
+  await page.waitForTimeout(300)
+  // Run inside the page through the devtools protocol, so the page's
+  // CSP does not apply to it.
+  await page.evaluate(AXE)
+  const violations = await page.evaluate(async () => {
+    const result = await window.axe.run(
+      { exclude: [['.readme']] },
+      { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'] },
+    )
+    return result.violations.map((v) => `${v.impact} ${v.id} (${v.nodes[0]?.target.join(' ')}): ${v.help}`)
+  })
+  for (const v of violations) failures.push(`${where}: a11y ${v}`)
+
+  for (const href of await page.$$eval('a[href]', (as) => as.map((a) => a.href))) {
+    if (href.startsWith(origin)) links.add(href.split('#')[0])
+  }
+  await page.close()
+}
+
+/**
+ * Pages are checked several at a time: each waits on the network and on
+ * timers far longer than it computes, so one after the other the run grew
+ * past twelve minutes. SMOKE_WORKERS sets how many; the checks themselves
+ * count bytes and elements, not time, so they do not depend on it.
+ */
+const WORKERS = Math.max(1, Number(process.env.SMOKE_WORKERS) || 4)
+
 try {
   for (const viewport of VIEWPORTS) {
     // Reduced motion: no element is caught half-way through fading in,
     // which would read as low contrast.
     const context = await browser.newContext({ viewport, reducedMotion: 'reduce' })
-    for (const path of [...new Set(pages)]) {
-      const page = await context.newPage()
-      const where = `${viewport.name} ${path}`
-      page.on('pageerror', (error) => failures.push(`${where}: script error: ${error.message}`))
-      page.on('console', (message) => {
-        // A request that failed shows up twice: as a response below, and as
-        // this console line. Other hosts (the GitHub API's rate limit) are
-        // not this site's fault, and the response check covers our own.
-        if (message.type() === 'error' && !message.text().startsWith('Failed to load resource')) {
-          failures.push(`${where}: console error: ${message.text().slice(0, 300)}`)
-        }
-      })
-      const loaded = []
-      page.on('response', (response) => {
-        if (response.url().startsWith(origin) && response.status() >= 400) {
-          failures.push(`${where}: ${response.status()} for ${response.url().slice(origin.length)}`)
-        }
-        if (response.url().startsWith(origin) && response.status() < 300) {
-          const type = response.request().resourceType()
-          loaded.push(response.body().then((b) => [type, b.length], () => [type, 0]))
-        }
-      })
-
-      await page.goto(origin + path, { waitUntil: 'networkidle' })
-      if (viewport.name === 'desktop') {
-        const bytes = {}
-        for (const [type, size] of await Promise.all(loaded)) bytes[type] = (bytes[type] ?? 0) + size
-        for (const [type, max] of Object.entries(BUDGET)) {
-          if ((bytes[type] ?? 0) > max) {
-            failures.push(`${where}: ${type} ${Math.round(bytes[type] / 1000)} KB over the ${max / 1000} KB budget`)
+    const queue = [...new Set(pages)]
+    await Promise.all(
+      Array.from({ length: WORKERS }, async () => {
+        for (let path = queue.shift(); path !== undefined; path = queue.shift()) {
+          try {
+            await check(context, viewport, path)
+          } catch (error) {
+            failures.push(`${viewport.name} ${path}: could not be checked: ${String(error.message).split('\n')[0]}`)
           }
         }
-      }
-      // Scroll through once so reveal-on-scroll content and lazy parts mount.
-      await page.evaluate(async () => {
-        for (let y = 0; y < document.body.scrollHeight; y += 600) {
-          window.scrollTo(0, y)
-          await new Promise((r) => setTimeout(r, 30))
-        }
-      })
-
-      // The page clips sideways overflow, so measure elements, not the page:
-      // anything poking past the viewport edge that no scrolling or clipping
-      // container of its own catches would be cut off.
-      const sticking = await page.evaluate(() => {
-        const out = []
-        const caught = (el) => {
-          for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) {
-            if (/(auto|scroll|hidden|clip)/.test(getComputedStyle(a).overflowX)) return true
-          }
-          return false
-        }
-        for (const el of document.body.querySelectorAll('*')) {
-          const r = el.getBoundingClientRect()
-          if (r.width === 0 || r.height === 0) continue
-          if (r.right <= window.innerWidth + 1 && r.left >= -1) continue
-          const style = getComputedStyle(el)
-          if (style.position === 'fixed' || style.visibility === 'hidden') continue
-          if (caught(el)) continue
-          out.push(`${el.tagName.toLowerCase()}${el.className && typeof el.className === 'string' ? '.' + el.className.trim().split(/\s+/).join('.') : ''}`)
-        }
-        return out
-      })
-      if (sticking.length) failures.push(`${where}: sticks out of the viewport: ${sticking.slice(0, 3).join(', ')}`)
-
-      await page.waitForTimeout(300)
-      // Run inside the page through the devtools protocol, so the page's
-      // CSP does not apply to it.
-      await page.evaluate(AXE)
-      const violations = await page.evaluate(async () => {
-        const result = await window.axe.run(
-          { exclude: [['.readme']] },
-          { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'] },
-        )
-        return result.violations.map((v) => `${v.impact} ${v.id} (${v.nodes[0]?.target.join(' ')}): ${v.help}`)
-      })
-      for (const v of violations) failures.push(`${where}: a11y ${v}`)
-
-      for (const href of await page.$$eval('a[href]', (as) => as.map((a) => a.href))) {
-        if (href.startsWith(origin)) links.add(href.split('#')[0])
-      }
-      await page.close()
-    }
+      }),
+    )
     await context.close()
   }
 
@@ -206,7 +229,8 @@ try {
 const checked = new Set(pages).size * VIEWPORTS.length
 if (failures.length) {
   console.error(`smoke: ${failures.length} problem(s) across ${checked} page views\n`)
-  for (const failure of [...new Set(failures)]) console.error(`  ${failure}`)
+  // Sorted, since pages finish in no fixed order.
+  for (const failure of [...new Set(failures)].sort()) console.error(`  ${failure}`)
   process.exit(1)
 }
 console.log(`smoke: ${checked} page views and ${links.size} internal links fine`)

@@ -10,6 +10,7 @@
     "preview": "PAGES_BASE_PATH= next build && npx serve out",
     "typecheck": "tsc --noEmit",
     "test": "node --import ./scripts/test-setup.mjs --test test/*.test.ts",
+    "smoke": "node scripts/smoke-local.mjs",
     "content:audit": "node --import ./scripts/test-setup.mjs scripts/content-audit.mjs"
   },
   "dependencies": {
