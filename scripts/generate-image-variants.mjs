@@ -7,8 +7,8 @@
  * For every picture under public/timeline/ it writes a WebP per width in
  * WIDTHS to public/timeline/w/<width>/… (only widths clearly below the
  * original's) and lists them in data/image-variants.json, which is what
- * `lib/images.ts` turns into `srcset`, together with a tiny blurred stand-in
- * per picture for the frame while it loads. Neither the copies nor a filled list
+ * `lib/images.ts` turns into `srcset`. A tiny blurred stand-in per picture,
+ * for its frame while it loads, goes to public/timeline/w/placeholders.json. Neither the copies nor a filled list
  * are committed: the deploy runs this after the channel's thumbnails are
  * fetched and before the build. Without a run the list is empty and every
  * picture is served as it is, so nothing depends on it.
@@ -40,6 +40,7 @@ function pictures(dir) {
 }
 
 const manifest = {}
+const placeholders = {}
 const wanted = new Set()
 let written = 0
 
@@ -58,9 +59,17 @@ for (const file of pictures(srcDir).sort()) {
     written++
   }
   // A 16 px copy, about 90 bytes, shown stretched (and so blurred) in the
-  // picture's frame until the picture itself has loaded.
-  const tiny = await sharp(file).resize({ width: PLACEHOLDER_WIDTH }).webp({ quality: 40 }).toBuffer()
-  manifest[`/timeline/${rel}`] = { w: width, h: height, v: widths, p: `data:image/webp;base64,${tiny.toString('base64')}` }
+  // picture's frame until the picture itself has loaded. Only for pictures
+  // a post shows (the channel's thumbnails are video stills), and kept in a
+  // file of their own, fetched when the first picture is drawn, so they do
+  // not weigh on every page's script. `p: 1` says a picture has one.
+  const entry = { w: width, h: height, v: widths }
+  if (!rel.startsWith('youtube/')) {
+    const tiny = await sharp(file).resize({ width: PLACEHOLDER_WIDTH }).webp({ quality: 40 }).toBuffer()
+    placeholders[`/timeline/${rel}`] = `data:image/webp;base64,${tiny.toString('base64')}`
+    entry.p = 1
+  }
+  manifest[`/timeline/${rel}`] = entry
 }
 
 // A removed or renamed source takes its copies with it.
@@ -74,5 +83,7 @@ function prune(dir) {
 }
 prune(outDir)
 
+mkdirSync(outDir, { recursive: true })
+writeFileSync(join(outDir, 'placeholders.json'), JSON.stringify(placeholders))
 writeFileSync(join(root, 'data', 'image-variants.json'), `${JSON.stringify(manifest, null, 2)}\n`)
 console.log(`${Object.keys(manifest).length} picture(s) listed, ${written} file(s) written`)

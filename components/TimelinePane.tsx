@@ -14,7 +14,8 @@ import {
   type TimelineYouTube,
 } from '@/timeline.config'
 import { asset } from '@/lib/basePath'
-import { FIGURE_SIZES, placeholder, responsive } from '@/lib/images'
+import { FIGURE_SIZES, responsive } from '@/lib/images'
+import { usePlaceholder } from '@/lib/usePlaceholder'
 import { reviewPath, reviewYears } from '@/lib/review'
 import { useTimelineTarget } from '@/lib/timelineTarget'
 import { FEED_PATH } from '@/lib/feed'
@@ -561,10 +562,10 @@ export function Figure({
   const caption = pick(image.caption, locale)
   const fit = image.fit ?? 'cover'
   // Until the picture has loaded its frame shows a 16 px copy stretched to
-  // fit, so a blurred hint of it is there at once; the picture then fades
+  // fit (lib/usePlaceholder.ts), so a blurred hint of it is there at once; the picture then fades
   // in over it. Only marked as loading once the page runs, and only when it
   // has not arrived yet, so without script nothing is ever hidden.
-  const blur = fit === 'cover' ? placeholder(image.src) : undefined
+  const blur = usePlaceholder(image.src, fit === 'cover')
   const [loading, setLoading] = useState(false)
   const imgRef = useRef<HTMLImageElement>(null)
   useEffect(() => {
