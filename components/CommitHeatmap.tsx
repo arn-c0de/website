@@ -44,7 +44,9 @@ export default function CommitHeatmap() {
 
   return (
     <figure className="heat">
-      <div className="heat__scroll">
+      {/* On a phone the year is wider than the page and scrolls sideways;
+          focusable so the keyboard can scroll it too. */}
+      <div className="heat__scroll" tabIndex={0} role="group" aria-label={t('Commits')}>
         <svg
           className="heat__svg"
           viewBox={`0 0 ${width} ${height}`}
