@@ -145,6 +145,19 @@ export function auditContent(input: AuditInput): AuditFinding[] {
     else if (days > NOW_REVIEW_DAYS) add('warn', 'now-list-stale', 'now.config.ts', `"Currently building" last checked ${nowReviewed} (${days} days) — check it and set \`reviewed\` to today.`)
   }
 
+  // The same post twice (a draft published twice): same title within a week.
+  const seenTitles = new Map<string, TimelineEntry>()
+  for (const entry of timeline) {
+    if (!entry.date) continue
+    const key = tidy(typeof entry.title === 'string' ? entry.title : entry.title.en).toLowerCase()
+    const earlier = seenTitles.get(key)
+    if (earlier && Math.abs(periodStart(entry.date).getTime() - periodStart(earlier.date!).getTime()) <= 7 * DAY) {
+      add('warn', 'duplicate-post', entry.id, `Same title as '${earlier.id}' within a week — published twice? Keep one; the other's page is live, so ask before deleting it.`)
+    } else {
+      seenTitles.set(key, entry)
+    }
+  }
+
   for (const chore of CHORES) {
     if (periodStart(chore.due) <= now && publicFileExists(chore.path)) add('warn', 'chore-due', chore.path, chore.message)
   }

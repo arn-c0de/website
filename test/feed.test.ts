@@ -50,3 +50,12 @@ test('a project feed has its own address, title and page', () => {
   assert.match(xml, /<title>QLink — Entwicklungstagebuch<\/title>/)
   assert.match(xml, /<link rel="alternate" type="text\/html" href="https:\/\/x\.test\/de\/qlink\/"\/>/)
 })
+
+test("a post's picture goes in as an enclosure, an 18+ still never", () => {
+  const withPicture = { ...entry('p', 'done', '2026-05-02'), media: [{ src: '/timeline/p.webp', alt: 'x' }] }
+  assert.match(
+    buildAtomFeed([withPicture], 'en', 'https://x.test'),
+    /<link rel="enclosure" type="image\/webp" href="https:\/\/x\.test\/timeline\/p\.webp"\/>/,
+  )
+  assert.doesNotMatch(buildAtomFeed([entry('q', 'done', '2026-05-02')], 'en', 'https://x.test'), /enclosure/)
+})

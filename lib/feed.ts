@@ -1,7 +1,7 @@
 import type { TimelineEntry } from '@/timeline.config'
 import type { Locale } from './i18n'
 import { localePath } from './localePath'
-import { entryPath, pick } from './timeline'
+import { entryPath, entryVisual, pick } from './timeline'
 
 /**
  * The timeline as an Atom feed, so the "what is new" half of it can be
@@ -102,10 +102,17 @@ export function buildAtomFeed(
     const text = [pick(e.text, locale), pick(e.aside, locale)].filter(Boolean).join('\n\n')
     const links = (e.links ?? []).map((l) => `\n    <link rel="related" href="${escapeXml(absolute(l.href, siteUrl))}" title="${escapeXml(pick(l.label, locale))}"/>`)
     const tags = (e.tags ?? []).map((t) => `\n    <category term="${escapeXml(t)}"/>`)
+    // The post's picture as an enclosure, which most readers show as its
+    // preview. Never the still of an 18+ video.
+    const visual = entryVisual(e)
+    const image =
+      visual && !visual.sensitive
+        ? `\n    <link rel="enclosure" type="${visual.src.endsWith('.png') ? 'image/png' : visual.src.endsWith('.jpg') ? 'image/jpeg' : 'image/webp'}" href="${escapeXml(absolute(visual.src, siteUrl))}"/>`
+        : ''
     return `  <entry>
     <id>${escapeXml(link)}</id>
     <title>${escapeXml(pick(e.title, locale))}</title>
-    <link rel="alternate" type="text/html" href="${escapeXml(page)}"/>${links.join('')}
+    <link rel="alternate" type="text/html" href="${escapeXml(page)}"/>${image}${links.join('')}
     <updated>${feedDate(e.date!)}</updated>
     <category term="${e.status}" label="${escapeXml(status)}"/>${tags.join('')}
     <summary type="text">${escapeXml(text || pick(e.title, locale))}</summary>

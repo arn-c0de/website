@@ -130,3 +130,14 @@ test('a dated chore is reported once due, and only while its file is still there
   assert.ok(kinds(due).includes('chore-due:/sw.js'))
   assert.ok(!kinds(gone).includes('chore-due:/sw.js'))
 })
+
+test('the same title twice within a week is reported once, as a likely double post', () => {
+  const findings = audit({
+    timeline: [
+      entry('a', { date: '2026-12-03', title: { en: 'Market textures', de: 'x' } }),
+      entry('b', { date: '2026-12-03T17:17', title: { en: 'Market  textures', de: 'y' } }),
+      entry('c', { date: '2027-03-01', title: { en: 'Market textures', de: 'z' } }),
+    ],
+  })
+  assert.deepEqual(kinds(findings).filter((k) => k.startsWith('duplicate-post')), ['duplicate-post:b'])
+})
