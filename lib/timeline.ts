@@ -195,3 +195,24 @@ export function seriesOf(
   const index = parts.findIndex((e) => e.id === entry.id)
   return parts.length > 1 && index >= 0 ? { key, title: known[key].title, parts, index } : null
 }
+
+/** Site-relative path of a series' page, without the base path. */
+export function seriesPath(key: string): string {
+  return `/timeline/series/${key}/`
+}
+
+/** Every series with a page: those with at least two posts, in the order the config names them. */
+export function seriesPages(
+  entries: readonly TimelineEntry[],
+  known: Record<string, { title: Localized }> = series,
+): { key: string; title: Localized; parts: TimelineEntry[] }[] {
+  return Object.entries(known)
+    .map(([key, { title }]) => ({
+      key,
+      title,
+      parts: latestEntries(entries, Infinity)
+        .filter((e) => e.series === key && entryHasPage(e))
+        .reverse(),
+    }))
+    .filter(({ parts }) => parts.length > 1)
+}

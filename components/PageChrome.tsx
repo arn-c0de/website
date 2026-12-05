@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { asset } from '@/lib/basePath'
 import { useI18n } from '@/lib/i18n'
-import { CheckIcon, ChevronIcon, CopyIcon } from './Icons'
+import { CheckIcon, ChevronIcon, CopyIcon, SearchIcon } from './Icons'
 import LanguageToggle from './LanguageToggle'
 import SocialLinks from './SocialLinks'
 import ThemeToggle from './ThemeToggle'
@@ -39,6 +39,10 @@ export default function PageChrome({
           </a>
           <span className="topbar__spacer" />
           {action}
+          {/* The search lives on the overview; this opens it there. */}
+          <a className="iconbtn" href={`${home}?search=1`} aria-label={t('Search')} title={t('Search')}>
+            <SearchIcon />
+          </a>
           <LanguageToggle />
           <ThemeToggle />
         </div>

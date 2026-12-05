@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { asset } from '@/lib/basePath'
 import { searchProjects } from '@/lib/github'
-import { allTimelineEntries, entryHasPage, entryPath, formatTimelineDate, latestEntries, pick, tagPages, tagPath } from '@/lib/timeline'
+import { allTimelineEntries, entryHasPage, entryPath, formatTimelineDate, latestEntries, pick, seriesPath, tagPages, tagPath } from '@/lib/timeline'
 import { reviewPath, reviewYears } from '@/lib/review'
 import { series } from '@/timeline.config'
 import type { Project } from '@/lib/types'
@@ -53,6 +53,12 @@ export default function TopSearch({
     // Focus once the input exists; the width transition doesn't block focus.
     requestAnimationFrame(() => inputRef.current?.focus())
   }, [])
+
+  // The other pages have no search of their own; their search button comes
+  // here with ?search=1, which opens it on arrival.
+  useEffect(() => {
+    if (new URLSearchParams(location.search).get('search') === '1') openSearch()
+  }, [openSearch])
 
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
@@ -104,7 +110,7 @@ export default function TopSearch({
     const matchedPosts = q
       ? posts
           .filter((e) =>
-            [e.title, e.text, ...(e.tags ?? [])]
+            [e.title, e.text, e.aside ?? '', e.body ?? '', ...(e.tags ?? [])]
               .map((v) => (typeof v === 'string' ? v : `${v.en} ${v.de}`))
               .join(' ')
               .toLowerCase()
@@ -164,8 +170,7 @@ export default function TopSearch({
         hint: `${tr('Series')} · ${tr('{n} posts', { n: parts.length })}`,
         run: () => {
           close()
-          // Posts are newest first; a series is read from its first part.
-          location.href = href(entryPath(parts[parts.length - 1].id))
+          location.href = href(seriesPath(key))
         },
       })),
       ...matchedYears.map<Command>((year) => ({

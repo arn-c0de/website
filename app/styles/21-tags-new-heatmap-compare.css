@@ -326,3 +326,23 @@
   letter-spacing: 0;
   text-transform: none;
 }
+
+/* ── Series pages ───────────────────────────────────────────────────────── */
+
+.seriesp__list {
+  padding: 0;
+  list-style: none;
+}
+
+.seriesp__part {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 8px;
+  min-width: 0;
+}
+
+.seriesp__n {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--text-faint);
+}

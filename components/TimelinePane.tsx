@@ -38,7 +38,7 @@ import {
   tagPath,
 } from '@/lib/timeline'
 import { youtubeEmbedUrl, youtubeId, youtubeStart, youtubeWatchUrl } from '@/lib/video'
-import { ArrowIcon, CheckIcon, CloseIcon, LinkIcon, PlayIcon } from './Icons'
+import { ArrowIcon, CheckIcon, ChevronIcon, CloseIcon, LinkIcon, PlayIcon } from './Icons'
 import CompareFigure from './CompareFigure'
 import HelpWanted from './HelpWanted'
 import ProjectIcon from './ProjectIcon'
@@ -71,7 +71,8 @@ export default function TimelinePane({
   // The done list starts with its newest entries; the rest come on request.
   const [older, setOlder] = useState(false)
   const target = useTimelineTarget()
-  const [zoomed, setZoomed] = useState<TimelineImage | null>(null)
+  // The enlarged picture and the pictures of its entry, to page through.
+  const [zoomed, setZoomed] = useState<Zoomed | null>(null)
 
   // Hand-written entries plus the channel's videos, fetched at build time.
   const all = useMemo(() => allTimelineEntries(projects), [projects])
@@ -357,7 +358,7 @@ export default function TimelinePane({
                   part={parts.get(entry.id)}
                   onSeries={setSeries}
                   onOpenProject={onOpenProject}
-                  onZoom={setZoomed}
+                  onZoom={(image, set) => setZoomed({ image, set })}
                 />,
               ]
             })}
@@ -370,7 +371,15 @@ export default function TimelinePane({
         </section>
       ))}
 
-      {zoomed && <Lightbox image={zoomed} locale={locale} onClose={() => setZoomed(null)} />}
+      {zoomed && (
+        <Lightbox
+          image={zoomed.image}
+          images={zoomed.set}
+          onShow={(image) => setZoomed({ image, set: zoomed.set })}
+          locale={locale}
+          onClose={() => setZoomed(null)}
+        />
+      )}
     </div>
   )
 }
@@ -399,13 +408,14 @@ function Entry({
   /** Narrows the timeline to one series. */
   onSeries: (key: string) => void
   onOpenProject: (name: string) => void
-  onZoom: (image: TimelineImage) => void
+  onZoom: (image: TimelineImage, set: TimelineImage[]) => void
 }) {
   const { t, href } = useI18n()
   // Plans carry future dates; only what happened can be new.
   const lastVisit = useLastVisit()
   const isNew = entry.status !== 'planned' && isNewSince(entry.date, lastVisit)
   const images: TimelineMedia[] = entry.media ?? entry.images ?? []
+  const pictures = images.filter((m): m is TimelineImage => 'src' in m)
   // A layout that needs pictures falls back to plain text without them.
   const layout = images.length === 0 ? 'text' : (entry.layout ?? 'image-right')
   const when = entry.when ? pick(entry.when, locale) : entry.date ? formatTimelineDate(entry.date, locale) : ''
@@ -414,7 +424,7 @@ function Entry({
     if (!item) return null
     if ('youtube' in item) return <YouTubeFigure key={slot} video={item} locale={locale} slot={slot} />
     if ('video' in item) return <VideoFigure key={slot} video={item} locale={locale} slot={slot} />
-    return <Figure key={slot} image={item} locale={locale} slot={slot} onZoom={onZoom} />
+    return <Figure key={slot} image={item} locale={locale} slot={slot} onZoom={(image) => onZoom(image, pictures)} />
   }
 
   const body = (
@@ -682,11 +692,37 @@ export function VideoFigure({ video, locale, slot }: { video: TimelineVideoFile;
 }
 
 /** Full-size view of one picture. Escape, the button or the backdrop closes it. */
-export function Lightbox({ image, locale, onClose }: { image: TimelineImage; locale: Locale; onClose: () => void }) {
+/** An enlarged picture together with the pictures it can be paged through. */
+export interface Zoomed {
+  image: TimelineImage
+  set: TimelineImage[]
+}
+
+export function Lightbox({
+  image,
+  images = [],
+  onShow,
+  locale,
+  onClose,
+}: {
+  image: TimelineImage
+  /** The entry's pictures; with more than one, arrows, the arrow keys and a swipe move between them. */
+  images?: TimelineImage[]
+  onShow?: (image: TimelineImage) => void
+  locale: Locale
+  onClose: () => void
+}) {
   const { t } = useI18n()
   const closeRef = useRef<HTMLButtonElement>(null)
-  const latest = useRef(onClose)
-  latest.current = onClose
+  const index = images.findIndex((i) => i.src === image.src)
+  const paged = images.length > 1 && index >= 0 && !!onShow
+  const step = (by: number) => {
+    if (paged) onShow!(images[(index + by + images.length) % images.length])
+  }
+  // The key handler is bound once; it reads what is current through this.
+  const latest = useRef({ onClose, step })
+  latest.current = { onClose, step }
+  const touchX = useRef<number | null>(null)
 
   useEffect(() => {
     const previousFocus = document.activeElement as HTMLElement | null
@@ -694,8 +730,9 @@ export function Lightbox({ image, locale, onClose }: { image: TimelineImage; loc
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         e.stopPropagation()
-        latest.current()
-      }
+        latest.current.onClose()
+      } else if (e.key === 'ArrowRight') latest.current.step(1)
+      else if (e.key === 'ArrowLeft') latest.current.step(-1)
     }
     document.addEventListener('keydown', onKey)
     const overflow = document.body.style.overflow
@@ -712,13 +749,63 @@ export function Lightbox({ image, locale, onClose }: { image: TimelineImage; loc
   // Portalled to <body>: the pane is animated, and a transformed ancestor
   // would pin a position: fixed overlay to the pane instead of the window.
   return createPortal(
-    <div className="lightbox" role="dialog" aria-modal="true" aria-label={alt} onClick={onClose}>
+    <div
+      className="lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-label={alt}
+      onClick={onClose}
+      onTouchStart={(e) => {
+        touchX.current = e.touches[0].clientX
+      }}
+      onTouchEnd={(e) => {
+        const dx = touchX.current === null ? 0 : e.changedTouches[0].clientX - touchX.current
+        touchX.current = null
+        if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1)
+      }}
+    >
       <button ref={closeRef} type="button" className="iconbtn lightbox__close" aria-label={t('Close image')} onClick={onClose}>
         <CloseIcon />
       </button>
+      {paged && (
+        <>
+          <button
+            type="button"
+            className="iconbtn lightbox__step lightbox__step--prev"
+            aria-label={t('Previous image')}
+            onClick={(e) => {
+              e.stopPropagation()
+              step(-1)
+            }}
+          >
+            <ChevronIcon dir="left" />
+          </button>
+          <button
+            type="button"
+            className="iconbtn lightbox__step lightbox__step--next"
+            aria-label={t('Next image')}
+            onClick={(e) => {
+              e.stopPropagation()
+              step(1)
+            }}
+          >
+            <ChevronIcon dir="right" />
+          </button>
+        </>
+      )}
       <figure className="lightbox__figure" onClick={(e) => e.stopPropagation()}>
-        <img src={asset(image.src)} alt={alt} />
-        {(caption || alt) && <figcaption>{caption || alt}</figcaption>}
+        {/* Keyed by the picture, so the next one does not show the last one's pixels while it loads. */}
+        <img key={image.src} src={asset(image.src)} alt={alt} />
+        {(caption || alt || paged) && (
+          <figcaption>
+            {paged && (
+              <span className="lightbox__count" aria-live="polite">
+                {index + 1} / {images.length}
+              </span>
+            )}
+            {caption || alt}
+          </figcaption>
+        )}
       </figure>
     </div>,
     document.body,

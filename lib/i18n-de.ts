@@ -423,6 +423,9 @@ export const DE: Record<string, string> = {
   'Other tags': 'Weitere Schlagwörter',
   'Related posts': 'Ähnliche Beiträge',
   Series: 'Serie',
+  Search: 'Suche',
+  'Other series': 'Weitere Serien',
+  '{n} parts, the first one first.': '{n} Teile, der erste zuerst.',
   'Show {n} older entries': '{n} ältere Einträge anzeigen',
   'Filter by series': 'Nach Serie filtern',
   'All series': 'Alle Serien',
@@ -739,6 +742,8 @@ export const DE: Record<string, string> = {
   'Open project': 'Projekt öffnen',
   'Enlarge image: {alt}': 'Bild vergrößern: {alt}',
   'Close image': 'Bild schließen',
+  'Previous image': 'Vorheriges Bild',
+  'Next image': 'Nächstes Bild',
   'Planned, in progress and done': 'Geplant, in Arbeit und erledigt',
 
   // Timeline videos

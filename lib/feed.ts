@@ -1,7 +1,7 @@
 import type { TimelineEntry } from '@/timeline.config'
 import type { Locale } from './i18n'
 import { localePath } from './localePath'
-import { entryPath, entryVisual, pick } from './timeline'
+import { entryPath, entryVisual, paragraphs, pick } from './timeline'
 
 /**
  * The timeline as an Atom feed, so the "what is new" half of it can be
@@ -49,6 +49,20 @@ export function tagFeed(tag: string): FeedSpec {
     },
     path: { en: `/timeline/tag/${tag}/feed.xml`, de: `/de/timeline/tag/${tag}/feed.xml` },
     page: `/timeline/tag/${tag}/`,
+    project: '',
+  }
+}
+
+/** One series' posts, at its page's address: /timeline/series/<key>/feed.xml. */
+export function seriesFeed(key: string, title: Record<Locale, string>): FeedSpec {
+  return {
+    title: { en: `arn-c0de — ${title.en}`, de: `arn-c0de — ${title.de}` },
+    subtitle: {
+      en: `Every part of the series "${title.en}" from the arn-c0de timeline.`,
+      de: `Alle Teile der Serie „${title.de}“ aus dem arn-c0de-Zeitstrahl.`,
+    },
+    path: { en: `/timeline/series/${key}/feed.xml`, de: `/de/timeline/series/${key}/feed.xml` },
+    page: `/timeline/series/${key}/`,
     project: '',
   }
 }
@@ -123,13 +137,25 @@ export function buildAtomFeed(
       visual && !visual.sensitive
         ? `\n    <link rel="enclosure" type="${visual.src.endsWith('.png') ? 'image/png' : visual.src.endsWith('.jpg') ? 'image/jpeg' : 'image/webp'}" href="${escapeXml(absolute(visual.src, siteUrl))}"/>`
         : ''
+    // The whole post for readers that show it: summary, picture, write-up.
+    // HTML inside Atom is escaped text, so it is built first and escaped once.
+    const p = (t: string) => `<p>${escapeXml(t)}</p>`
+    const content = [
+      ...[e.text, e.aside].flatMap((t) => paragraphs(t, locale)).map(p),
+      visual && !visual.sensitive
+        ? `<p><img src="${escapeXml(absolute(visual.src, siteUrl))}" alt="${escapeXml(pick(e.title, locale))}"/></p>`
+        : '',
+      ...paragraphs(e.body, locale).map(p),
+    ]
+      .filter(Boolean)
+      .join('')
     return `  <entry>
     <id>${escapeXml(link)}</id>
     <title>${escapeXml(pick(e.title, locale))}</title>
     <link rel="alternate" type="text/html" href="${escapeXml(page)}"/>${image}${links.join('')}
     <updated>${feedDate(e.date!)}</updated>
     <category term="${e.status}" label="${escapeXml(status)}"/>${tags.join('')}
-    <summary type="text">${escapeXml(text || pick(e.title, locale))}</summary>
+    <summary type="text">${escapeXml(text || pick(e.title, locale))}</summary>${content ? `\n    <content type="html">${escapeXml(content)}</content>` : ''}
   </entry>`
   })
 

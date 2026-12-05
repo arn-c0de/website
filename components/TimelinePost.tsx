@@ -16,6 +16,7 @@ import {
   pick,
   relatedEntries,
   seriesOf,
+  seriesPath,
 } from '@/lib/timeline'
 import type { TimelineImage, TimelineMedia } from '@/timeline.config'
 import { LinkIcon } from './Icons'
@@ -114,7 +115,9 @@ function Content({ id }: { id: string }) {
           <nav className="post__series" aria-label={t('Series')}>
             <p className="post__series-head">
               <span className="pp-label">{t('Series')}</span>
-              <span className="post__series-title">{pick(partOf.title, locale)}</span>
+              <a className="post__series-title" href={href(seriesPath(partOf.key))}>
+                {pick(partOf.title, locale)}
+              </a>
               <span className="post__series-count">
                 {t('Part {n} of {total}', { n: partOf.index + 1, total: partOf.parts.length })}
               </span>
@@ -184,7 +187,7 @@ function Content({ id }: { id: string }) {
           </nav>
         )}
       </article>
-      {zoomed && <Lightbox image={zoomed} locale={locale} onClose={() => setZoomed(null)} />}
+      {zoomed && <Lightbox image={zoomed} images={pictures} onShow={setZoomed} locale={locale} onClose={() => setZoomed(null)} />}
     </PageChrome>
   )
 }

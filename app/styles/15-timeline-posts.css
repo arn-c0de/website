@@ -153,6 +153,15 @@
 
 .post__series-title {
   font-weight: 700;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 3px;
+}
+
+.post__series-title:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
 }
 
 .post__series-count {

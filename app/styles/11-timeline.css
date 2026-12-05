@@ -977,3 +977,25 @@ a.tl-year__label:focus-visible {
   display: flex;
   margin: 8px auto 0;
 }
+
+/* Paging through an entry's pictures in the enlarged view. */
+.lightbox__step {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.lightbox__step--prev {
+  left: 14px;
+}
+
+.lightbox__step--next {
+  right: 14px;
+}
+
+.lightbox__count {
+  margin-right: 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #a9b0bd;
+}

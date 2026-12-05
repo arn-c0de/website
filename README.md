@@ -172,7 +172,8 @@ is. A video also placed by hand in the timeline is not shown twice.
 ### Feed
 
 The timeline is also an Atom feed: `/feed.xml` in English and `/feed.de.xml` in German, written at
-build time by `lib/feed.ts`. Only dated entries that are done or in progress go in — planned
+build time by `lib/feed.ts`. Each entry carries its summary and, as `content`, the whole post (summary, picture, write-up) for
+readers that show it. Only dated entries that are done or in progress go in — planned
 ones are not news yet — and the feed is dated by its newest entry rather than the build, so the
 daily rebuild does not look like an update to every reader. The timeline tab links the feed for
 the current language, and `lib/rootLayout.tsx` announces both so readers find them from the address.
@@ -195,7 +196,9 @@ same project counts two, each shared tag one, and the older/newer neighbours are
 they are linked right below.
 
 Posts that continue one another form a series (`series` in `timeline.config.ts`): each post's
-page says which part it is and links the others in order (`seriesOf()` in `lib/timeline.ts`). In the
+page says which part it is and links the others in order (`seriesOf()` in `lib/timeline.ts`). A series
+with two or more posts has a page, `/timeline/series/<key>/`, with a feed of its own beside it
+(`seriesPages()`, `seriesFeed()`). In the
 timeline tab a card names its series, and the series filter (`&series=<key>` in the address) shows
 only its posts.
 

@@ -3,7 +3,7 @@ import { SITE_URL } from '@/lib/basePath'
 import { snapshotProjects } from '@/lib/github'
 import { localePath } from '@/lib/localePath'
 import { pageProjects, projectSlug } from '@/lib/projectPages'
-import { allTimelineEntries, entriesWithTag, entryHasPage, entryPath, latestEntries, tagPages, tagPath } from '@/lib/timeline'
+import { allTimelineEntries, entriesWithTag, entryHasPage, entryPath, latestEntries, seriesPages, seriesPath, tagPages, tagPath } from '@/lib/timeline'
 import { reviewPath, reviewYears } from '@/lib/review'
 import type { TimelineEntry } from '@/timeline.config'
 
@@ -46,6 +46,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
         lastModified: newest(entriesWithTag(entries, tag)),
         changeFrequency: 'weekly',
         priority: 0.4,
+      }),
+    ),
+    ...seriesPages(entries).map(
+      ({ key, parts }): Page => ({
+        path: seriesPath(key),
+        lastModified: newest(parts),
+        changeFrequency: 'weekly',
+        priority: 0.5,
       }),
     ),
     ...reviewYears(entries).map(
