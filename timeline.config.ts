@@ -1426,6 +1426,18 @@ const timeline: TimelineEntry[] = [
     tags: ['gamedev', 'rust'],
     project: 'QLink-preview',
   },
+  // From the social manager: 2026-12-06-brief-d96562440aee4018adb613687a5b186c.md
+  {
+    id: 'qlink-hospital-from-the-trench-to-the-infirmary',
+    status: 'done',
+    date: '2026-12-06T21:29',
+    title: { en: 'QLink Hospital: from the trench to the infirmary', de: 'QLink-Hospital: vom Schützengraben auf die Krankenstation' },
+    text: { en: 'A short shows a wounded soldier carried out of a trench, treated and dressed in the Hospital scene. Blood loss, circulation and breathing keep progressing during care, and the monitor draws its readings from the simulated vital signs. The stretcher and ambulance are still in offline testing and some animations are rough.', de: 'Ein Kurzvideo zeigt einen verwundeten Soldaten, der aus dem Schützengraben getragen und in der Hospital-Szene versorgt und verbunden wird. Blutverlust, Kreislauf und Atmung entwickeln sich während der Behandlung weiter, und der Monitor liest die simulierten Vitalwerte aus. Trage und Krankenwagen sind noch im Offline-Test, einige Animationen wirken noch unfertig.' },
+    layout: 'image-right',
+    media: [{ src: '/timeline/qlink-hospital-from-the-trench-to-the-infirmary.webp', alt: { en: 'QLink health simulation showing hit zones on a body', de: 'QLink health simulation showing hit zones on a body' } }],
+    tags: ['qlink', 'health-simulation'],
+    project: 'QLink-preview',
+  },
 ]
 
 export default timeline
