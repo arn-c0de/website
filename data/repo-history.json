@@ -1,4 +1,405 @@
 {
-  "updatedAt": null,
-  "repos": {}
+  "updatedAt": "2026-12-06",
+  "repos": {
+    "A-AIO-process-optimization-and-training": {
+      "backfilled": "2026-12-06",
+      "points": [
+        {"date":"2026-02-13","forks":0,"commits":50},
+        {"date":"2026-02-14","forks":0,"commits":93},
+        {"date":"2026-02-15","forks":0,"commits":129},
+        {"date":"2026-02-16","forks":0,"commits":163},
+        {"date":"2026-02-17","forks":0,"commits":191},
+        {"date":"2026-02-18","forks":0,"commits":193},
+        {"date":"2026-02-20","forks":0,"commits":240},
+        {"date":"2026-02-21","forks":0,"commits":264},
+        {"date":"2026-02-22","forks":0,"commits":265},
+        {"date":"2026-10-30","forks":0,"commits":277},
+        {"date":"2026-11-06","forks":0,"commits":314},
+        {"date":"2026-11-07","forks":0,"commits":319},
+        {"date":"2026-11-08","forks":0,"commits":327},
+        {"date":"2026-11-10","forks":0,"commits":333},
+        {"date":"2026-11-25","forks":0,"commits":335},
+        {"date":"2026-11-26","forks":0,"commits":349},
+        {"date":"2026-11-27","forks":0,"commits":354},
+        {"date":"2026-12-06","stars":8,"forks":0,"commits":354,"watchers":0,"issues":4}
+      ]
+    },
+    "AD8232-EMG": {
+      "backfilled": "2026-12-06",
+      "points": [
+        {"date":"2026-05-09","forks":0,"commits":28},
+        {"date":"2026-05-14","forks":1,"commits":30},
+        {"date":"2026-08-07","forks":2,"commits":30},
+        {"date":"2026-12-06","stars":15,"forks":2,"commits":30,"watchers":1,"issues":2}
+      ]
+    },
+    "ANPS-TradeMeUp": {
+      "backfilled": "2026-12-06",
+      "points": [
+        {"date":"2026-01-22","forks":0,"commits":9},
+        {"date":"2026-01-23","forks":0,"commits":47},
+        {"date":"2026-01-24","forks":0,"commits":62},
+        {"date":"2026-01-25","forks":0,"commits":87},
+        {"date":"2026-01-26","forks":0,"commits":117},
+        {"date":"2026-01-28","forks":0,"commits":129},
+        {"date":"2026-01-31","forks":0,"commits":131},
+        {"date":"2026-02-02","forks":0,"commits":132},
+        {"date":"2026-02-04","forks":0,"commits":135},
+        {"date":"2026-02-23","forks":0,"commits":136},
+        {"date":"2026-04-28","forks":0,"commits":149},
+        {"date":"2026-04-29","forks":0,"commits":150},
+        {"date":"2026-04-30","forks":0,"commits":151},
+        {"date":"2026-06-12","forks":0,"commits":153},
+        {"date":"2026-07-28","forks":0,"commits":157},
+        {"date":"2026-07-29","forks":0,"commits":177},
+        {"date":"2026-08-05","forks":0,"commits":178},
+        {"date":"2026-10-30","forks":0,"commits":190},
+        {"date":"2026-12-06","stars":44,"forks":0,"commits":190,"watchers":0,"issues":5}
+      ]
+    },
+    "ATMEGA-ButtonPanel": {
+      "backfilled": "2026-12-06",
+      "points": [
+        {"date":"2026-03-12","forks":0,"commits":11},
+        {"date":"2026-12-06","stars":11,"forks":0,"commits":11,"watchers":0,"issues":5}
+      ]
+    },
+    "Crawllama": {
+      "backfilled": "2026-12-06",
+      "points": [
+        {"date":"2025-10-22","forks":0,"commits":2},
+        {"date":"2025-10-23","forks":0,"commits":7},
+        {"date":"2025-10-24","forks":0,"commits":24},
+        {"date":"2025-10-25","forks":0,"commits":72},
+        {"date":"2025-10-26","forks":0,"commits":119},
+        {"date":"2025-10-27","forks":0,"commits":138},
+        {"date":"2025-10-28","forks":0,"commits":157},
+        {"date":"2025-10-29","forks":1,"commits":212},
+        {"date":"2025-10-30","forks":1,"commits":234},
+        {"date":"2025-10-31","forks":1,"commits":235},
+        {"date":"2025-11-01","forks":1,"commits":236},
+        {"date":"2025-11-02","forks":1,"commits":247},
+        {"date":"2025-11-03","forks":1,"commits":256},
+        {"date":"2025-11-04","forks":2,"commits":264},
+        {"date":"2025-11-05","forks":2,"commits":266},
+        {"date":"2025-12-22","forks":2,"commits":275},
+        {"date":"2026-01-05","forks":2,"commits":279},
+        {"date":"2026-01-06","forks":2,"commits":281},
+        {"date":"2026-01-07","forks":2,"commits":282},
+        {"date":"2026-01-17","forks":2,"commits":283},
+        {"date":"2026-02-07","forks":2,"commits":288},
+        {"date":"2026-02-10","forks":2,"commits":308},
+        {"date":"2026-02-11","forks":2,"commits":312},
+        {"date":"2026-02-12","forks":2,"commits":336},
+        {"date":"2026-02-27","forks":2,"commits":347},
+        {"date":"2026-03-02","forks":2,"commits":351},
+        {"date":"2026-03-05","forks":2,"commits":354},
+        {"date":"2026-03-13","forks":2,"commits":355},
+        {"date":"2026-03-15","forks":3,"commits":355},
+        {"date":"2026-03-17","forks":3,"commits":357},
+        {"date":"2026-03-18","forks":3,"commits":361},
+        {"date":"2026-03-28","forks":3,"commits":363},
+        {"date":"2026-04-06","forks":3,"commits":364},
+        {"date":"2026-04-14","forks":3,"commits":368},
+        {"date":"2026-04-15","forks":4,"commits":368},
+        {"date":"2026-04-16","forks":5,"commits":369},
+        {"date":"2026-04-18","forks":5,"commits":370},
+        {"date":"2026-04-22","forks":5,"commits":371},
+        {"date":"2026-05-07","forks":5,"commits":374},
+        {"date":"2026-05-29","forks":5,"commits":379},
+        {"date":"2026-05-30","forks":5,"commits":387},
+        {"date":"2026-06-02","forks":5,"commits":389},
+        {"date":"2026-06-12","forks":5,"commits":405},
+        {"date":"2026-06-13","forks":5,"commits":409},
+        {"date":"2026-06-20","forks":5,"commits":412},
+        {"date":"2026-07-15","forks":5,"commits":413},
+        {"date":"2026-07-19","forks":5,"commits":414},
+        {"date":"2026-07-20","forks":6,"commits":414},
+        {"date":"2026-07-22","forks":6,"commits":415},
+        {"date":"2026-07-23","forks":6,"commits":429},
+        {"date":"2026-07-24","forks":6,"commits":430},
+        {"date":"2026-07-25","forks":7,"commits":430},
+        {"date":"2026-07-31","forks":7,"commits":431},
+        {"date":"2026-08-06","forks":7,"commits":433},
+        {"date":"2026-08-07","forks":7,"commits":434},
+        {"date":"2026-09-04","forks":7,"commits":436},
+        {"date":"2026-10-01","forks":7,"commits":438},
+        {"date":"2026-10-10","forks":7,"commits":457},
+        {"date":"2026-10-11","forks":7,"commits":458},
+        {"date":"2026-10-23","forks":7,"commits":460},
+        {"date":"2026-10-25","forks":7,"commits":461},
+        {"date":"2026-10-26","forks":7,"commits":474},
+        {"date":"2026-10-27","forks":7,"commits":495},
+        {"date":"2026-11-13","forks":7,"commits":497},
+        {"date":"2026-12-04","forks":7,"commits":532},
+        {"date":"2026-12-05","forks":7,"commits":534},
+        {"date":"2026-12-06","stars":108,"forks":4,"commits":534,"watchers":4,"issues":9}
+      ]
+    },
+    "ESP-Pin-spectrum-monitor": {
+      "backfilled": "2026-12-06",
+      "points": [
+        {"date":"2026-04-16","forks":0,"commits":26},
+        {"date":"2026-12-06","stars":8,"forks":0,"commits":26,"watchers":0,"issues":0}
+      ]
+    },
+    "ESP-ProMicro-HidKey": {
+      "backfilled": "2026-12-06",
+      "points": [
+        {"date":"2026-02-03","forks":0,"commits":10},
+        {"date":"2026-02-04","forks":0,"commits":24},
+        {"date":"2026-02-05","forks":0,"commits":27},
+        {"date":"2026-04-18","forks":0,"commits":28},
+        {"date":"2026-05-11","forks":0,"commits":30},
+        {"date":"2026-06-03","forks":0,"commits":45},
+        {"date":"2026-12-06","stars":11,"forks":0,"commits":45,"watchers":0,"issues":2}
+      ]
+    },
+    "ESP-SATDUMP": {
+      "backfilled": "2026-12-06",
+      "points": [
+        {"date":"2026-03-06","forks":0,"commits":14},
+        {"date":"2026-03-07","forks":0,"commits":21},
+        {"date":"2026-03-08","forks":0,"commits":33},
+        {"date":"2026-12-06","stars":8,"forks":0,"commits":33,"watchers":0,"issues":0}
+      ]
+    },
+    "ESP32-LABs": {
+      "backfilled": "2026-12-06",
+      "points": [
+        {"date":"2026-02-01","forks":0,"commits":14},
+        {"date":"2026-02-02","forks":0,"commits":20},
+        {"date":"2026-02-05","forks":0,"commits":33},
+        {"date":"2026-02-06","forks":0,"commits":42},
+        {"date":"2026-02-07","forks":0,"commits":66},
+        {"date":"2026-02-08","forks":0,"commits":70},
+        {"date":"2026-03-11","forks":0,"commits":71},
+        {"date":"2026-12-06","stars":12,"forks":0,"commits":71,"watchers":1,"issues":3}
+      ]
+    },
+    "ESP32-LoRa-Mesh-Server": {
+      "backfilled": "2026-12-06",
+      "points": [
+        {"date":"2026-02-05","forks":0,"commits":16},
+        {"date":"2026-12-06","stars":11,"forks":0,"commits":16,"watchers":0,"issues":2}
+      ]
+    },
+    "ESP32-Multi-OS-Launcher": {
+      "backfilled": "2026-12-06",
+      "points": [
+        {"date":"2026-03-07","forks":0,"commits":5},
+        {"date":"2026-03-08","forks":0,"commits":9},
+        {"date":"2026-04-16","forks":1,"commits":9},
+        {"date":"2026-04-18","forks":1,"commits":11},
+        {"date":"2026-07-26","forks":2,"commits":11},
+        {"date":"2026-08-13","forks":2,"commits":12},
+        {"date":"2026-12-06","stars":17,"forks":0,"commits":12,"watchers":0,"issues":0}
+      ]
+    },
+    "fritzdump": {
+      "backfilled": "2026-12-06",
+      "points": [
+        {"date":"2026-05-30","forks":0,"commits":2},
+        {"date":"2026-05-31","forks":0,"commits":8},
+        {"date":"2026-06-01","forks":0,"commits":9},
+        {"date":"2026-06-06","forks":0,"commits":10},
+        {"date":"2026-07-26","forks":1,"commits":10},
+        {"date":"2026-11-28","forks":1,"commits":13},
+        {"date":"2026-12-06","stars":7,"forks":0,"commits":13,"watchers":0,"issues":1}
+      ]
+    },
+    "GDEF-Counterflood-Software": {
+      "backfilled": "2026-12-06",
+      "points": [
+        {"date":"2025-10-21","forks":0,"commits":2},
+        {"date":"2026-01-31","forks":0,"commits":4},
+        {"date":"2026-12-06","stars":7,"forks":0,"commits":4,"watchers":0,"issues":0}
+      ]
+    },
+    "GDEF-L1NK": {
+      "backfilled": "2026-12-06",
+      "points": [
+        {"date":"2025-10-21","forks":0,"commits":4},
+        {"date":"2026-01-31","forks":0,"commits":19},
+        {"date":"2026-05-30","forks":0,"commits":70},
+        {"date":"2026-05-31","forks":0,"commits":98},
+        {"date":"2026-06-01","forks":0,"commits":123},
+        {"date":"2026-12-06","stars":7,"forks":0,"commits":123,"watchers":0,"issues":2}
+      ]
+    },
+    "Geograbber": {
+      "backfilled": "2026-12-06",
+      "points": [
+        {"date":"2025-10-09","forks":0,"commits":0},
+        {"date":"2025-10-30","forks":0,"commits":14},
+        {"date":"2025-10-31","forks":1,"commits":58},
+        {"date":"2025-11-01","forks":1,"commits":98},
+        {"date":"2025-11-02","forks":1,"commits":149},
+        {"date":"2025-11-03","forks":1,"commits":162},
+        {"date":"2026-02-14","forks":2,"commits":162},
+        {"date":"2026-03-18","forks":3,"commits":162},
+        {"date":"2026-03-26","forks":3,"commits":165},
+        {"date":"2026-03-27","forks":3,"commits":172},
+        {"date":"2026-03-28","forks":3,"commits":174},
+        {"date":"2026-04-06","forks":3,"commits":175},
+        {"date":"2026-08-20","forks":3,"commits":176},
+        {"date":"2026-12-06","stars":34,"forks":3,"commits":176,"watchers":1,"issues":12}
+      ]
+    },
+    "GPG-Meister": {
+      "backfilled": "2026-12-06",
+      "points": [
+        {"date":"2026-05-12","forks":0,"commits":3},
+        {"date":"2026-05-13","forks":0,"commits":37},
+        {"date":"2026-05-14","forks":0,"commits":68},
+        {"date":"2026-05-15","forks":0,"commits":81},
+        {"date":"2026-05-16","forks":0,"commits":96},
+        {"date":"2026-05-17","forks":0,"commits":109},
+        {"date":"2026-05-18","forks":0,"commits":115},
+        {"date":"2026-05-20","forks":0,"commits":116},
+        {"date":"2026-05-25","forks":0,"commits":117},
+        {"date":"2026-05-29","forks":0,"commits":144},
+        {"date":"2026-05-30","forks":0,"commits":151},
+        {"date":"2026-06-11","forks":0,"commits":155},
+        {"date":"2026-06-12","forks":0,"commits":156},
+        {"date":"2026-06-27","forks":0,"commits":158},
+        {"date":"2026-07-02","forks":1,"commits":164},
+        {"date":"2026-07-26","forks":2,"commits":164},
+        {"date":"2026-07-29","forks":2,"commits":167},
+        {"date":"2026-07-30","forks":2,"commits":169},
+        {"date":"2026-07-31","forks":2,"commits":171},
+        {"date":"2026-08-01","forks":2,"commits":173},
+        {"date":"2026-08-07","forks":2,"commits":174},
+        {"date":"2026-10-11","forks":2,"commits":176},
+        {"date":"2026-11-03","forks":2,"commits":180},
+        {"date":"2026-11-29","forks":2,"commits":181},
+        {"date":"2026-12-06","stars":32,"forks":1,"commits":181,"watchers":0,"issues":5}
+      ]
+    },
+    "InteractiveChecklists": {
+      "backfilled": "2026-12-06",
+      "points": [
+        {"date":"2025-12-11","forks":0,"commits":26},
+        {"date":"2025-12-12","forks":0,"commits":50},
+        {"date":"2025-12-13","forks":0,"commits":96},
+        {"date":"2025-12-14","forks":0,"commits":135},
+        {"date":"2025-12-15","forks":1,"commits":170},
+        {"date":"2025-12-16","forks":1,"commits":193},
+        {"date":"2025-12-17","forks":1,"commits":231},
+        {"date":"2025-12-18","forks":1,"commits":269},
+        {"date":"2025-12-19","forks":1,"commits":297},
+        {"date":"2025-12-20","forks":1,"commits":311},
+        {"date":"2025-12-21","forks":1,"commits":337},
+        {"date":"2025-12-22","forks":1,"commits":367},
+        {"date":"2025-12-23","forks":1,"commits":380},
+        {"date":"2025-12-24","forks":1,"commits":393},
+        {"date":"2025-12-25","forks":1,"commits":417},
+        {"date":"2025-12-26","forks":2,"commits":425},
+        {"date":"2025-12-27","forks":2,"commits":429},
+        {"date":"2025-12-28","forks":2,"commits":451},
+        {"date":"2025-12-29","forks":2,"commits":480},
+        {"date":"2025-12-31","forks":2,"commits":488},
+        {"date":"2026-01-01","forks":3,"commits":508},
+        {"date":"2026-01-03","forks":3,"commits":524},
+        {"date":"2026-01-04","forks":3,"commits":534},
+        {"date":"2026-01-05","forks":3,"commits":543},
+        {"date":"2026-01-06","forks":3,"commits":568},
+        {"date":"2026-01-07","forks":3,"commits":572},
+        {"date":"2026-01-08","forks":3,"commits":606},
+        {"date":"2026-01-09","forks":3,"commits":632},
+        {"date":"2026-01-10","forks":3,"commits":638},
+        {"date":"2026-01-11","forks":3,"commits":640},
+        {"date":"2026-01-13","forks":3,"commits":644},
+        {"date":"2026-01-14","forks":3,"commits":666},
+        {"date":"2026-01-15","forks":3,"commits":702},
+        {"date":"2026-01-16","forks":3,"commits":708},
+        {"date":"2026-01-17","forks":3,"commits":766},
+        {"date":"2026-01-18","forks":3,"commits":808},
+        {"date":"2026-01-19","forks":4,"commits":825},
+        {"date":"2026-01-20","forks":4,"commits":836},
+        {"date":"2026-01-22","forks":4,"commits":841},
+        {"date":"2026-01-31","forks":4,"commits":842},
+        {"date":"2026-02-22","forks":4,"commits":845},
+        {"date":"2026-04-16","forks":5,"commits":845},
+        {"date":"2026-04-18","forks":5,"commits":846},
+        {"date":"2026-09-04","forks":5,"commits":847},
+        {"date":"2026-12-02","forks":6,"commits":850},
+        {"date":"2026-12-05","forks":7,"commits":858},
+        {"date":"2026-12-06","stars":44,"forks":6,"commits":858,"watchers":2,"issues":13}
+      ]
+    },
+    "Nova.AiLab": {
+      "backfilled": "2026-12-06",
+      "points": [
+        {"date":"2026-08-09","forks":0,"commits":45},
+        {"date":"2026-08-10","forks":0,"commits":72},
+        {"date":"2026-12-06","stars":16,"forks":0,"commits":72,"watchers":2,"issues":1}
+      ]
+    },
+    "PO7-640-Linux-Control-Center": {
+      "backfilled": "2026-12-06",
+      "points": [
+        {"date":"2026-11-28","forks":0,"commits":5},
+        {"date":"2026-12-06","stars":2,"forks":0,"commits":5,"watchers":0,"issues":5}
+      ]
+    },
+    "Project_Nova": {
+      "backfilled": "2026-12-06",
+      "points": [
+        {"date":"2026-08-07","forks":0,"commits":154},
+        {"date":"2026-08-08","forks":0,"commits":163},
+        {"date":"2026-08-09","forks":0,"commits":191},
+        {"date":"2026-08-10","forks":0,"commits":200},
+        {"date":"2026-08-17","forks":0,"commits":203},
+        {"date":"2026-08-18","forks":0,"commits":212},
+        {"date":"2026-08-21","forks":0,"commits":213},
+        {"date":"2026-12-06","stars":4,"forks":0,"commits":213,"watchers":1,"issues":0}
+      ]
+    },
+    "QLink-preview": {
+      "backfilled": "2026-12-06",
+      "points": [
+        {"date":"2026-10-04","forks":0,"commits":6},
+        {"date":"2026-10-05","forks":0,"commits":10},
+        {"date":"2026-10-09","forks":0,"commits":11},
+        {"date":"2026-10-19","forks":0,"commits":12},
+        {"date":"2026-11-15","forks":0,"commits":17},
+        {"date":"2026-11-23","forks":0,"commits":19},
+        {"date":"2026-11-28","forks":0,"commits":23},
+        {"date":"2026-12-05","forks":0,"commits":24},
+        {"date":"2026-12-06","stars":6,"forks":0,"commits":26,"watchers":0,"issues":0}
+      ]
+    },
+    "SanDisk-rescue-SDSSDE30": {
+      "backfilled": "2026-12-06",
+      "points": [
+        {"date":"2026-10-08","forks":0,"commits":0},
+        {"date":"2026-12-06","stars":1,"forks":0,"commits":0,"watchers":0,"issues":0}
+      ]
+    },
+    "seclog-linux": {
+      "backfilled": "2026-12-06",
+      "points": [
+        {"date":"2026-04-18","forks":0,"commits":17},
+        {"date":"2026-05-04","forks":0,"commits":22},
+        {"date":"2026-05-05","forks":0,"commits":23},
+        {"date":"2026-05-06","forks":1,"commits":23},
+        {"date":"2026-05-07","forks":1,"commits":25},
+        {"date":"2026-08-29","forks":1,"commits":27},
+        {"date":"2026-09-04","forks":1,"commits":28},
+        {"date":"2026-11-28","forks":1,"commits":31},
+        {"date":"2026-12-06","stars":31,"forks":1,"commits":31,"watchers":0,"issues":0}
+      ]
+    },
+    "ZombieEscape-Preview": {
+      "backfilled": "2026-12-06",
+      "points": [
+        {"date":"2026-07-18","forks":0,"commits":6},
+        {"date":"2026-07-19","forks":0,"commits":7},
+        {"date":"2026-07-20","forks":0,"commits":13},
+        {"date":"2026-07-21","forks":0,"commits":14},
+        {"date":"2026-12-06","stars":7,"forks":0,"commits":14,"watchers":0,"issues":4}
+      ]
+    }
+  }
 }
