@@ -23,6 +23,7 @@ import {
   TimelineIcon,
 } from './Icons'
 import PageChrome, { CopyPageLink } from './PageChrome'
+import SiteLink from './SiteLink'
 import Readme from './Readme'
 import HistoryChart from './HistoryChart'
 import ProjectIcon from './ProjectIcon'
@@ -138,10 +139,10 @@ function Content({
 
         <div className="pp-actions">
           {links.map((link) => (
-            <a key={link.href} className="btn" href={link.href} target="_blank" rel="noopener noreferrer">
+            <SiteLink key={link.href} className="btn" url={link.href}>
               {link.icon}
               {link.label}
-            </a>
+            </SiteLink>
           ))}
           {project.name === 'QLink-preview' && (
             <a className="btn" href={href('/qlink/')}>

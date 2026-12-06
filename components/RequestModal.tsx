@@ -1,10 +1,12 @@
 'use client'
 
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import {
   INQUIRY_EMAIL,
   INQUIRY_TYPES,
   MAILTO_LIMIT,
+  QLINK_ASSET_AREAS,
   SERVICE_AREAS,
   TIMELINES,
   buildBody,
@@ -39,6 +41,19 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
   )
 }
 
+/** A numbered section heading, so the form reads as a few short steps. */
+function Step({ n, children, aside }: { n: number; children: React.ReactNode; aside?: React.ReactNode }) {
+  return (
+    <span className="rq-step">
+      <span className="rq-step__n" aria-hidden>
+        {n}
+      </span>
+      <span className="rq-step__title">{children}</span>
+      {aside}
+    </span>
+  )
+}
+
 /**
  * A prepared link may pick the type and focus areas, for example the QLink
  * page's `?request=1&type=assets&areas=qlink-weapons,qlink-sounds`. Unknown
@@ -58,16 +73,19 @@ export default function RequestModal({
   selected,
   onSelectedChange,
   onClose,
+  preset,
 }: {
   projects: Project[]
   selected: string[]
   onSelectedChange: (names: string[]) => void
   onClose: () => void
+  /** Type and areas chosen by the page that opened the dialog; else read from the URL. */
+  preset?: { type: InquiryTypeId | null; areas: ServiceAreaId[] }
 }) {
   const { t: tr } = useI18n()
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
-  const [initial] = useState(prefill)
+  const [initial] = useState(() => preset ?? prefill())
   const [type, setType] = useState<InquiryTypeId>(initial.type ?? 'question')
   const [areas, setAreas] = useState<ServiceAreaId[]>(initial.areas)
   const [github, setGithub] = useState('')
@@ -75,7 +93,9 @@ export default function RequestModal({
   const [message, setMessage] = useState('')
   const [touched, setTouched] = useState(false)
   const [copied, setCopied] = useState(false)
-  const [showDetails, setShowDetails] = useState(selected.length > 0 || initial.areas.length > 0)
+  const [showDetails, setShowDetails] = useState(
+    selected.length > 0 || initial.areas.some((a) => !a.startsWith('qlink-')),
+  )
   const [showPreview, setShowPreview] = useState(false)
   const closeRef = useRef<HTMLButtonElement>(null)
 
@@ -162,10 +182,9 @@ export default function RequestModal({
   // Access and licensing requests are about a specific project: tag the
   // matching focus and open the details so the project can be picked.
   useEffect(() => {
-    // Asset requests name their areas in the focus list; open it to pick them.
+    // Asset requests pick their areas right under the type, not in the details.
     if (type === 'assets') {
       setAreas((current) => current.filter((a) => a !== 'unsure'))
-      setShowDetails(true)
       return
     }
     const area = type === 'access' ? 'privateaccess' : type === 'licensing' ? 'licensing' : null
@@ -204,10 +223,17 @@ export default function RequestModal({
     ...(wantsGitHub ? [{ key: 'github', label: 'GitHub', done: looksLikeGitHubUser(github) }] : []),
   ]
 
-  return (
+  const assetAreas = areas.filter((a) => a.startsWith('qlink-'))
+  const otherAreas = areas.filter((a) => !a.startsWith('qlink-'))
+  const extras = chosen.length + (wantsGitHub ? otherAreas.length : areas.length)
+
+  // Rendered into the body, so a page that opens the dialog from inside a
+  // transformed or clipped section still gets it over the whole viewport.
+  if (typeof document === 'undefined') return null
+  return createPortal(
     <>
       <div className="scrim" style={{ zIndex: 55 }} onClick={onClose} />
-      <div className="modal" role="dialog" aria-modal="true" aria-labelledby="request-title">
+      <div className="modal rq" role="dialog" aria-modal="true" aria-labelledby="request-title">
         <header className="modal__head">
           <span className="modal__mark" aria-hidden>
             <RequestIcon />
@@ -225,10 +251,12 @@ export default function RequestModal({
 
         <div className="modal__cols">
           <div className="modal__form">
-            {/* Real radio inputs under the cards: arrow keys, focus and the
+            {/* Real radio inputs under the options: arrow keys, focus and the
                 checked state all come from the browser. */}
             <fieldset className="rq-group">
-              <legend className="rq-label">{tr('What is it about?')}</legend>
+              <legend className="rq-label">
+                <Step n={1}>{tr('What is it about?')}</Step>
+              </legend>
               <div className="rq-types">
                 {INQUIRY_TYPES.map((option) => (
                   <label key={option.id} className="rq-type">
@@ -248,96 +276,116 @@ export default function RequestModal({
               </div>
             </fieldset>
 
+            {wantsGitHub && (
+              <fieldset className="rq-group rq-sub">
+                <legend className="rq-label">
+                  {tr('Asset areas')}
+                  <span className="rq-count">
+                    {assetAreas.length ? tr('{n} selected', { n: assetAreas.length }) : ''}
+                  </span>
+                </legend>
+                <div className="rq-chips rq-chips--areas">
+                  {QLINK_ASSET_AREAS.map((area) => (
+                    <label key={area.id} className="rq-chip rq-chip--check" title={tr(area.text)}>
+                      <input
+                        type="checkbox"
+                        checked={areas.includes(area.id)}
+                        onChange={() => toggleArea(area.id)}
+                      />
+                      <span className="rq-chip__tick" aria-hidden>
+                        <CheckIcon />
+                      </span>
+                      {tr(area.short)}
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+            )}
+
             <label className="rq-group">
               <span className="rq-label">
-                {tr('What can I help with?')}
-                <span className="rq-count" aria-hidden>
-                  {message.trim().length > 0 ? message.trim().length : ''}
-                </span>
+                <Step
+                  n={2}
+                  aside={
+                    <span className="rq-count" aria-hidden>
+                      {message.trim().length > 0 ? message.trim().length : ''}
+                    </span>
+                  }
+                >
+                  {tr('What can I help with?')}
+                </Step>
               </span>
               <textarea
                 className="input input--area rq-message"
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 onBlur={() => setTouched(true)}
-                rows={5}
+                rows={4}
                 placeholder={tr('Tell me what you need and any useful context.')}
                 aria-invalid={touched && !message.trim()}
               />
             </label>
 
-            <div className="rq-row">
-              <label className="rq-group">
-                <span className="rq-label">{tr('Name')}</span>
-                <input
-                  className="input"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  onBlur={() => setTouched(true)}
-                  placeholder={tr('Jane Doe')}
-                  autoComplete="name"
-                  aria-invalid={touched && !name.trim()}
-                />
-              </label>
-              <label className="rq-group">
-                <span className="rq-label">{tr('Email')}</span>
-                <input
-                  className="input"
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  onBlur={() => setTouched(true)}
-                  placeholder={tr('jane@example.com')}
-                  autoComplete="email"
-                  aria-invalid={emailInvalid || (touched && !looksLikeEmail(email))}
-                  aria-describedby={emailInvalid ? 'request-email-error' : undefined}
-                />
-                {emailInvalid && (
-                  <span className="rq-error" id="request-email-error">
-                    {tr('That address does not look complete yet.')}
-                  </span>
+            <fieldset className="rq-group">
+              <legend className="rq-label">
+                <Step n={3}>{tr('Contact')}</Step>
+              </legend>
+              <div className={`rq-row${wantsGitHub ? ' rq-row--3' : ''}`}>
+                <label className="rq-field">
+                  <span className="rq-field__label">{tr('Name')}</span>
+                  <input
+                    className="input"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    onBlur={() => setTouched(true)}
+                    placeholder={tr('Jane Doe')}
+                    autoComplete="name"
+                    aria-invalid={touched && !name.trim()}
+                  />
+                </label>
+                <label className="rq-field">
+                  <span className="rq-field__label">{tr('Email')}</span>
+                  <input
+                    className="input"
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    onBlur={() => setTouched(true)}
+                    placeholder={tr('jane@example.com')}
+                    autoComplete="email"
+                    aria-invalid={emailInvalid || (touched && !looksLikeEmail(email))}
+                    aria-describedby={emailInvalid ? 'request-email-error' : undefined}
+                  />
+                </label>
+                {wantsGitHub && (
+                  <label className="rq-field">
+                    <span className="rq-field__label">{tr('GitHub username')}</span>
+                    <input
+                      className="input"
+                      value={github}
+                      onChange={(e) => setGithub(e.target.value)}
+                      onBlur={() => setTouched(true)}
+                      placeholder="octocat"
+                      autoComplete="username"
+                      spellCheck={false}
+                      aria-invalid={githubInvalid || (touched && !looksLikeGitHubUser(github))}
+                      aria-describedby="request-github-hint"
+                    />
+                  </label>
                 )}
-              </label>
-            </div>
-
-            {wantsGitHub && (
-              <label className="rq-group">
-                <span className="rq-label">{tr('GitHub username')}</span>
-                <input
-                  className="input"
-                  value={github}
-                  onChange={(e) => setGithub(e.target.value)}
-                  onBlur={() => setTouched(true)}
-                  placeholder="octocat"
-                  autoComplete="username"
-                  spellCheck={false}
-                  aria-invalid={githubInvalid || (touched && !looksLikeGitHubUser(github))}
-                  aria-describedby="request-github-hint"
-                />
+              </div>
+              {emailInvalid && (
+                <span className="rq-error" id="request-email-error">
+                  {tr('That address does not look complete yet.')}
+                </span>
+              )}
+              {wantsGitHub && (
                 <span className={githubInvalid ? 'rq-error' : 'rq-note'} id="request-github-hint">
                   {githubInvalid
                     ? tr('That does not look like a GitHub username.')
                     : tr('The invitation to the private area repositories goes to this account. Two-factor authentication is required.')}
                 </span>
-              </label>
-            )}
-
-            <fieldset className="rq-group">
-              <legend className="rq-label">{tr('Timing')}</legend>
-              <div className="rq-chips">
-                {TIMELINES.map((option) => (
-                  <label key={option} className="rq-chip">
-                    <input
-                      type="radio"
-                      name="request-timeline"
-                      value={option}
-                      checked={timeline === option}
-                      onChange={() => setTimeline(option)}
-                    />
-                    {tr(option)}
-                  </label>
-                ))}
-              </div>
+              )}
             </fieldset>
 
             <details
@@ -348,12 +396,29 @@ export default function RequestModal({
               <summary>
                 <span>{tr('Optional details')}</span>
                 <span className="request-more__hint">
-                  {chosen.length || areas.length
-                    ? tr('{n} selected', { n: chosen.length + areas.length })
-                    : tr('Project or focus')}
+                  {extras
+                    ? `${tr(timeline)} · ${tr('{n} selected', { n: extras })}`
+                    : `${tr(timeline)} · ${tr('Project or focus')}`}
                 </span>
               </summary>
               <div className="request-more__body">
+                <Row label={tr('Timing')}>
+                  <div className="rq-chips" role="radiogroup" aria-label={tr('Timing')}>
+                    {TIMELINES.map((option) => (
+                      <label key={option} className="rq-chip">
+                        <input
+                          type="radio"
+                          name="request-timeline"
+                          value={option}
+                          checked={timeline === option}
+                          onChange={() => setTimeline(option)}
+                        />
+                        {tr(option)}
+                      </label>
+                    ))}
+                  </div>
+                </Row>
+
                 <Row label={areas.length ? `${tr('Focus')} (${areas.length})` : tr('Focus')}>
                   <SearchPicker
                     items={areaItems}
@@ -395,10 +460,8 @@ export default function RequestModal({
 
           <aside className="modal__preview" id="request-preview" data-open={showPreview}>
             <div className="rq-mail">
-              <div className="rq-mail__bar" aria-hidden>
-                <span />
-                <span />
-                <span />
+              <div className="rq-mail__bar">
+                <MailIcon />
                 <em>{tr('Preview')}</em>
               </div>
               <dl className="rq-mail__head">
@@ -461,6 +524,7 @@ export default function RequestModal({
           </div>
         </footer>
       </div>
-    </>
+    </>,
+    document.body,
   )
 }

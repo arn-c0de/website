@@ -43,6 +43,7 @@ import { youtubeEmbedUrl, youtubeId, youtubeStart, youtubeWatchUrl } from '@/lib
 import { ArrowIcon, CheckIcon, ChevronIcon, CloseIcon, LinkIcon, PlayIcon } from './Icons'
 import CompareFigure from './CompareFigure'
 import HelpWanted from './HelpWanted'
+import SiteLink from './SiteLink'
 import ProjectIcon from './ProjectIcon'
 import TagRow from './TagRow'
 
@@ -453,10 +454,10 @@ function Entry({
           ) : null}
           <span className="tl-actions">
             {entry.links?.map((link) => (
-              <a key={link.href} className="tl-link" href={link.href} target="_blank" rel="noopener noreferrer">
+              <SiteLink key={link.href} className="tl-link" url={link.href}>
                 <LinkIcon />
                 {pick(link.label, locale)}
-              </a>
+              </SiteLink>
             ))}
             {entryHasPage(entry) && (
               <a className="tl-link" href={href(entryPath(entry.id))}>

@@ -4,6 +4,7 @@ import { useI18n, type Locale } from '@/lib/i18n'
 import { pick } from '@/lib/timeline'
 import type { TimelineEntry } from '@/timeline.config'
 import { ArrowIcon, HandIcon } from './Icons'
+import SiteLink from './SiteLink'
 
 /**
  * The "help wanted" box: the areas an entry is looking for help with and a
@@ -25,10 +26,10 @@ export default function HelpWanted({ help, locale }: { help: NonNullable<Timelin
           </span>
         ))}
       </span>
-      <a className="help__cta" href={help.href} target="_blank" rel="noopener noreferrer">
+      <SiteLink className="help__cta" url={help.href}>
         {t('Help out')}
         <ArrowIcon />
-      </a>
+      </SiteLink>
     </div>
   )
 }

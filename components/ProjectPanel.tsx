@@ -17,6 +17,7 @@ import {
 import Readme from './Readme'
 import { hasLinkablePage, projectHref } from '@/lib/projectPages'
 import ProjectIcon from './ProjectIcon'
+import SiteLink from './SiteLink'
 
 /**
  * Copies the project's own page when it has one — that address unfurls with
@@ -251,16 +252,10 @@ export default function ProjectPanel({
                 </button>
               )}
               {links.map((link) => (
-                <a
-                  key={link.href}
-                  className="btn"
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
+                <SiteLink key={link.href} className="btn" url={link.href}>
                   {link.icon}
                   {link.label}
-                </a>
+                </SiteLink>
               ))}
               {hasLinkablePage(project) && (
                 <a className="btn" href={projectHref(project, locale)}>

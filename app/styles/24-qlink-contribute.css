@@ -4,20 +4,71 @@
   scroll-margin-top: 80px;
 }
 
-.qlp__steps {
-  margin: 0 0 20px;
-  padding-left: 1.4em;
+/* Three short steps side by side, numbered like the request dialog. */
+.qlp-contrib__steps {
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
   display: grid;
-  gap: 4px;
-  font-size: 14px;
-  line-height: 1.55;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  counter-reset: none;
+}
+
+.qlp-contrib__steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  font-size: 13px;
+  line-height: 1.45;
   color: var(--text-muted);
+  background: var(--bg-inset);
+  border-radius: 10px;
+}
+
+.qlp-contrib__n {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--ink-text);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+@media (max-width: 720px) {
+  .qlp-contrib__steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .qlp-contrib__steps li {
+    padding: 8px 10px;
+  }
 }
 
 .qlp__areas {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (max-width: 860px) {
+  .qlp__areas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+}
+
+@media (max-width: 380px) {
+  .qlp__areas {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .qlp__area {
@@ -25,7 +76,8 @@
   grid-template-columns: 22px minmax(0, 1fr);
   gap: 2px 10px;
   align-items: start;
-  padding: 12px 14px;
+  align-content: start;
+  padding: 10px 12px;
   text-align: left;
   font: inherit;
   color: var(--text);
@@ -73,24 +125,69 @@
 }
 
 .qlp__area-name {
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 700;
 }
 
 .qlp__area-text {
-  font-size: 13px;
+  font-size: 12.5px;
   line-height: 1.45;
   color: var(--text-muted);
 }
 
-.qlp__contribute-foot {
-  margin-top: 18px;
+/* The way out: what is picked, then the button. Sticks to the bottom of the
+   screen while the area grid scrolls past, so it is never out of reach. */
+.qlp-contrib__bar {
+  position: sticky;
+  bottom: 12px;
+  z-index: 2;
+  margin-top: 12px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
   gap: 10px 16px;
+  padding: 10px 10px 10px 16px;
+  background: color-mix(in srgb, var(--bg-panel) 92%, transparent);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-md);
 }
 
-.qlp__contribute-foot .qlp__note {
-  margin: 0;
+.qlp-contrib__count {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  font-weight: 650;
+}
+
+.qlp-contrib__clear {
+  padding: 0;
+  background: none;
+  border: 0;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-faint);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.qlp-contrib__clear:hover {
+  color: var(--text);
+}
+
+.qlp-contrib__note {
+  margin: 8px 0 0;
+  font-size: 12.5px;
+}
+
+@media (max-width: 480px) {
+  .qlp-contrib__bar .btn {
+    flex: 1;
+    justify-content: center;
+  }
 }

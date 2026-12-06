@@ -778,6 +778,8 @@ export const DE: Record<string, string> = {
   'Asset areas': 'Asset-Bereiche',
   'Request access': 'Zugang anfragen',
   'Request access to 1 area': 'Zugang zu 1 Bereich anfragen',
+  'No area picked yet': 'Noch kein Bereich gewählt',
+  Clear: 'Zurücksetzen',
   'Request access to {n} areas': 'Zugang zu {n} Bereichen anfragen',
   'GitHub username': 'GitHub-Benutzername',
   'That does not look like a GitHub username.': 'Das sieht nicht wie ein GitHub-Benutzername aus.',

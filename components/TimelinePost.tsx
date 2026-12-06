@@ -23,6 +23,7 @@ import { LinkIcon } from './Icons'
 import CompareFigure from './CompareFigure'
 import DataTable from './DataTable'
 import PageChrome, { CopyPageLink } from './PageChrome'
+import SiteLink from './SiteLink'
 import { Figure, HelpWanted, Lightbox, VideoFigure, YouTubeFigure } from './TimelinePane'
 import PostCard from './PostCard'
 import ProjectIcon from './ProjectIcon'
@@ -148,10 +149,10 @@ function Content({ id }: { id: string }) {
               </a>
             )}
             {entry.links?.map((link) => (
-              <a key={link.href} className="btn" href={link.href} target="_blank" rel="noopener noreferrer">
+              <SiteLink key={link.href} className="btn" url={link.href}>
                 <LinkIcon />
                 {pick(link.label, locale)}
-              </a>
+              </SiteLink>
             ))}
             <CopyPageLink />
           </div>

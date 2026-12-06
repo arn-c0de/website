@@ -1,6 +1,7 @@
 'use client'
 
 import SmoothImg from './SmoothImg'
+import dynamic from 'next/dynamic'
 import { useMemo, useState } from 'react'
 import { asset } from '@/lib/basePath'
 import { CARD_SIZES } from '@/lib/images'
@@ -10,6 +11,7 @@ import { snapshotProjects } from '@/lib/github'
 import { I18nProvider, useI18n, type Locale } from '@/lib/i18n'
 import { projectHref } from '@/lib/projectPages'
 import { YOUTUBE } from '@/lib/socials'
+import type { Project } from '@/lib/types'
 import {
   ageRestriction,
   allTimelineEntries,
@@ -34,6 +36,9 @@ import {
 } from './Icons'
 import PageChrome, { CopyPageLink } from './PageChrome'
 import { YouTubeFigure } from './TimelinePane'
+
+const loadRequest = () => import('./RequestModal')
+const RequestModal = dynamic(loadRequest)
 
 /** The repository the QLink entries and the project page belong to. */
 export const QLINK_REPO = 'QLink-preview'
@@ -175,7 +180,7 @@ function Content() {
           </section>
         )}
 
-        <ContributeAssets home={home} />
+        <ContributeAssets home={home} projects={projects} />
       </article>
     </PageChrome>
   )
@@ -186,28 +191,41 @@ function Content() {
  * opens with the type and areas filled in and asks for a GitHub username.
  * Nothing is sent from the page; the visitor's own mail app sends the request.
  */
-function ContributeAssets({ home }: { home: string }) {
+function ContributeAssets({ home, projects }: { home: string; projects: Project[] }) {
   const { t } = useI18n()
   const [picked, setPicked] = useState<QLinkAssetAreaId[]>([])
+  const [open, setOpen] = useState(false)
+  const [selected, setSelected] = useState<string[]>([])
 
   const toggle = (id: QLinkAssetAreaId) =>
     setPicked((current) => (current.includes(id) ? current.filter((a) => a !== id) : [...current, id]))
 
+  // The link still works without script or in a new tab: the overview opens
+  // the same dialog from it. A plain click opens it right here instead.
   const params = new URLSearchParams({ request: '1', type: 'assets' })
   if (picked.length) params.set('areas', picked.join(','))
   const requestHref = `${home}?${params.toString()}`
 
   return (
-    <section className="qlp__section" id="contribute" aria-labelledby="contribute-title">
+    <section className="qlp__section qlp-contrib" id="contribute" aria-labelledby="contribute-title">
       <h2 className="pp-label" id="contribute-title">
         {t('Contribute assets')}
       </h2>
       <p className="qlp__help-text">{t('QLINK_ASSETS_TEXT')}</p>
 
-      <ol className="qlp__steps">
-        <li>{t('Pick the areas you would like to work on.')}</li>
-        <li>{t('Send the request from your mail app, with your GitHub username.')}</li>
-        <li>{t('You get an invitation to those private repositories; two-factor authentication is required.')}</li>
+      <ol className="qlp-contrib__steps">
+        <li>
+          <span className="qlp-contrib__n" aria-hidden>1</span>
+          {t('Pick the areas you would like to work on.')}
+        </li>
+        <li>
+          <span className="qlp-contrib__n" aria-hidden>2</span>
+          {t('Send the request from your mail app, with your GitHub username.')}
+        </li>
+        <li>
+          <span className="qlp-contrib__n" aria-hidden>3</span>
+          {t('You get an invitation to those private repositories; two-factor authentication is required.')}
+        </li>
       </ol>
 
       <div className="qlp__areas" role="group" aria-label={t('Asset areas')}>
@@ -220,6 +238,7 @@ function ContributeAssets({ home }: { home: string }) {
               className="qlp__area"
               aria-pressed={on}
               onClick={() => toggle(area.id)}
+              onPointerEnter={() => void loadRequest().catch(() => {})}
             >
               <span className="qlp__area-check" aria-hidden>
                 {on && <CheckIcon />}
@@ -231,8 +250,26 @@ function ContributeAssets({ home }: { home: string }) {
         })}
       </div>
 
-      <div className="qlp__contribute-foot">
-        <a className="btn btn--request" href={requestHref}>
+      <div className="qlp-contrib__bar">
+        <span className="qlp-contrib__count" aria-live="polite">
+          {picked.length === 0
+            ? t('No area picked yet')
+            : t('{n} selected', { n: picked.length })}
+          {picked.length > 0 && (
+            <button type="button" className="qlp-contrib__clear" onClick={() => setPicked([])}>
+              {t('Clear')}
+            </button>
+          )}
+        </span>
+        <a
+          className="btn btn--request"
+          href={requestHref}
+          onClick={(e) => {
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return
+            e.preventDefault()
+            setOpen(true)
+          }}
+        >
           <RequestIcon />
           {picked.length === 0
             ? t('Request access')
@@ -240,8 +277,18 @@ function ContributeAssets({ home }: { home: string }) {
               ? t('Request access to 1 area')
               : t('Request access to {n} areas', { n: picked.length })}
         </a>
-        <span className="qlp__note">{t('Nothing is sent from here. You send it from your own mail app.')}</span>
       </div>
+      <p className="qlp__note qlp-contrib__note">{t('Nothing is sent from here. You send it from your own mail app.')}</p>
+
+      {open && (
+        <RequestModal
+          projects={projects}
+          selected={selected}
+          onSelectedChange={setSelected}
+          onClose={() => setOpen(false)}
+          preset={{ type: 'assets', areas: picked }}
+        />
+      )}
     </section>
   )
 }
