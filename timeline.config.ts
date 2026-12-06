@@ -1377,6 +1377,55 @@ const timeline: TimelineEntry[] = [
     tags: ['qlink', 'simulation', 'smoke'],
     project: 'QLink-preview',
   },
+  {
+    id: 'qlink-infirmary-medical-care',
+    status: 'done',
+    date: '2026-12-06',
+    title: { en: 'QLink: a playable infirmary', de: 'QLink: eine spielbare Krankenstation' },
+    text: {
+      en: 'The new Hospital scene brings QLink’s injury simulation to the bedside. Examine patients, dress wounds, splint fractures and use a patient monitor and IV equipment.',
+      de: 'Die neue Krankenstation bringt QLinks Verletzungssimulation ans Krankenbett. Du kannst Patienten untersuchen, Wunden verbinden, Brüche schienen und mit Patientenmonitor und Infusionsbesteck arbeiten.',
+    },
+    body: {
+      en: 'Cases arrive with injuries that have already progressed in simulation. Blood loss, circulation and breathing keep changing during care. Dressings can soak through or loosen, and the monitor draws its ECG and oxygen readings from the patient’s simulated vital signs.\n\nIn the desktop development build, you can attach monitor sensors individually, hang an IV bag on its stand and aim the examination lamp. The room also has a practice dummy and supports staged surgical procedures.',
+      de: 'Bei der Ankunft der Patienten sind ihre Verletzungen in der Simulation bereits fortgeschritten. Blutverlust, Kreislauf und Atmung verändern sich während der Versorgung weiter. Verbände können durchbluten oder sich lösen. EKG und Sauerstoffsättigung stammen aus den simulierten Vitalwerten.\n\nIn der Desktop-Entwicklungsversion kannst du die Monitorsensoren einzeln anbringen, einen Infusionsbeutel an den Ständer hängen und die Untersuchungslampe ausrichten. Es gibt auch eine Übungspuppe und chirurgische Eingriffe in mehreren Schritten.',
+    },
+    layout: 'text',
+    links: [{ label: 'Medical V0.2', href: 'https://arn-c0de.de/qlink/medical/' }],
+    tags: ['health-simulation', 'gamedev'],
+    project: 'QLink-preview',
+  },
+  {
+    id: 'qlink-stretcher-ambulance',
+    status: 'now',
+    date: '2026-12-06',
+    title: { en: 'QLink: patient transport by stretcher and ambulance', de: 'QLink: Patiententransport mit Trage und Rettungswagen' },
+    text: {
+      en: 'A wheeled stretcher and a drivable ambulance extend patient care into transport. In offline simulation tests, a patient rides on the stretcher while it is pushed and while it is docked inside the moving ambulance.',
+      de: 'Eine Rolltrage und ein fahrbarer Rettungswagen erweitern die Patientenversorgung um den Transport. In Offline-Tests fährt ein Patient auf der Trage mit, während sie geschoben wird und wenn sie im fahrenden Rettungswagen arretiert ist.',
+    },
+    body: {
+      en: 'The stretcher has swivelling castors, an adjustable height and a tilting backrest. The ambulance has a walkable patient compartment behind its rear doors and a floor mount for the stretcher. Offline tests cover loading, driving and unloading.',
+      de: 'Die Trage hat schwenkbare Rollen, eine verstellbare Höhe und eine neigbare Rückenlehne. Hinter den Hecktüren des Rettungswagens liegen ein begehbarer Patientenraum und die Bodenhalterung für die Trage. Offline-Tests prüfen das Einladen, die Fahrt und das Ausladen.',
+    },
+    layout: 'text',
+    links: [{ label: 'Medical V0.2', href: 'https://arn-c0de.de/qlink/medical/#transport' }],
+    tags: ['health-simulation', 'vehicles'],
+    project: 'QLink-preview',
+  },
+  {
+    id: 'qlink-live-reload',
+    status: 'done',
+    date: '2026-12-06',
+    title: { en: 'QLink engine: live reload for development', de: 'QLink-Engine: Live-Reload für die Entwicklung' },
+    text: {
+      en: 'The desktop console’s watch mode reloads registered treatment data, sound designs and world definitions when they are saved. It builds code changes in the background and can reopen the same world, camera view and infirmary case after a successful rebuild.',
+      de: 'Im Watch-Modus lädt die Desktop-Konsole registrierte Behandlungsdaten, Sound-Definitionen und Weltbeschreibungen beim Speichern neu. Code-Änderungen werden im Hintergrund gebaut. Nach einem erfolgreichen Build kann die Konsole dieselbe Welt, Kameraperspektive und denselben Patientenfall wieder öffnen.',
+    },
+    layout: 'text',
+    tags: ['gamedev', 'rust'],
+    project: 'QLink-preview',
+  },
 ]
 
 export default timeline

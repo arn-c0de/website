@@ -1,0 +1,99 @@
+'use client'
+
+import { asset } from '@/lib/basePath'
+import { I18nProvider, useI18n, type Locale } from '@/lib/i18n'
+import {
+  hospitalFigure,
+  medicalCases,
+  medicalDescription,
+  medicalDifficulties,
+  medicalSections,
+  MEDICAL_TITLE,
+  type MedicalFigure,
+} from '@/lib/qlinkMedical'
+import PageChrome, { CopyPageLink } from './PageChrome'
+
+export default function QLinkMedicalPage({ locale }: { locale: Locale }) {
+  return (
+    <I18nProvider locale={locale}>
+      <MedicalContent />
+    </I18nProvider>
+  )
+}
+
+function Capture({ figure, eager = false }: { figure: MedicalFigure; eager?: boolean }) {
+  const { locale } = useI18n()
+
+  return (
+    <figure className="medical__capture">
+      <img
+        src={asset('/medical/' + figure.image + '.webp')}
+        alt={figure.alt[locale]}
+        width={1280}
+        height={800}
+        loading={eager ? 'eager' : 'lazy'}
+        decoding="async"
+      />
+      <figcaption>{figure.caption[locale]}</figcaption>
+    </figure>
+  )
+}
+
+function MedicalContent() {
+  const { href, locale, t } = useI18n()
+
+  return (
+    <PageChrome back={{ href: href('/qlink/'), label: 'QLink' }} action={<CopyPageLink />}>
+      <article className="pane medical">
+        <header className="medical__hero">
+          <div className="pp-head__text">
+            <p className="pp-head__kicker">QLink</p>
+            <h1 className="pp-head__title">{MEDICAL_TITLE}</h1>
+            <p className="pp-head__lede">{medicalDescription[locale]}</p>
+          </div>
+          <Capture figure={hospitalFigure} eager />
+        </header>
+
+        <div className="medical__layout">
+          <nav className="medical__contents" aria-labelledby="medical-contents">
+            <h2 className="pp-label" id="medical-contents">{t('On this page')}</h2>
+            <ul>
+              {medicalSections.map(({ id, title }) => (
+                <li key={id}><a href={'#' + id}>{title[locale]}</a></li>
+              ))}
+              <li><a href="#cases">{t('Patient cases')}</a></li>
+            </ul>
+          </nav>
+
+          <div className="medical__body">
+            {medicalSections.map(({ id, title, paragraphs, figure }) => (
+              <section key={id} id={id} aria-labelledby={id + '-title'}>
+                <h2 id={id + '-title'}>{title[locale]}</h2>
+                {paragraphs.map((paragraph) => <p key={paragraph.en}>{paragraph[locale]}</p>)}
+                {figure && <Capture figure={figure} />}
+              </section>
+            ))}
+
+            <section id="cases" aria-labelledby="cases-title">
+              <h2 id="cases-title">{t('Patient cases')}</h2>
+              <p>{t('MEDICAL_CASES_LEDE')}</p>
+              <table className="medical__cases">
+                <thead>
+                  <tr><th scope="col">{t('Case')}</th><th scope="col">{t('Difficulty')}</th></tr>
+                </thead>
+                <tbody>
+                  {medicalCases.map(({ title, difficulty }) => (
+                    <tr key={title.en}>
+                      <th scope="row">{title[locale]}</th>
+                      <td>{medicalDifficulties[difficulty][locale]}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </section>
+          </div>
+        </div>
+      </article>
+    </PageChrome>
+  )
+}

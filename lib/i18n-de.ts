@@ -16,7 +16,7 @@ export const LONG: Record<string, { en: string; de: string }> = {
     de: 'Ich baue lokale KI, die Harnesses drumherum und Automatisierung: Agenten, die auf dem eigenen Rechner laufen, mit Werkzeugen, Budgets und Freigaben. Dazu Web-Apps, Backends und Embedded. Vieles davon ist Open Source auf GitHub.',
   },
   QLINK_TEXT: {
-    en: 'A Rust sandbox engine for Linux. In the new Infirmary scene, you examine injured patients, attach monitors and treat wounds and fractures. The long-term goal is a shared online open world where people, vehicles, weather and medical care interact. Experimental wired PCVR streams from Linux over USB to the stock Quest Link receiver on Quest 3.',
+    en: 'A Rust sandbox engine for Linux. In the new Hospital scene, you examine injured patients, attach monitors and treat wounds and fractures. The long-term goal is a shared online open world where people, vehicles, weather and medical care interact. Experimental wired PCVR streams from Linux over USB to the stock Quest Link receiver on Quest 3.',
     de: 'Eine Sandbox-Engine in Rust für Linux. In der neuen Krankenstation untersuchst du Verletzte, schließt Monitore an und versorgst Wunden und Brüche. Langfristig sollen Menschen, Fahrzeuge, Wetter und medizinische Versorgung in einer gemeinsamen, online spielbaren offenen Welt zusammenwirken. Der experimentelle PCVR-Modus überträgt das Bild vom Linux-PC per USB an den serienmäßigen Quest-Link-Empfänger der Quest 3.',
   },
   TILE_TIMELINE: {
@@ -50,6 +50,10 @@ export const LONG: Record<string, { en: string; de: string }> = {
   COMMITS_HINT: {
     en: '{total} commits across the public repositories, {perWeek} a week on average.',
     de: '{total} Commits über alle öffentlichen Repositories, im Schnitt {perWeek} pro Woche.',
+  },
+  MEDICAL_CASES_LEDE: {
+    en: 'The current development roster includes the practice dummy and timed patient cases. Choose a case by difficulty or use the random selection in the Hospital.',
+    de: 'Der aktuelle Entwicklungsstand umfasst die Übungspuppe und Patientenfälle unter Zeitdruck. Du kannst einen Fall nach Schwierigkeit wählen oder die Zufallsauswahl in der Krankenstation nutzen.',
   },
   QLINK_ASSETS_TEXT: {
     en: 'Sound, 3D models and textures are the parts I cannot do alone. Artists and sound designers work in private repositories on GitHub, one per area, and preview their work in Asset Lab and Sound Lab. Access is by invitation: pick the areas you would like to join and send a short request with something you made.',
@@ -405,6 +409,10 @@ export const DE: Record<string, string> = {
   'Release notes': 'Änderungen',
   'Source code only — download it from the release page.': 'Nur Quellcode – Download auf der Release-Seite.',
   'QLink page': 'QLink-Seite',
+  'On this page': 'Auf dieser Seite',
+  'Patient cases': 'Patientenfälle',
+  Case: 'Fall',
+  Difficulty: 'Schwierigkeit',
   'Follow QLink as a feed': 'QLink als Feed folgen',
   'Videos, roadmap and more': 'Videos, Roadmap und mehr',
   'Latest video': 'Neuestes Video',

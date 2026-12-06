@@ -4,6 +4,7 @@ import { snapshotProjects } from '@/lib/github'
 import { localePath } from '@/lib/localePath'
 import { pageProjects, projectSlug } from '@/lib/projectPages'
 import { allTimelineEntries, entriesWithTag, entryHasPage, entryPath, latestEntries, seriesPages, seriesPath, tagPages, tagPath } from '@/lib/timeline'
+import { MEDICAL_PATH } from '@/lib/qlinkMedical'
 import { reviewPath, reviewYears } from '@/lib/review'
 import { sitemapMedia } from '@/lib/sitemapMedia'
 import type { TimelineEntry } from '@/timeline.config'
@@ -37,6 +38,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const pages: Page[] = [
     { path: '/', changeFrequency: 'weekly', priority: 1 },
     { path: '/qlink/', lastModified: newest(entries.filter((e) => e.project === 'QLink-preview')), changeFrequency: 'weekly', priority: 0.9 },
+    { path: MEDICAL_PATH, changeFrequency: 'monthly', priority: 0.8 },
     { path: '/deepvision/', changeFrequency: 'monthly', priority: 0.8 },
     { path: '/agent-office/', changeFrequency: 'monthly', priority: 0.8 },
     ...pageProjects().map(

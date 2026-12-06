@@ -65,9 +65,10 @@ export const now: { reviewed: string; items: NowItem[] } = {
     },
     {
       name: 'QLink',
+      href: '/qlink/',
       about: {
-        en: 'Rust game and simulation engine for Linux and Quest 3',
-        de: 'Spiel- und Simulations-Engine in Rust für Linux und Quest 3',
+        en: 'Rust sandbox engine for Linux, currently building bedside care and patient transport',
+        de: 'Sandbox-Engine in Rust für Linux, derzeit mit Fokus auf Patientenversorgung und -transport',
       },
     },
     { name: 'FLUID', overview: 'also' },

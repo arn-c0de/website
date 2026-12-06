@@ -3,6 +3,7 @@
 import SmoothImg from './SmoothImg'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { asset } from '@/lib/basePath'
+import { MEDICAL_PATH, MEDICAL_TITLE } from '@/lib/qlinkMedical'
 import { CARD_SIZES } from '@/lib/images'
 import RelativeTime from '@/components/RelativeTime'
 import { commitDays, commitWeeks } from '@/lib/commits'
@@ -150,6 +151,8 @@ export default function OverviewPane({
           <p className="now__text">{t('QLINK_TEXT')}</p>
           <p className="now__note">
             {t('Early version · test builds on request')}
+            <span aria-hidden> · </span>
+            <a className="now__more" href={href(MEDICAL_PATH)}>{MEDICAL_TITLE}</a>
             <span aria-hidden> · </span>
             <a className="now__more" href={href('/qlink/')}>
               {t('Videos, roadmap and more')}

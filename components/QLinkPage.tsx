@@ -7,6 +7,7 @@ import { asset } from '@/lib/basePath'
 import { CARD_SIZES } from '@/lib/images'
 import { QLINK_ASSET_AREAS, type QLinkAssetAreaId } from '@/lib/request'
 import { QLINK_FEED } from '@/lib/feed'
+import { MEDICAL_PATH, MEDICAL_TITLE } from '@/lib/qlinkMedical'
 import { snapshotProjects } from '@/lib/github'
 import { I18nProvider, useI18n, type Locale } from '@/lib/i18n'
 import { projectHref } from '@/lib/projectPages'
@@ -112,6 +113,10 @@ function Content() {
           <a className="btn" href={asset(QLINK_FEED.path[locale])} type="application/atom+xml">
             <FeedIcon />
             {t('Follow QLink as a feed')}
+          </a>
+          <a className="btn" href={href(MEDICAL_PATH)}>
+            {MEDICAL_TITLE}
+            <ArrowIcon />
           </a>
           <CopyPageLink />
         </div>
