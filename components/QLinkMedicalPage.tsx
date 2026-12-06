@@ -8,9 +8,9 @@ import {
   medicalDescription,
   medicalDifficulties,
   medicalSections,
-  MEDICAL_TITLE,
   type MedicalFigure,
 } from '@/lib/qlinkMedical'
+import { MEDICAL_TITLE } from '@/lib/qlinkMedicalLink'
 import PageChrome, { CopyPageLink } from './PageChrome'
 
 export default function QLinkMedicalPage({ locale }: { locale: Locale }) {

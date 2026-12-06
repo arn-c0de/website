@@ -3,7 +3,8 @@ import QLinkMedicalPage from '@/components/QLinkMedicalPage'
 import { SITE_URL } from '@/lib/basePath'
 import type { Locale } from '@/lib/i18n'
 import { localePath, pageAlternates } from '@/lib/localeRoutes'
-import { hospitalFigure, MEDICAL_PATH, MEDICAL_TITLE, medicalDescription } from '@/lib/qlinkMedical'
+import { hospitalFigure, medicalDescription } from '@/lib/qlinkMedical'
+import { MEDICAL_PATH, MEDICAL_TITLE } from '@/lib/qlinkMedicalLink'
 
 export function qlinkMedicalMetadata(locale: Locale): Metadata {
   const title = 'QLink ' + MEDICAL_TITLE + ' — arn-c0de'

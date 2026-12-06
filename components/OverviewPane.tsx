@@ -3,7 +3,7 @@
 import SmoothImg from './SmoothImg'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { asset } from '@/lib/basePath'
-import { MEDICAL_PATH, MEDICAL_TITLE } from '@/lib/qlinkMedical'
+import { MEDICAL_PATH, MEDICAL_TITLE } from '@/lib/qlinkMedicalLink'
 import { CARD_SIZES } from '@/lib/images'
 import RelativeTime from '@/components/RelativeTime'
 import { commitDays, commitWeeks } from '@/lib/commits'

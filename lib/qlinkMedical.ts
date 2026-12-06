@@ -2,9 +2,6 @@ import type { Locale } from './i18n'
 
 type Text = Record<Locale, string>
 
-export const MEDICAL_PATH = '/qlink/medical/'
-export const MEDICAL_TITLE = 'Medical V0.2'
-
 export const medicalDescription: Text = {
   en: 'QLink’s medical simulation, from injury and bedside diagnosis to monitoring, surgery and ambulance transport. Explore the hospital and its patient scenarios.',
   de: 'QLinks Medizinsimulation von Verletzung und Diagnose bis zu Monitoring, Chirurgie und Rettungswagen. Mit Krankenstation und Übersicht aller Patientenfälle.',
