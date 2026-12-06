@@ -29,8 +29,8 @@ function Capture({ figure, eager = false }: { figure: MedicalFigure; eager?: boo
       <img
         src={asset('/medical/' + figure.image + '.webp')}
         alt={figure.alt[locale]}
-        width={1280}
-        height={800}
+        width={figure.size?.width ?? 1280}
+        height={figure.size?.height ?? 800}
         loading={eager ? 'eager' : 'lazy'}
         decoding="async"
       />
@@ -66,11 +66,16 @@ function MedicalContent() {
           </nav>
 
           <div className="medical__body">
-            {medicalSections.map(({ id, title, paragraphs, figure }) => (
+            {medicalSections.map(({ id, title, paragraphs, figure, gallery }) => (
               <section key={id} id={id} aria-labelledby={id + '-title'}>
                 <h2 id={id + '-title'}>{title[locale]}</h2>
                 {paragraphs.map((paragraph) => <p key={paragraph.en}>{paragraph[locale]}</p>)}
                 {figure && <Capture figure={figure} />}
+                {gallery && (
+                  <div className="medical__gallery">
+                    {gallery.map((image) => <Capture key={image.image} figure={image} />)}
+                  </div>
+                )}
               </section>
             ))}
 

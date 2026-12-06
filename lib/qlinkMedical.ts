@@ -11,6 +11,7 @@ export type MedicalFigure = {
   image: string
   alt: Text
   caption: Text
+  size?: { width: number; height: number }
 }
 
 export const hospitalFigure: MedicalFigure = {
@@ -25,11 +26,35 @@ export const hospitalFigure: MedicalFigure = {
   },
 }
 
+const ambulanceFigures: MedicalFigure[] = [
+  {
+    image: 'ambulance-front',
+    alt: { en: 'Parked ambulance with a tapered high roof, a red side stripe and a blue light bar.', de: 'Geparkter Rettungswagen mit ansteigendem Hochdach, rotem Seitenstreifen und Blaulichtbalken.' },
+    caption: { en: 'The drivable ambulance outside the Hospital.', de: 'Der fahrbare Rettungswagen vor der Krankenstation.' },
+  },
+  {
+    image: 'ambulance-rear',
+    alt: { en: 'The attendant beside the ambulance, seen with the rear doors open.', de: 'Der Sanitäter neben dem Rettungswagen mit geöffneten Hecktüren.' },
+    caption: { en: 'Rear doors and the step into the patient compartment.', de: 'Hecktüren und Trittstufe zum Patientenraum.' },
+  },
+  {
+    image: 'ambulance-compartment',
+    alt: { en: 'A docked stretcher, stocked shelves and an attendant bench inside the ambulance.', de: 'Eingerastete Trage, bestückte Regale und Sitzbank im Rettungswagen.' },
+    caption: { en: 'Walk-in patient compartment with the stretcher secured at the floor mount.', de: 'Begehbarer Patientenraum mit in der Bodenhalterung gesicherter Trage.' },
+  },
+  {
+    image: 'ambulance-supplies',
+    alt: { en: 'Portable patient monitor on the worktop beside medical supplies on the shelves.', de: 'Tragbarer Patientenmonitor auf der Arbeitsfläche neben den medizinischen Vorräten.' },
+    caption: { en: 'Portable patient monitor and supplies that can be picked up and used.', de: 'Tragbarer Patientenmonitor und Vorräte zum Aufnehmen und Verwenden.' },
+  },
+].map((figure) => ({ ...figure, size: { width: 1280, height: 720 } }))
+
 export const medicalSections: {
   id: string
   title: Text
   paragraphs: Text[]
   figure?: MedicalFigure
+  gallery?: MedicalFigure[]
 }[] = [
   {
     id: 'hospital',
@@ -176,7 +201,12 @@ export const medicalSections: {
         en: 'The wheeled stretcher has swivelling castors, an adjustable deck and a tilting backrest. It can carry someone while being pushed or pulled. In the ambulance prototype, the rear doors open into a walkable patient compartment and the stretcher docks to a floor mount. Offline tests exercise loading, driving with a patient and unloading. The integrated transport workflow is still in development.',
         de: 'Die Rolltrage hat schwenkbare Rollen, eine höhenverstellbare Liegefläche und eine neigbare Rückenlehne. Ein Patient kann beim Schieben oder Ziehen auf der Trage liegen bleiben. Im Rettungswagen-Prototyp führen die Hecktüren in einen begehbaren Patientenraum. Die Trage rastet dort in einer Bodenhalterung ein. Offline-Tests prüfen Einladen, Fahrt mit Patient und Ausladen. Der durchgängige Transportablauf ist noch in Entwicklung.',
       },
+      {
+        en: 'The Hospital ambulance carries dressings, medication, IV fluid bags and instruments from the same item catalog as the treatment room. Its portable monitor can read a patient on the docked stretcher once its sensors are connected.',
+        de: 'Der Rettungswagen der Krankenstation führt Verbände, Medikamente, Infusionsbeutel und Instrumente aus demselben Inventar wie der Behandlungsraum. Sobald die Sensoren angeschlossen sind, kann sein tragbarer Monitor die Vitalwerte eines Patienten auf der eingerasteten Trage anzeigen.',
+      },
     ],
+    gallery: ambulanceFigures,
   },
   {
     id: 'sound',
