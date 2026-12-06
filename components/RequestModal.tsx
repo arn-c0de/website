@@ -18,6 +18,7 @@ import {
   type ServiceAreaId,
 } from '@/lib/request'
 import { encryptForArn, preloadEncryption } from '@/lib/encrypt'
+import { clearDraft, loadDraft, saveDraft } from '@/lib/requestDraft'
 import { useI18n } from '@/lib/i18n'
 import type { Project } from '@/lib/types'
 import SearchPicker, { type PickerItem } from './SearchPicker'
@@ -84,14 +85,30 @@ export default function RequestModal({
   preset?: { type: InquiryTypeId | null; areas: ServiceAreaId[] }
 }) {
   const { t: tr } = useI18n()
-  const [name, setName] = useState('')
-  const [email, setEmail] = useState('')
   const [initial] = useState(() => preset ?? prefill())
-  const [type, setType] = useState<InquiryTypeId>(initial.type ?? 'question')
-  const [areas, setAreas] = useState<ServiceAreaId[]>(initial.areas)
-  const [github, setGithub] = useState('')
-  const [timeline, setTimeline] = useState<RequestDraft['timeline']>(TIMELINES[0])
-  const [message, setMessage] = useState('')
+  // A draft from an earlier visit comes back whole, unless the link that
+  // opened the dialog asks for another type: then only the contact fields do.
+  const [saved] = useState(loadDraft)
+  const whole = saved !== null && (!initial.type || initial.type === saved.type)
+  const [name, setName] = useState(saved?.name ?? '')
+  const [email, setEmail] = useState(saved?.email ?? '')
+  const [type, setType] = useState<InquiryTypeId>(initial.type ?? (whole ? saved.type : 'question'))
+  const [areas, setAreas] = useState<ServiceAreaId[]>(
+    initial.areas.length || !whole ? initial.areas : saved.areas,
+  )
+  const [github, setGithub] = useState(saved?.github ?? '')
+  const [timeline, setTimeline] = useState<RequestDraft['timeline']>(whole ? saved.timeline : TIMELINES[0])
+  const [message, setMessage] = useState(whole ? saved.message : '')
+  const [restored, setRestored] = useState(whole && saved.message.trim() !== '')
+  // Phones fold the type list to the chosen one once it is picked.
+  const [typeOpen, setTypeOpen] = useState(!initial.type && !restored)
+  // Set once the mail app was opened; closing the dialog then drops the draft.
+  const [sent, setSent] = useState(false)
+  const messageRef = useRef<HTMLTextAreaElement>(null)
+  const nameRef = useRef<HTMLInputElement>(null)
+  const emailRef = useRef<HTMLInputElement>(null)
+  const githubRef = useRef<HTMLInputElement>(null)
+  const sendRef = useRef<HTMLAnchorElement>(null)
   const [touched, setTouched] = useState(false)
   const [copied, setCopied] = useState(false)
   const [showDetails, setShowDetails] = useState(
@@ -147,7 +164,7 @@ export default function RequestModal({
 
   // Encrypted to the key on the Contact tab, in the browser. The subject of a
   // mail is never encrypted, so it says nothing about the request then.
-  const [encrypt, setEncrypt] = useState(false)
+  const [encrypt, setEncrypt] = useState(whole ? saved.encrypt : false)
   const [armored, setArmored] = useState<{ text: string; of: string } | null>(null)
   const [encryptFailed, setEncryptFailed] = useState(false)
   useEffect(() => {
@@ -195,17 +212,59 @@ export default function RequestModal({
   // would move focus again. On a phone that is fatal — opening the keyboard
   // resizes the window, which re-renders the shell, which would pull focus out
   // of the field that was just tapped and shut the keyboard again.
-  const closeLatest = useRef(onClose)
-  closeLatest.current = onClose
+  const close = () => {
+    if (sent) clearDraft()
+    onClose()
+  }
+  const closeLatest = useRef(close)
+  closeLatest.current = close
 
-  // Opening the dialog: focus lands inside it, Escape closes it, and the page
-  // behind holds still. All of it happens once, for as long as it is open.
+  // The fields in the order the footer lists them; the first one still
+  // missing is where a blocked send, or the dialog opening, takes the cursor.
+  const fields = [
+    { key: 'message', ref: messageRef, done: message.trim() !== '' },
+    { key: 'name', ref: nameRef, done: name.trim() !== '' },
+    { key: 'email', ref: emailRef, done: looksLikeEmail(email) },
+    ...(wantsGitHub ? [{ key: 'github', ref: githubRef, done: looksLikeGitHubUser(github) }] : []),
+  ]
+
+  function jumpTo(key: string) {
+    const el = fields.find((f) => f.key === key)?.ref.current
+    if (!el) return
+    el.focus({ preventScroll: true })
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
+    el.scrollIntoView({ block: 'center', behavior: reduced ? 'auto' : 'smooth' })
+  }
+
+  /** Opens the mail app when everything is there, else shows what is missing. */
+  function trySend() {
+    if (ready) {
+      sendRef.current?.click()
+      return
+    }
+    setTouched(true)
+    const first = fields.find((f) => !f.done)
+    if (first) jumpTo(first.key)
+  }
+  const sendLatest = useRef(trySend)
+  sendLatest.current = trySend
+
+  // Opening the dialog: focus lands inside it, Escape closes it, Ctrl/Cmd +
+  // Enter sends, and the page behind holds still. All of it happens once.
   useEffect(() => {
-    closeRef.current?.focus()
+    // With a mouse and room, straight into the first empty field. On a phone
+    // that would throw up the keyboard over the form, so the close button.
+    const roomy = matchMedia('(min-width: 801px) and (pointer: fine)').matches
+    const first = [messageRef, nameRef, emailRef, githubRef].find((r) => r.current && !r.current.value.trim())
+    if (roomy) (first ?? messageRef).current?.focus()
+    else closeRef.current?.focus()
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         e.stopPropagation()
         closeLatest.current()
+      } else if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+        e.preventDefault()
+        sendLatest.current()
       }
     }
     document.addEventListener('keydown', onKey)
@@ -230,6 +289,41 @@ export default function RequestModal({
     setAreas((current) => (current.includes(area) ? current : [...current.filter((a) => a !== 'unsure'), area]))
     setShowDetails(true)
   }, [type])
+
+  // Every change is kept in this browser, a moment after typing stops.
+  useEffect(() => {
+    const timer = setTimeout(
+      () => saveDraft({ name, email, github, type, areas, timeline, message, encrypt }),
+      400,
+    )
+    return () => clearTimeout(timer)
+  }, [name, email, github, type, areas, timeline, message, encrypt])
+
+  // Editing after the mail app was opened means another go: keep the draft.
+  const firstRender = useRef(true)
+  useEffect(() => {
+    if (firstRender.current) {
+      firstRender.current = false
+      return
+    }
+    setSent(false)
+  }, [name, email, github, type, areas, timeline, message])
+
+  function discardDraft() {
+    clearDraft()
+    setRestored(false)
+    setMessage('')
+    setName('')
+    setEmail('')
+    setGithub('')
+    setType(initial.type ?? 'question')
+    setAreas(initial.areas)
+    setTimeline(TIMELINES[0])
+    setEncrypt(false)
+    setTouched(false)
+    setTypeOpen(!initial.type)
+    messageRef.current?.focus()
+  }
 
   function toggleArea(id: ServiceAreaId) {
     setAreas((current) => {
@@ -261,12 +355,10 @@ export default function RequestModal({
 
   const emailInvalid = email.trim() !== '' && !looksLikeEmail(email)
   const githubInvalid = github.trim() !== '' && !looksLikeGitHubUser(github)
-  const checks = [
-    { key: 'message', label: tr('Message'), done: message.trim() !== '' },
-    { key: 'name', label: tr('Name'), done: name.trim() !== '' },
-    { key: 'email', label: tr('Email'), done: looksLikeEmail(email) },
-    ...(wantsGitHub ? [{ key: 'github', label: 'GitHub', done: looksLikeGitHubUser(github) }] : []),
-  ]
+  const labels: Record<string, string> = { message: tr('Message'), name: tr('Name'), email: tr('Email'), github: 'GitHub' }
+  const checks = fields.map((f) => ({ key: f.key, label: labels[f.key], done: f.done }))
+  const mac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform)
+  const shortcut = mac ? '⌘ ↵' : 'Ctrl ↵'
 
   const assetAreas = areas.filter((a) => a.startsWith('qlink-'))
   const otherAreas = areas.filter((a) => !a.startsWith('qlink-'))
@@ -277,7 +369,7 @@ export default function RequestModal({
   if (typeof document === 'undefined') return null
   return createPortal(
     <>
-      <div className="scrim" style={{ zIndex: 55 }} onClick={onClose} />
+      <div className="scrim" style={{ zIndex: 55 }} onClick={close} />
       <div className="modal rq" role="dialog" aria-modal="true" aria-labelledby="request-title">
         <header className="modal__head">
           <span className="modal__mark" aria-hidden>
@@ -289,18 +381,38 @@ export default function RequestModal({
             </h2>
             <p className="modal__sub">{tr('Describe what you need. Add details only when they are useful.')}</p>
           </div>
-          <button ref={closeRef} type="button" className="iconbtn" onClick={onClose} aria-label={tr('Close')}>
+          <button ref={closeRef} type="button" className="iconbtn" onClick={close} aria-label={tr('Close')}>
             <CloseIcon />
           </button>
         </header>
 
         <div className="modal__cols">
           <div className="modal__form">
+            {restored && (
+              <p className="rq-restored" role="status">
+                <span>{tr('Your draft is back where you left it.')}</span>
+                <button type="button" className="rq-linkbtn" onClick={discardDraft}>
+                  {tr('Discard')}
+                </button>
+              </p>
+            )}
+
             {/* Real radio inputs under the options: arrow keys, focus and the
                 checked state all come from the browser. */}
-            <fieldset className="rq-group">
+            <fieldset className="rq-group" data-collapsed={!typeOpen}>
               <legend className="rq-label">
-                <Step n={1}>{tr('What is it about?')}</Step>
+                <Step
+                  n={1}
+                  aside={
+                    !typeOpen && (
+                      <button type="button" className="rq-linkbtn rq-change" onClick={() => setTypeOpen(true)}>
+                        {tr('Change')}
+                      </button>
+                    )
+                  }
+                >
+                  {tr('What is it about?')}
+                </Step>
               </legend>
               <div className="rq-types">
                 {INQUIRY_TYPES.map((option) => (
@@ -310,7 +422,10 @@ export default function RequestModal({
                       name="request-type"
                       value={option.id}
                       checked={type === option.id}
-                      onChange={() => setType(option.id)}
+                      onChange={() => {
+                        setType(option.id)
+                        setTypeOpen(false)
+                      }}
                     />
                     <span className="rq-type__icon">
                       <RequestTypeIcon type={option.id} />
@@ -361,6 +476,7 @@ export default function RequestModal({
                 </Step>
               </span>
               <textarea
+                ref={messageRef}
                 className="input input--area rq-message"
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
@@ -379,6 +495,7 @@ export default function RequestModal({
                 <label className="rq-field">
                   <span className="rq-field__label">{tr('Name')}</span>
                   <input
+                    ref={nameRef}
                     className="input"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
@@ -391,6 +508,7 @@ export default function RequestModal({
                 <label className="rq-field">
                   <span className="rq-field__label">{tr('Email')}</span>
                   <input
+                    ref={emailRef}
                     className="input"
                     type="email"
                     value={email}
@@ -406,6 +524,7 @@ export default function RequestModal({
                   <label className="rq-field">
                     <span className="rq-field__label">{tr('GitHub username')}</span>
                     <input
+                      ref={githubRef}
                       className="input"
                       value={github}
                       onChange={(e) => setGithub(e.target.value)}
@@ -552,21 +671,34 @@ export default function RequestModal({
         </div>
 
         <footer className="modal__foot">
-          <ul className="rq-checks" aria-label={tr('Required')}>
-            {checks.map((check) => (
-              <li
-                key={check.key}
-                data-done={check.done}
-                data-missing={touched && !check.done}
-              >
-                <span className="rq-checks__dot" aria-hidden>
-                  {check.done && <CheckIcon />}
-                </span>
-                {check.label}
-                <span className="sr-only">{check.done ? tr('done') : tr('missing')}</span>
-              </li>
-            ))}
-          </ul>
+          {sent ? (
+            <p className="rq-sent" role="status">
+              <span className="rq-checks__dot" aria-hidden>
+                <CheckIcon />
+              </span>
+              <span>
+                {tr('Mail app opened.')} {tr('Nothing happened?')}{' '}
+                <button type="button" className="rq-linkbtn" onClick={copyDraft}>
+                  {copied ? tr('Copied') : tr('Copy the text')}
+                </button>{' '}
+                {tr('and send it to')} <span className="mono">{INQUIRY_EMAIL}</span>
+              </span>
+            </p>
+          ) : (
+            <ul className="rq-checks" aria-label={tr('Required')}>
+              {checks.map((check) => (
+                <li key={check.key} data-done={check.done} data-missing={touched && !check.done}>
+                  <button type="button" onClick={() => jumpTo(check.key)}>
+                    <span className="rq-checks__dot" aria-hidden>
+                      {check.done && <CheckIcon />}
+                    </span>
+                    {check.label}
+                    <span className="sr-only">{check.done ? tr('done') : tr('missing')}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
           <div className="modal__actions">
             <button
               type="button"
@@ -579,22 +711,29 @@ export default function RequestModal({
               {copied ? tr('Copied') : tr('Copy draft')}
             </button>
             <a
+              ref={sendRef}
               className={`btn btn--request${ready ? '' : ' btn--disabled'}`}
               href={ready ? mailto : undefined}
               aria-disabled={!ready}
+              aria-keyshortcuts="Control+Enter Meta+Enter"
+              title={`${tr('Open in email app')} (${shortcut})`}
               onClick={(e) => {
                 if (!ready) {
                   e.preventDefault()
-                  setTouched(true)
+                  trySend()
                   return
                 }
                 // The encrypted block goes to the clipboard as well, so it can
                 // be pasted when it did not fit into the link.
                 if (encrypt && sealed) void copyText(sealed)
+                setSent(true)
               }}
             >
               {encrypt ? <LockIcon /> : <SendIcon />}
               {encrypt && !bodyFits ? tr('Copy and open mail') : tr('Open in email app')}
+              <kbd className="rq-kbd" aria-hidden>
+                {shortcut}
+              </kbd>
             </a>
           </div>
         </footer>

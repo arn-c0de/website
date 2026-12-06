@@ -16,8 +16,8 @@ export const LONG: Record<string, { en: string; de: string }> = {
     de: 'Ich baue lokale KI, die Harnesses drumherum und Automatisierung: Agenten, die auf dem eigenen Rechner laufen, mit Werkzeugen, Budgets und Freigaben. Dazu Web-Apps, Backends und Embedded. Vieles davon ist Open Source auf GitHub.',
   },
   QLINK_TEXT: {
-    en: 'A Rust game and simulation engine for Linux. It runs on Quest 3 without the Quest Link PC app; the same engine also runs in 2D on the desktop. The latest PC preview stages arena battles of up to 50 against 50 NPCs, and Market Crossroads is now lived in by residents who trade, work and keep watch.',
-    de: 'Eine Spiel- und Simulations-Engine in Rust für Linux. Läuft auf der Quest 3 ohne die Quest-Link-PC-App; dieselbe Engine läuft auch in 2D am Desktop. Die aktuelle PC-Vorschau zeigt Arena-Schlachten mit bis zu 50 gegen 50 NPCs, und in Market Crossroads leben jetzt Bewohner, die handeln, arbeiten und Wache halten.',
+    en: 'A Rust sandbox engine for Linux. In the new Infirmary scene, you examine injured patients, attach monitors and treat wounds and fractures. The long-term goal is a shared online open world where people, vehicles, weather and medical care interact. Experimental wired PCVR streams from Linux over USB to the stock Quest Link receiver on Quest 3.',
+    de: 'Eine Sandbox-Engine in Rust für Linux. In der neuen Krankenstation untersuchst du Verletzte, schließt Monitore an und versorgst Wunden und Brüche. Langfristig sollen Menschen, Fahrzeuge, Wetter und medizinische Versorgung in einer gemeinsamen, online spielbaren offenen Welt zusammenwirken. Der experimentelle PCVR-Modus überträgt das Bild vom Linux-PC per USB an den serienmäßigen Quest-Link-Empfänger der Quest 3.',
   },
   TILE_TIMELINE: {
     en: 'What is planned, in progress and done — with videos.',
@@ -792,6 +792,14 @@ export const DE: Record<string, string> = {
   'Encrypted. Copy and open mail copies the block: paste it into the mail and send.':
     'Verschlüsselt. „Kopieren und Mail öffnen“ kopiert den Block: in die Mail einfügen und senden.',
   'Copy and open mail': 'Kopieren und Mail öffnen',
+  // Request dialog: draft, navigation, after sending
+  'Your draft is back where you left it.': 'Dein Entwurf ist wieder da, wo du aufgehört hast.',
+  Discard: 'Verwerfen',
+  Change: 'Ändern',
+  'Mail app opened.': 'Mail-App geöffnet.',
+  'Nothing happened?': 'Nichts passiert?',
+  'Copy the text': 'Text kopieren',
+  'and send it to': 'und an diese Adresse schicken:',
   Clear: 'Zurücksetzen',
   'Request access to {n} areas': 'Zugang zu {n} Bereichen anfragen',
   'GitHub username': 'GitHub-Benutzername',
