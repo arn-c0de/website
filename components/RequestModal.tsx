@@ -10,7 +10,6 @@ import {
   SERVICE_AREAS,
   TIMELINES,
   buildBody,
-  buildMailto,
   buildSubject,
   looksLikeEmail,
   looksLikeGitHubUser,
@@ -18,6 +17,7 @@ import {
   type RequestDraft,
   type ServiceAreaId,
 } from '@/lib/request'
+import { encryptForArn, preloadEncryption } from '@/lib/encrypt'
 import { useI18n } from '@/lib/i18n'
 import type { Project } from '@/lib/types'
 import SearchPicker, { type PickerItem } from './SearchPicker'
@@ -25,6 +25,7 @@ import {
   CheckIcon,
   CloseIcon,
   CopyIcon,
+  LockIcon,
   MailIcon,
   RequestIcon,
   RequestTypeIcon,
@@ -141,16 +142,53 @@ export default function RequestModal({
   }
   // The draft follows the interface language, so a German visitor writes a
   // German mail.
-  const subject = buildSubject(draft, tr)
+  const plainSubject = buildSubject(draft, tr)
   const body = buildBody(draft, tr)
-  const mailto = buildMailto(draft, tr)
+
+  // Encrypted to the key on the Contact tab, in the browser. The subject of a
+  // mail is never encrypted, so it says nothing about the request then.
+  const [encrypt, setEncrypt] = useState(false)
+  const [armored, setArmored] = useState<{ text: string; of: string } | null>(null)
+  const [encryptFailed, setEncryptFailed] = useState(false)
+  useEffect(() => {
+    if (!encrypt) return
+    let current = true
+    const timer = setTimeout(() => {
+      encryptForArn(body)
+        .then((text) => {
+          if (!current) return
+          setArmored({ text, of: body })
+          setEncryptFailed(false)
+        })
+        .catch(() => current && setEncryptFailed(true))
+    }, 250)
+    return () => {
+      current = false
+      clearTimeout(timer)
+    }
+  }, [encrypt, body])
+  const sealed = encrypt && armored?.of === body ? armored.text : null
+  const sealing = encrypt && !sealed && !encryptFailed
+
+  const subject = encrypt ? tr('Encrypted request') : plainSubject
+  const shownBody = encrypt ? (sealed ?? '') : body
+  const mailtoFor = (text: string) => {
+    const params = new URLSearchParams({ subject, body: text })
+    // URLSearchParams encodes spaces as "+", which mail clients show literally.
+    return `mailto:${INQUIRY_EMAIL}?${params.toString().replace(/\+/g, '%20')}`
+  }
+  const fullMailto = mailtoFor(shownBody)
+  // An encrypted block is long; past the limit the mail opens with the
+  // subject only and the block is pasted from the clipboard.
+  const bodyFits = fullMailto.length <= MAILTO_LIMIT
+  const mailto = encrypt && !bodyFits ? mailtoFor('') : fullMailto
 
   const missing: string[] = []
   if (!name.trim()) missing.push(tr('name'))
   if (!looksLikeEmail(email)) missing.push(tr('email'))
   if (!message.trim()) missing.push(tr('message'))
   if (wantsGitHub && !looksLikeGitHubUser(github)) missing.push('GitHub')
-  const ready = missing.length === 0
+  const ready = missing.length === 0 && (!encrypt || sealed !== null)
 
   // Read through a ref rather than depended on: the parent hands this down as
   // a fresh arrow on every one of its renders, and re-running the effect below
@@ -202,16 +240,23 @@ export default function RequestModal({
     })
   }
 
-  async function copyDraft() {
+  async function copyText(text: string): Promise<boolean> {
     try {
-      await navigator.clipboard.writeText(
-        `${tr('To')}: ${INQUIRY_EMAIL}\n${tr('Subject')}: ${subject}\n\n${body}`,
-      )
-      setCopied(true)
-      setTimeout(() => setCopied(false), 1800)
+      await navigator.clipboard.writeText(text)
+      return true
     } catch {
       /* Clipboard blocked — the preview is selectable. */
+      return false
     }
+  }
+
+  async function copyDraft() {
+    const ok = await copyText(
+      encrypt ? shownBody : `${tr('To')}: ${INQUIRY_EMAIL}\n${tr('Subject')}: ${subject}\n\n${body}`,
+    )
+    if (!ok) return
+    setCopied(true)
+    setTimeout(() => setCopied(false), 1800)
   }
 
   const emailInvalid = email.trim() !== '' && !looksLikeEmail(email)
@@ -388,6 +433,20 @@ export default function RequestModal({
               )}
             </fieldset>
 
+            <label className="rq-encrypt" onPointerEnter={preloadEncryption} onFocus={preloadEncryption}>
+              <input type="checkbox" checked={encrypt} onChange={(e) => setEncrypt(e.target.checked)} />
+              <span className="rq-encrypt__switch" aria-hidden />
+              <span className="rq-encrypt__text">
+                <span className="rq-encrypt__title">
+                  <LockIcon />
+                  {tr('Encrypt with my PGP key')}
+                </span>
+                <span className="rq-encrypt__hint">
+                  {tr('Encrypted in your browser with the public key from the Contact tab. Only I can read it.')}
+                </span>
+              </span>
+            </label>
+
             <details
               className="request-more"
               open={showDetails}
@@ -470,12 +529,24 @@ export default function RequestModal({
                 <dt>{tr('Subject')}</dt>
                 <dd>{subject}</dd>
               </dl>
-              <pre className="rq-mail__body">{body}</pre>
+              {encrypt ? (
+                <pre className="rq-mail__body rq-mail__body--sealed" aria-busy={sealing}>
+                  {encryptFailed
+                    ? tr('Encryption failed in this browser. Turn it off or try another browser.')
+                    : sealed ?? tr('Encrypting…')}
+                </pre>
+              ) : (
+                <pre className="rq-mail__body">{body}</pre>
+              )}
             </div>
             <p className="rq-note">
-              {mailto.length > MAILTO_LIMIT
-                ? tr('Long message — use Copy draft, some mail apps truncate links.')
-                : tr('Nothing is sent from here. You send it from your own mail app.')}
+              {encrypt
+                ? bodyFits
+                  ? tr('Encrypted. The block is already in the mail; just send it.')
+                  : tr('Encrypted. Copy and open mail copies the block: paste it into the mail and send.')
+                : fullMailto.length > MAILTO_LIMIT
+                  ? tr('Long message — use Copy draft, some mail apps truncate links.')
+                  : tr('Nothing is sent from here. You send it from your own mail app.')}
             </p>
           </aside>
         </div>
@@ -515,11 +586,15 @@ export default function RequestModal({
                 if (!ready) {
                   e.preventDefault()
                   setTouched(true)
+                  return
                 }
+                // The encrypted block goes to the clipboard as well, so it can
+                // be pasted when it did not fit into the link.
+                if (encrypt && sealed) void copyText(sealed)
               }}
             >
-              <SendIcon />
-              {tr('Open in email app')}
+              {encrypt ? <LockIcon /> : <SendIcon />}
+              {encrypt && !bodyFits ? tr('Copy and open mail') : tr('Open in email app')}
             </a>
           </div>
         </footer>

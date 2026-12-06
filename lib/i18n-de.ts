@@ -779,6 +779,19 @@ export const DE: Record<string, string> = {
   'Request access': 'Zugang anfragen',
   'Request access to 1 area': 'Zugang zu 1 Bereich anfragen',
   'No area picked yet': 'Noch kein Bereich gewählt',
+  // Encrypted requests (request dialog)
+  'Encrypted request': 'Verschlüsselte Anfrage',
+  'Encrypt with my PGP key': 'Mit meinem PGP-Schlüssel verschlüsseln',
+  'Encrypted in your browser with the public key from the Contact tab. Only I can read it.':
+    'Wird in deinem Browser mit dem öffentlichen Schlüssel aus dem Kontakt-Reiter verschlüsselt. Lesen kann es nur ich.',
+  'Encryption failed in this browser. Turn it off or try another browser.':
+    'Die Verschlüsselung hat in diesem Browser nicht geklappt. Schalte sie aus oder versuch einen anderen Browser.',
+  'Encrypting…': 'Wird verschlüsselt …',
+  'Encrypted. The block is already in the mail; just send it.':
+    'Verschlüsselt. Der Block steht schon in der Mail, du musst sie nur senden.',
+  'Encrypted. Copy and open mail copies the block: paste it into the mail and send.':
+    'Verschlüsselt. „Kopieren und Mail öffnen“ kopiert den Block: in die Mail einfügen und senden.',
+  'Copy and open mail': 'Kopieren und Mail öffnen',
   Clear: 'Zurücksetzen',
   'Request access to {n} areas': 'Zugang zu {n} Bereichen anfragen',
   'GitHub username': 'GitHub-Benutzername',
