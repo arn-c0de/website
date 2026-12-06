@@ -223,9 +223,10 @@ export const plannedNote: Localized = {
 }
 
 /**
- * What QLink is looking for help with, and where offers land (the issue
- * template in the preview repository). The overview's "Currently building"
- * card shows the same list.
+ * What QLink is looking for help with, and where offers land: the QLink
+ * page's "Contribute assets" section, where the areas are picked and the
+ * access request is sent by mail. The overview's "Currently building" card
+ * shows the same list.
  */
 export const qlinkHelp: NonNullable<TimelineEntry['help']> = {
   areas: [
@@ -233,7 +234,7 @@ export const qlinkHelp: NonNullable<TimelineEntry['help']> = {
     { en: '3D models and meshes', de: '3D-Modelle und Meshes' },
     { en: 'Texturing', de: 'Texturierung' },
   ],
-  href: 'https://github.com/arn-c0de/QLink-preview/issues/new?template=offer-help.yml',
+  href: 'https://arn-c0de.de/qlink/#contribute',
 }
 
 const timeline: TimelineEntry[] = [

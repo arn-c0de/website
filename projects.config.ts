@@ -113,7 +113,7 @@ const config: SiteConfig = {
       status: 'preview',
       links: [
         { label: 'Request a test version', href: 'https://github.com/arn-c0de/QLink-preview/issues/new?template=tester-interest.yml' },
-        { label: 'Offer to help', href: 'https://github.com/arn-c0de/QLink-preview/issues/new?template=offer-help.yml' },
+        { label: 'Contribute assets', href: 'https://arn-c0de.de/qlink/#contribute' },
         { label: 'Share an idea', href: 'https://github.com/arn-c0de/QLink-preview/issues/new?template=idea.yml' },
         { label: 'Discussions', href: 'https://github.com/arn-c0de/QLink-preview/discussions' },
       ],

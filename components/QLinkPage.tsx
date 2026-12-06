@@ -1,9 +1,10 @@
 'use client'
 
 import SmoothImg from './SmoothImg'
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { asset } from '@/lib/basePath'
 import { CARD_SIZES } from '@/lib/images'
+import { QLINK_ASSET_AREAS, type QLinkAssetAreaId } from '@/lib/request'
 import { QLINK_FEED } from '@/lib/feed'
 import { snapshotProjects } from '@/lib/github'
 import { I18nProvider, useI18n, type Locale } from '@/lib/i18n'
@@ -20,10 +21,19 @@ import {
   latestEntries,
   pick,
 } from '@/lib/timeline'
-import { qlinkHelp, type TimelineEntry, type TimelineYouTube } from '@/timeline.config'
-import { ArrowIcon, CheckIcon, FeedIcon, GitHubIcon, PlayIcon, TimelineIcon, YouTubeIcon } from './Icons'
+import type { TimelineEntry, TimelineYouTube } from '@/timeline.config'
+import {
+  ArrowIcon,
+  CheckIcon,
+  FeedIcon,
+  GitHubIcon,
+  PlayIcon,
+  RequestIcon,
+  TimelineIcon,
+  YouTubeIcon,
+} from './Icons'
 import PageChrome, { CopyPageLink } from './PageChrome'
-import { HelpWanted, YouTubeFigure } from './TimelinePane'
+import { YouTubeFigure } from './TimelinePane'
 
 /** The repository the QLink entries and the project page belong to. */
 export const QLINK_REPO = 'QLink-preview'
@@ -165,13 +175,74 @@ function Content() {
           </section>
         )}
 
-        <section className="qlp__section">
-          <h2 className="pp-label">{t('Help wanted')}</h2>
-          <p className="qlp__help-text">{t('QLINK_HELP_TEXT')}</p>
-          <HelpWanted help={qlinkHelp} locale={locale} />
-        </section>
+        <ContributeAssets home={home} />
       </article>
     </PageChrome>
+  )
+}
+
+/**
+ * Asset contributors: pick the areas, then the request dialog on the overview
+ * opens with the type and areas filled in and asks for a GitHub username.
+ * Nothing is sent from the page; the visitor's own mail app sends the request.
+ */
+function ContributeAssets({ home }: { home: string }) {
+  const { t } = useI18n()
+  const [picked, setPicked] = useState<QLinkAssetAreaId[]>([])
+
+  const toggle = (id: QLinkAssetAreaId) =>
+    setPicked((current) => (current.includes(id) ? current.filter((a) => a !== id) : [...current, id]))
+
+  const params = new URLSearchParams({ request: '1', type: 'assets' })
+  if (picked.length) params.set('areas', picked.join(','))
+  const requestHref = `${home}?${params.toString()}`
+
+  return (
+    <section className="qlp__section" id="contribute" aria-labelledby="contribute-title">
+      <h2 className="pp-label" id="contribute-title">
+        {t('Contribute assets')}
+      </h2>
+      <p className="qlp__help-text">{t('QLINK_ASSETS_TEXT')}</p>
+
+      <ol className="qlp__steps">
+        <li>{t('Pick the areas you would like to work on.')}</li>
+        <li>{t('Send the request from your mail app, with your GitHub username.')}</li>
+        <li>{t('You get an invitation to those private repositories; two-factor authentication is required.')}</li>
+      </ol>
+
+      <div className="qlp__areas" role="group" aria-label={t('Asset areas')}>
+        {QLINK_ASSET_AREAS.map((area) => {
+          const on = picked.includes(area.id)
+          return (
+            <button
+              key={area.id}
+              type="button"
+              className="qlp__area"
+              aria-pressed={on}
+              onClick={() => toggle(area.id)}
+            >
+              <span className="qlp__area-check" aria-hidden>
+                {on && <CheckIcon />}
+              </span>
+              <span className="qlp__area-name">{t(area.short)}</span>
+              <span className="qlp__area-text">{t(area.text)}</span>
+            </button>
+          )
+        })}
+      </div>
+
+      <div className="qlp__contribute-foot">
+        <a className="btn btn--request" href={requestHref}>
+          <RequestIcon />
+          {picked.length === 0
+            ? t('Request access')
+            : picked.length === 1
+              ? t('Request access to 1 area')
+              : t('Request access to {n} areas', { n: picked.length })}
+        </a>
+        <span className="qlp__note">{t('Nothing is sent from here. You send it from your own mail app.')}</span>
+      </div>
+    </section>
   )
 }
 

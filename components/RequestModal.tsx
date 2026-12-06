@@ -11,6 +11,7 @@ import {
   buildMailto,
   buildSubject,
   looksLikeEmail,
+  looksLikeGitHubUser,
   type InquiryTypeId,
   type RequestDraft,
   type ServiceAreaId,
@@ -38,6 +39,20 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
   )
 }
 
+/**
+ * A prepared link may pick the type and focus areas, for example the QLink
+ * page's `?request=1&type=assets&areas=qlink-weapons,qlink-sounds`. Unknown
+ * values are ignored; the parameters fall away when the dialog closes.
+ */
+function prefill(): { type: InquiryTypeId | null; areas: ServiceAreaId[] } {
+  if (typeof location === 'undefined') return { type: null, areas: [] }
+  const params = new URLSearchParams(location.search)
+  const type = INQUIRY_TYPES.find((t) => t.id === params.get('type'))?.id ?? null
+  const wanted = (params.get('areas') ?? '').split(',')
+  const areas = SERVICE_AREAS.filter((a) => wanted.includes(a.id)).map((a) => a.id)
+  return { type, areas }
+}
+
 export default function RequestModal({
   projects,
   selected,
@@ -52,13 +67,15 @@ export default function RequestModal({
   const { t: tr } = useI18n()
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
-  const [type, setType] = useState<InquiryTypeId>('question')
-  const [areas, setAreas] = useState<ServiceAreaId[]>([])
+  const [initial] = useState(prefill)
+  const [type, setType] = useState<InquiryTypeId>(initial.type ?? 'question')
+  const [areas, setAreas] = useState<ServiceAreaId[]>(initial.areas)
+  const [github, setGithub] = useState('')
   const [timeline, setTimeline] = useState<RequestDraft['timeline']>(TIMELINES[0])
   const [message, setMessage] = useState('')
   const [touched, setTouched] = useState(false)
   const [copied, setCopied] = useState(false)
-  const [showDetails, setShowDetails] = useState(selected.length > 0)
+  const [showDetails, setShowDetails] = useState(selected.length > 0 || initial.areas.length > 0)
   const [showPreview, setShowPreview] = useState(false)
   const closeRef = useRef<HTMLButtonElement>(null)
 
@@ -89,7 +106,19 @@ export default function RequestModal({
     [projects],
   )
 
-  const draft: RequestDraft = { name, email, type, areas, timeline, message, projects: chosen }
+  // Asset contributors are invited to private GitHub repositories, so for
+  // them the username is part of the request.
+  const wantsGitHub = type === 'assets'
+  const draft: RequestDraft = {
+    name,
+    email,
+    type,
+    areas,
+    timeline,
+    message,
+    projects: chosen,
+    github: wantsGitHub ? github : undefined,
+  }
   // The draft follows the interface language, so a German visitor writes a
   // German mail.
   const subject = buildSubject(draft, tr)
@@ -100,6 +129,7 @@ export default function RequestModal({
   if (!name.trim()) missing.push(tr('name'))
   if (!looksLikeEmail(email)) missing.push(tr('email'))
   if (!message.trim()) missing.push(tr('message'))
+  if (wantsGitHub && !looksLikeGitHubUser(github)) missing.push('GitHub')
   const ready = missing.length === 0
 
   // Read through a ref rather than depended on: the parent hands this down as
@@ -132,6 +162,12 @@ export default function RequestModal({
   // Access and licensing requests are about a specific project: tag the
   // matching focus and open the details so the project can be picked.
   useEffect(() => {
+    // Asset requests name their areas in the focus list; open it to pick them.
+    if (type === 'assets') {
+      setAreas((current) => current.filter((a) => a !== 'unsure'))
+      setShowDetails(true)
+      return
+    }
     const area = type === 'access' ? 'privateaccess' : type === 'licensing' ? 'licensing' : null
     if (!area) return
     setAreas((current) => (current.includes(area) ? current : [...current.filter((a) => a !== 'unsure'), area]))
@@ -160,10 +196,12 @@ export default function RequestModal({
   }
 
   const emailInvalid = email.trim() !== '' && !looksLikeEmail(email)
+  const githubInvalid = github.trim() !== '' && !looksLikeGitHubUser(github)
   const checks = [
     { key: 'message', label: tr('Message'), done: message.trim() !== '' },
     { key: 'name', label: tr('Name'), done: name.trim() !== '' },
     { key: 'email', label: tr('Email'), done: looksLikeEmail(email) },
+    ...(wantsGitHub ? [{ key: 'github', label: 'GitHub', done: looksLikeGitHubUser(github) }] : []),
   ]
 
   return (
@@ -261,6 +299,28 @@ export default function RequestModal({
                 )}
               </label>
             </div>
+
+            {wantsGitHub && (
+              <label className="rq-group">
+                <span className="rq-label">{tr('GitHub username')}</span>
+                <input
+                  className="input"
+                  value={github}
+                  onChange={(e) => setGithub(e.target.value)}
+                  onBlur={() => setTouched(true)}
+                  placeholder="octocat"
+                  autoComplete="username"
+                  spellCheck={false}
+                  aria-invalid={githubInvalid || (touched && !looksLikeGitHubUser(github))}
+                  aria-describedby="request-github-hint"
+                />
+                <span className={githubInvalid ? 'rq-error' : 'rq-note'} id="request-github-hint">
+                  {githubInvalid
+                    ? tr('That does not look like a GitHub username.')
+                    : tr('The invitation to the private area repositories goes to this account. Two-factor authentication is required.')}
+                </span>
+              </label>
+            )}
 
             <fieldset className="rq-group">
               <legend className="rq-label">{tr('Timing')}</legend>

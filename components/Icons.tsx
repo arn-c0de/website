@@ -168,6 +168,8 @@ export function RequestTypeIcon({ type }: { type: string }) {
       </>
     ),
     build: <path d="m5.5 4.5-3.5 3.5 3.5 3.5M10.5 4.5 14 8l-3.5 3.5M9 3 7 13" />,
+    // A cube: something modelled.
+    assets: <path d="M8 1.8 13.6 5v6L8 14.2 2.4 11V5ZM2.4 5 8 8.2 13.6 5M8 8.2v6" />,
     collaboration: (
       <>
         <circle cx="5.8" cy="5.5" r="2.3" />

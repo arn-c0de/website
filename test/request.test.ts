@@ -4,6 +4,7 @@ import {
   INQUIRY_EMAIL,
   INQUIRY_TYPES,
   MAILTO_LIMIT,
+  QLINK_ASSET_AREAS,
   SERVICE_AREAS,
   TIMELINES,
   areaTitles,
@@ -11,6 +12,7 @@ import {
   buildMailto,
   buildSubject,
   looksLikeEmail,
+  looksLikeGitHubUser,
   typeOf,
   type RequestDraft,
 } from '../lib/request.ts'
@@ -177,4 +179,28 @@ test('with a German translator the whole draft reads German and stays aligned', 
 
   const subject = buildSubject(draft({ type: 'question', projects: [project('A'), project('B')] }), de)
   assert.equal(subject, 'Frage zu einem Projekt — A +1 weitere')
+})
+
+test('every QLink asset area can be picked in the dialog and has a German title', async () => {
+  const { DE } = await import('../lib/i18n-de.ts')
+  const ids = SERVICE_AREAS.map((a) => a.id as string)
+  for (const area of QLINK_ASSET_AREAS) {
+    assert.ok(ids.includes(area.id), area.id)
+    for (const text of [area.title, area.short, area.text]) assert.ok(text in DE, text)
+  }
+})
+
+test('an asset request names the areas and the GitHub account to invite', () => {
+  const d = draft({ type: 'assets', areas: ['qlink-weapons', 'qlink-sounds'], github: '@octo-cat' })
+  assert.equal(buildSubject(d), 'Contribute assets to QLink — QLink assets: Weapons +1 more')
+  const body = buildBody(d)
+  assert.match(body, /Areas: {5}QLink assets: Weapons\n {11}QLink assets: Sounds/)
+  assert.match(body, /GitHub: {4}octo-cat — https:\/\/github\.com\/octo-cat/)
+  assert.doesNotMatch(buildBody(draft()), /GitHub:/)
+})
+
+test('GitHub usernames follow GitHub’s own rule', () => {
+  for (const ok of ['octocat', 'octo-cat', '@octocat', 'a', 'A1-b2']) assert.ok(looksLikeGitHubUser(ok), ok)
+  for (const bad of ['', '-octo', 'octo-', 'octo--cat', 'octo cat', 'octo_cat', 'a'.repeat(40)])
+    assert.ok(!looksLikeGitHubUser(bad), bad)
 })

@@ -13,6 +13,7 @@ export const MAILTO_LIMIT = 1900
 export const INQUIRY_TYPES = [
   { id: 'question', label: 'Question about a project' },
   { id: 'access', label: 'Test access or early build' },
+  { id: 'assets', label: 'Contribute assets to QLink' },
   { id: 'build', label: 'Something you would like built' },
   { id: 'collaboration', label: 'Collaboration' },
   { id: 'issue', label: 'Bug or feature request' },
@@ -21,6 +22,30 @@ export const INQUIRY_TYPES = [
 ] as const
 
 export type InquiryTypeId = (typeof INQUIRY_TYPES)[number]['id']
+
+/**
+ * The QLink asset areas a contributor can ask to join. Each one is a private
+ * repository of the QLink-Engine organisation on GitHub; access is by
+ * invitation, so the request needs the contributor's GitHub username.
+ */
+export const QLINK_ASSET_AREAS = [
+  { id: 'qlink-weapons', title: 'QLink assets: Weapons', short: 'Weapons', text: 'Firearms, melee weapons, bows and explosives', keywords: 'weapon gun rifle sword bow arrow 3d model blender gltf' },
+  { id: 'qlink-vehicles', title: 'QLink assets: Vehicles', short: 'Vehicles', text: 'Cars, trucks, boats and aircraft, with cockpits', keywords: 'vehicle car truck aircraft plane helicopter cockpit 3d model' },
+  { id: 'qlink-buildings', title: 'QLink assets: Buildings', short: 'Buildings', text: 'Architecture, building kits, furniture and props', keywords: 'building architecture house furniture props level kit' },
+  { id: 'qlink-clothes', title: 'QLink assets: Clothes', short: 'Clothes', text: 'Garments, armour shells and helmets', keywords: 'clothing garment armour helmet fashion pattern' },
+  { id: 'qlink-tools', title: 'QLink assets: Tools', short: 'Tools', text: 'Hand and work tools', keywords: 'tools spade axe hammer saw props' },
+  { id: 'qlink-nature', title: 'QLink assets: Nature', short: 'Nature', text: 'Plants, trees, ground cover and livestock', keywords: 'nature vegetation tree plant grass animal livestock' },
+  { id: 'qlink-characters', title: 'QLink assets: Characters', short: 'Characters', text: 'Bodies, faces and animation clips', keywords: 'character body face animation rig mocap' },
+  { id: 'qlink-sounds', title: 'QLink assets: Sounds', short: 'Sounds', text: 'Synthesised sound designs, no recordings', keywords: 'sound audio synthesis sfx design' },
+  { id: 'qlink-textures', title: 'QLink assets: Textures', short: 'Textures', text: 'Texture sources and packs', keywords: 'texture material pbr albedo normal map painting' },
+] as const
+
+export type QLinkAssetAreaId = (typeof QLINK_ASSET_AREAS)[number]['id']
+
+/** GitHub's own rule: 1–39 letters, digits or single hyphens, not at either end. */
+export function looksLikeGitHubUser(value: string): boolean {
+  return /^[a-z\d](?:[a-z\d]|-(?=[a-z\d])){0,38}$/i.test(value.trim().replace(/^@/, ''))
+}
 
 /**
  * The pickable catalogue. Long enough to need the search box in the modal, and
@@ -57,6 +82,7 @@ export const SERVICE_AREAS = [
   { id: 'qlinktester', title: 'QLink test version', keywords: 'qlink test version tester early build invitation quest 3 linux vr preview beta' },
   { id: 'licensing', title: 'Licensing & further use of a tool', keywords: 'licence license sublicence sublicense commercial use redistribution integration permission proprietary rights terms' },
   { id: 'privateaccess', title: 'Private project access & test builds', keywords: 'private access early tester test build preview jobfinder anon-webmirror zombieescape questlink qlink agent office agents' },
+  ...QLINK_ASSET_AREAS.map(({ id, title, keywords }) => ({ id, title, keywords: `qlink assets contribute artist ${keywords}` })),
 ] as const
 
 export type ServiceAreaId = (typeof SERVICE_AREAS)[number]['id']
@@ -77,6 +103,8 @@ export interface RequestDraft {
   timeline: (typeof TIMELINES)[number]
   message: string
   projects: Project[]
+  /** GitHub username, asked for asset contributions: invitations go to it. */
+  github?: string
 }
 
 export function typeOf(id: InquiryTypeId) {
@@ -138,6 +166,8 @@ export function buildBody(draft: RequestDraft, t: Translate = english): string {
   lines.push(t('— Contact —'))
   lines.push(pad(t('Name')) + (draft.name.trim() || t('(not given)')))
   lines.push(pad(t('Email')) + (draft.email.trim() || t('(not given)')))
+  const github = draft.github?.trim().replace(/^@/, '')
+  if (github) lines.push(pad('GitHub') + `${github} — https://github.com/${github}`)
 
   return lines.join('\n')
 }

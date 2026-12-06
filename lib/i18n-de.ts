@@ -51,9 +51,9 @@ export const LONG: Record<string, { en: string; de: string }> = {
     en: '{total} commits across the public repositories, {perWeek} a week on average.',
     de: '{total} Commits über alle öffentlichen Repositories, im Schnitt {perWeek} pro Woche.',
   },
-  QLINK_HELP_TEXT: {
-    en: 'Sound, 3D models and textures are the parts I cannot do alone. If you would like to help, open an issue with the offer-help template: say what you would like to work on and show something you made.',
-    de: 'Sound, 3D-Modelle und Texturen sind die Teile, die ich nicht allein schaffe. Wer helfen möchte, eröffnet ein Issue mit der Vorlage „Hilfe anbieten“: kurz sagen, woran du arbeiten möchtest, und etwas zeigen, das du gemacht hast.',
+  QLINK_ASSETS_TEXT: {
+    en: 'Sound, 3D models and textures are the parts I cannot do alone. Artists and sound designers work in private repositories on GitHub, one per area, and preview their work in Asset Lab and Sound Lab. Access is by invitation: pick the areas you would like to join and send a short request with something you made.',
+    de: 'Sound, 3D-Modelle und Texturen sind die Teile, die ich nicht allein schaffe. Künstler und Sound-Designer arbeiten in privaten Repositories auf GitHub, eines pro Bereich, und sehen ihre Arbeit in Asset Lab und Sound Lab vorab. Zugang gibt es auf Einladung: Wähl die Bereiche, in denen du mitmachen möchtest, und schick eine kurze Anfrage mit etwas, das du gemacht hast.',
   },
   STACK_ACTIVITY_HINT: {
     en: 'Projects active per month, and how many started.',
@@ -767,4 +767,47 @@ export const DE: Record<string, string> = {
   // Help wanted
   'Help wanted': 'Hilfe gesucht',
   'Help out': 'Mithelfen',
+  // QLink asset contributions (page section and request dialog)
+  'Contribute assets': 'Assets beisteuern',
+  'Contribute assets to QLink': 'Assets für QLink beisteuern',
+  'Pick the areas you would like to work on.': 'Wähl die Bereiche, in denen du arbeiten möchtest.',
+  'Send the request from your mail app, with your GitHub username.':
+    'Schick die Anfrage aus deinem Mailprogramm, mit deinem GitHub-Namen.',
+  'You get an invitation to those private repositories; two-factor authentication is required.':
+    'Du bekommst eine Einladung in diese privaten Repositories; Zwei-Faktor-Authentifizierung ist Pflicht.',
+  'Asset areas': 'Asset-Bereiche',
+  'Request access': 'Zugang anfragen',
+  'Request access to 1 area': 'Zugang zu 1 Bereich anfragen',
+  'Request access to {n} areas': 'Zugang zu {n} Bereichen anfragen',
+  'GitHub username': 'GitHub-Benutzername',
+  'That does not look like a GitHub username.': 'Das sieht nicht wie ein GitHub-Benutzername aus.',
+  'The invitation to the private area repositories goes to this account. Two-factor authentication is required.':
+    'Die Einladung in die privaten Bereichs-Repositories geht an dieses Konto. Zwei-Faktor-Authentifizierung ist Pflicht.',
+  Weapons: 'Waffen',
+  Vehicles: 'Fahrzeuge',
+  Buildings: 'Gebäude',
+  Clothes: 'Kleidung',
+  // Tools: 'Werkzeuge' is already above (project categories).
+  Nature: 'Natur',
+  Characters: 'Figuren',
+  Sounds: 'Sounds',
+  Textures: 'Texturen',
+  'Firearms, melee weapons, bows and explosives': 'Schusswaffen, Nahkampfwaffen, Bögen und Sprengmittel',
+  'Cars, trucks, boats and aircraft, with cockpits': 'Autos, Lastwagen, Boote und Flugzeuge, mit Cockpits',
+  'Architecture, building kits, furniture and props': 'Architektur, Baukästen, Möbel und Requisiten',
+  'Garments, armour shells and helmets': 'Kleidung, Rüstungsteile und Helme',
+  'Hand and work tools': 'Hand- und Arbeitswerkzeuge',
+  'Plants, trees, ground cover and livestock': 'Pflanzen, Bäume, Bodendecker und Nutztiere',
+  'Bodies, faces and animation clips': 'Körper, Gesichter und Animationsclips',
+  'Synthesised sound designs, no recordings': 'Synthetisierte Sound-Designs, keine Aufnahmen',
+  'Texture sources and packs': 'Textur-Quellen und -Pakete',
+  'QLink assets: Weapons': 'QLink-Assets: Waffen',
+  'QLink assets: Vehicles': 'QLink-Assets: Fahrzeuge',
+  'QLink assets: Buildings': 'QLink-Assets: Gebäude',
+  'QLink assets: Clothes': 'QLink-Assets: Kleidung',
+  'QLink assets: Tools': 'QLink-Assets: Werkzeuge',
+  'QLink assets: Nature': 'QLink-Assets: Natur',
+  'QLink assets: Characters': 'QLink-Assets: Figuren',
+  'QLink assets: Sounds': 'QLink-Assets: Sounds',
+  'QLink assets: Textures': 'QLink-Assets: Texturen',
 }
