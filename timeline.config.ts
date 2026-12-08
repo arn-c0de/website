@@ -1438,6 +1438,18 @@ const timeline: TimelineEntry[] = [
     tags: ['qlink', 'health-simulation'],
     project: 'QLink-preview',
   },
+  // From the social manager: 2026-12-08-brief-4785d4f58be7491fa88233fab6edeb72.md
+  {
+    id: 'qlink-buildings-break-apart-in-explosions',
+    status: 'done',
+    date: '2026-12-08T10:08',
+    title: { en: 'QLink: buildings break apart in explosions', de: 'QLink: Gebäude zerbrechen bei Explosionen' },
+    text: { en: 'Buildings in the QLink engine can now be destroyed piece by piece, for example by explosions. In tests, a brick chimney breaks into single bricks and a half-timbered house loses its upper floor and roof. This is a rough proof of concept; a polished high-resolution version will follow later.', de: 'Gebäude in der QLink-Engine lassen sich jetzt in Bestandteile zerstören, zum Beispiel durch Explosionen. Im Test zerfällt ein Ziegelkamin in einzelne Ziegel, und ein Fachwerkhaus verliert Obergeschoss und Dach. Das ist eine grobe Machbarkeitsversion; eine ausgearbeitete, hochaufgelöste Fassung folgt später.' },
+    layout: 'gallery',
+    media: [{ src: '/timeline/qlink-buildings-break-apart-in-explosions.webp', alt: { en: 'Intact half-timbered houses and market stalls around the cobbled market square in the QLink engine', de: 'Intakte Fachwerkhäuser und Marktstände am gepflasterten Marktplatz in der QLink-Engine' } }, { src: '/timeline/qlink-buildings-break-apart-in-explosions-2.webp', alt: { en: 'Intact half-timbered houses and market stalls around the cobbled market square in the QLink engine', de: 'Intakte Fachwerkhäuser und Marktstände am gepflasterten Marktplatz in der QLink-Engine' } }, { src: '/timeline/qlink-buildings-break-apart-in-explosions-3.webp', alt: { en: 'Intact half-timbered houses and market stalls around the cobbled market square in the QLink engine', de: 'Intakte Fachwerkhäuser und Marktstände am gepflasterten Marktplatz in der QLink-Engine' } }],
+    tags: ['qlink', 'gamedev', 'simulation'],
+    project: 'QLink-preview',
+  },
 ]
 
 export default timeline
