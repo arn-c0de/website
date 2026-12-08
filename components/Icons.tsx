@@ -271,11 +271,21 @@ export function BlueskyIcon({ size = 16 }: { size?: number }) {
   )
 }
 
+/** A plain gamepad, not IndieDB's own logo. */
+export function IndieDbIcon({ size = 16 }: { size?: number }) {
+  return (
+    <svg viewBox="0 0 24 24" width={size} height={size} fill="currentColor" aria-hidden>
+      <path fillRule="evenodd" d="M7 6h10a6 6 0 0 1 6 6v2.5a3.5 3.5 0 0 1-6.2 2.2L15.5 15h-7l-1.3 1.7A3.5 3.5 0 0 1 1 14.5V12a6 6 0 0 1 6-6zm0 2.500v1.750H5.250v1.500H7v1.750h1.500v-1.750h1.750v-1.500H8.500V8.500zm8.500 3a1.250 1.250 0 1 0 0 2.500 1.250 1.250 0 0 0 0-2.500zm2.500-3a1.250 1.250 0 1 0 0 2.500 1.250 1.250 0 0 0 0-2.500z" />
+    </svg>
+  )
+}
+
 export function SocialIcon({ id, size = 16 }: { id: string; size?: number }) {
   if (id === 'youtube') return <YouTubeIcon size={size} />
   if (id === 'x') return <XIcon size={size} />
   if (id === 'mastodon') return <MastodonIcon size={size} />
   if (id === 'bluesky') return <BlueskyIcon size={size} />
+  if (id === 'indiedb') return <IndieDbIcon size={size} />
   return <GitHubIcon size={size} />
 }
 

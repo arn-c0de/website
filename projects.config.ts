@@ -115,6 +115,7 @@ const config: SiteConfig = {
         { label: 'Medical V0.2', href: 'https://arn-c0de.de/qlink/medical/' },
         { label: 'Request a test version', href: 'https://github.com/arn-c0de/QLink-preview/issues/new?template=tester-interest.yml' },
         { label: 'Contribute assets', href: 'https://arn-c0de.de/qlink/#contribute' },
+        { label: 'IndieDB', href: 'https://www.indiedb.com/engines/qlink-engine' },
         { label: 'Share an idea', href: 'https://github.com/arn-c0de/QLink-preview/issues/new?template=idea.yml' },
         { label: 'Discussions', href: 'https://github.com/arn-c0de/QLink-preview/discussions' },
       ],

@@ -34,6 +34,7 @@ import {
   RequestIcon,
   TimelineIcon,
   YouTubeIcon,
+  IndieDbIcon,
 } from './Icons'
 import PageChrome, { CopyPageLink } from './PageChrome'
 import { YouTubeFigure } from './TimelinePane'
@@ -109,6 +110,10 @@ function Content() {
           <a className="btn btn--youtube" href={YOUTUBE.href} target="_blank" rel="me noopener noreferrer">
             <YouTubeIcon />
             {t('YouTube channel')}
+          </a>
+          <a className="btn" href="https://www.indiedb.com/engines/qlink-engine" target="_blank" rel="noopener noreferrer">
+            <IndieDbIcon />
+            IndieDB
           </a>
           <a className="btn" href={asset(QLINK_FEED.path[locale])} type="application/atom+xml">
             <FeedIcon />
