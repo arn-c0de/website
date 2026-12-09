@@ -28,8 +28,8 @@ import {
 
 /*
  * Only the overview is in the first load. The other tabs are chunks of their
- * own, fetched in the background once the page is idle (see `preloadPanes`),
- * so switching stays instant. The project panel and the request dialog, which
+ * own, prefetched when their tab is hovered, focused or touched. This keeps
+ * unused tabs out of the first load. The project panel and request dialog, which
  * most visits never open, are fetched on the first touch, click or key press
  * instead (see `preloadOnIntent`), still well before either can be opened.
  */
@@ -50,10 +50,17 @@ const StackPane = dynamic(loadStack, { loading: paneLoading })
 const ProjectPanel = dynamic(loadPanel)
 const RequestModal = dynamic(loadRequest)
 
-function preloadPanes() {
-  for (const load of [loadProjectsPane, loadTimeline, loadAbout, loadContact, loadStack]) {
-    load().catch(() => {})
-  }
+const PANE_LOADERS: Partial<Record<Tab, () => Promise<unknown>>> = {
+  projects: loadProjectsPane,
+  timeline: loadTimeline,
+  about: loadAbout,
+  contact: loadContact,
+  stack: loadStack,
+}
+
+/** Warm only the requested tab; unopened panes do not use first-load bandwidth. */
+function preloadPane(tab: Tab) {
+  PANE_LOADERS[tab]?.().catch(() => {})
 }
 
 const INTENT_EVENTS = ['pointerdown', 'keydown', 'touchstart'] as const
@@ -181,12 +188,8 @@ function AppShellContent() {
     }
   }, [tab, projects.length])
 
-  // Fetch the other tabs' code once the first view has settled.
-  useEffect(() => {
-    const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 1500))
-    idle(preloadPanes)
-    return preloadOnIntent()
-  }, [])
+  // The rarely opened overlays warm up on the first interaction.
+  useEffect(() => preloadOnIntent(), [])
 
   useEffect(() => {
     const controller = new AbortController()
@@ -286,8 +289,7 @@ function AppShellContent() {
   /**
    * Arrow keys walk the tab row and Home/End jump to its ends — what a
    * `role="tablist"` promises a screen-reader user it will do. Selection
-   * follows focus, which is the right call here: every pane is already
-   * rendered from data in memory, so stepping through them costs nothing.
+   * follows focus, and focusing a tab also starts preloading its pane.
    */
   const onTabKeys = useCallback(
     (e: React.KeyboardEvent<HTMLElement>) => {
@@ -395,6 +397,9 @@ function AppShellContent() {
                   // inside it. Tab therefore steps from the row to the pane
                   // rather than through five buttons.
                   tabIndex={tab === t ? 0 : -1}
+                  onPointerEnter={() => preloadPane(t)}
+                  onFocus={() => preloadPane(t)}
+                  onTouchStart={() => preloadPane(t)}
                   onClick={() => selectTab(t)}
                 >
                   <span className="tab__icon">

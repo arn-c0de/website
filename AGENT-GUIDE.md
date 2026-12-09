@@ -216,7 +216,9 @@ succeeds. An open issue of that name means: nothing pushed since is live.
 ## Performance rules
 
 - The overview is the only tab in the first load. Other tabs, the project panel and the request
-  dialog are `next/dynamic` chunks in `components/AppShell.tsx`, preloaded when the page is idle.
+  dialog are `next/dynamic` chunks in `components/AppShell.tsx`. Tabs preload on hover,
+  keyboard focus or touch; the panel and dialog preload on the first interaction. Do not
+  preload all tabs on idle: those downloads count towards the first-load script budget.
   A component the overview needs must not import from a tab's file (that is why `HelpWanted`
   has its own file).
 - The Latin subsets of Manrope and Fraunces come through `next/font` (`lib/fonts.ts`) and are
