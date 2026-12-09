@@ -8,8 +8,8 @@ import type { Locale } from '@/lib/i18n'
 import { localePath, pageAlternates } from '@/lib/localeRoutes'
 
 const DESCRIPTION: Record<Locale, string> = {
-  en: 'QLink is a Rust sandbox engine for Linux with a playable Hospital scene and experimental wired PCVR for Quest 3. Follow the devlog and roadmap.',
-  de: 'QLink ist eine Sandbox-Engine in Rust für Linux mit spielbarer Krankenstation und experimentellem USB-PCVR für Quest 3. Mit Devlog und Roadmap.',
+  en: 'QLink is a Rust sandbox engine for Linux with a playable Hospital scene and experimental wired PCVR for Quest 3. Explore the shared-world vision and devlog. Release: TBA.',
+  de: 'QLink ist eine Sandbox-Engine in Rust für Linux mit spielbarer Krankenstation und experimentellem USB-PCVR für Quest 3. Mit Weltvision und Devlog. Release: TBA.',
 }
 
 export function qlinkMetadata(locale: Locale): Metadata {

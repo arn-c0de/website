@@ -24,7 +24,7 @@ import {
   latestEntries,
   pick,
 } from '@/lib/timeline'
-import type { TimelineEntry, TimelineYouTube } from '@/timeline.config'
+import { plannedNote, type TimelineEntry, type TimelineYouTube } from '@/timeline.config'
 import {
   ArrowIcon,
   CheckIcon,
@@ -109,6 +109,7 @@ function Content() {
             <h1 className="pp-head__title">QLink</h1>
             <p className="pp-head__lede">{t('QLINK_TEXT')}</p>
             <p className="qlp__note">{t('Early version · test builds on request')}</p>
+            <p className="qlp__note">{t('Public release and beta: TBA')}</p>
           </div>
         </header>
 
@@ -190,6 +191,15 @@ function Content() {
           </section>
         )}
 
+        <section className="qlp__section" id="vision" aria-labelledby="vision-title">
+          <h2 className="pp-label" id="vision-title">{t('World vision')}</h2>
+          <p className="qlp__help-text">{t('QLINK_VISION_WORLD')}</p>
+          <h3 className="qlp__col-title">{t('Adventurers’ guild')}</h3>
+          <p className="qlp__help-text">{t('QLINK_VISION_GUILD')}</p>
+          <p className="qlp__help-text">{t('QLINK_VISION_BOUNDARY')}</p>
+          <a className="tl-link" href={href(entryPath('qlink-shared-world-vision'))}>{t('Read the vision update')}</a>
+        </section>
+
         {newest && newestVideo && (
           <section className="qlp__section">
             <h2 className="pp-label">{t('Latest video')}</h2>
@@ -213,6 +223,7 @@ function Content() {
 
         <section className="qlp__section">
           <h2 className="pp-label">{t('Roadmap')}</h2>
+          <p className="qlp__help-text">{pick(plannedNote, locale)}</p>
           <div className="qlp__road">
             <RoadColumn title={t('In progress')} status="now" entries={now} when={when} />
             <RoadColumn title={t('Planned')} status="planned" entries={planned} when={when} />

@@ -19,6 +19,18 @@ export const LONG: Record<string, { en: string; de: string }> = {
     en: 'A Rust sandbox engine for Linux. In the new Hospital scene, you examine injured patients, attach monitors and treat wounds and fractures. The long-term goal is a shared online open world where people, vehicles, weather and medical care interact. Experimental wired PCVR streams from Linux over USB to the stock Quest Link receiver on Quest 3.',
     de: 'Eine Sandbox-Engine in Rust für Linux. In der neuen Krankenstation untersuchst du Verletzte, schließt Monitore an und versorgst Wunden und Brüche. Langfristig sollen Menschen, Fahrzeuge, Wetter und medizinische Versorgung in einer gemeinsamen, online spielbaren offenen Welt zusammenwirken. Der experimentelle PCVR-Modus überträgt das Bild vom Linux-PC per USB an den serienmäßigen Quest-Link-Empfänger der Quest 3.',
   },
+  QLINK_VISION_WORLD: {
+    en: 'The long-term vision is a shared persistent world with one identity across exploration, social life, building, trade and cooperative work. Settlements and their surrounding landscape would connect homes, shops, workshops and routes through ordinary travel. Objects, relationships and changes to places should have lasting consequences.',
+    de: 'Die langfristige Vision ist eine gemeinsame persistente Welt mit einer Identität über Erkunden, soziales Leben, Bauen, Handel und gemeinsame Aufgaben hinweg. Siedlungen und ihre Umgebung sollen Wohnhäuser, Läden, Werkstätten und Wege durch gewöhnliche Reisen verbinden. Gegenstände, Beziehungen und Veränderungen an Orten sollen bleibende Folgen haben.',
+  },
+  QLINK_VISION_GUILD: {
+    en: 'An adventurers’ guild is a proposed first connected experience: players and NPCs meet, form parties, accept delivery or rescue contracts and build reputation and ranks. A first proof would connect a real delivery, stock changes and a funded reward that is settled once and survives a restart and reconnect.',
+    de: 'Eine Abenteurergilde ist als erster zusammenhängender Bereich vorgeschlagen: Spieler und NPCs treffen sich, bilden Gruppen, übernehmen Liefer- oder Rettungsaufträge und erwerben Ansehen und Ränge. Ein erster Nachweis soll eine tatsächliche Lieferung mit Bestandsänderungen und einer finanzierten Belohnung verbinden, die genau einmal verbucht wird und Neustart und Neuverbindung übersteht.',
+  },
+  QLINK_VISION_BOUNDARY: {
+    en: 'These are goals and candidate designs. Current previews are separate development scenes, not a completed persistent online world. The proposed path starts with a connected local slice, then a shared slice and neighbouring regions. Scope, player capacity and dates remain open; creator tools are a later goal.',
+    de: 'Das sind Ziele und vorläufige Konzepte. Die aktuellen Vorschauen sind getrennte Entwicklungsszenen und noch keine fertige persistente Online-Welt. Der vorgeschlagene Weg beginnt mit einem verbundenen lokalen Ausschnitt, danach folgen ein gemeinsam spielbarer Ausschnitt und Nachbarregionen. Umfang, Spielerzahl und Termine sind offen; Werkzeuge für eigene Inhalte sind ein späteres Ziel.',
+  },
   TILE_TIMELINE: {
     en: 'What is planned, in progress and done — with videos.',
     de: 'Was geplant, in Arbeit und fertig ist — mit Videos.',
@@ -420,6 +432,10 @@ export const DE: Record<string, string> = {
   'All videos': 'Alle Videos',
   'The whole timeline': 'Der ganze Zeitstrahl',
   'Recent development': 'Aktuelle Entwicklung',
+  'World vision': 'Weltvision',
+  'Adventurers’ guild': 'Abenteurergilde',
+  'Public release and beta: TBA': 'Öffentlicher Release und Beta: TBA',
+  'Read the vision update': 'Aktualisierte Vision lesen',
   'Early tests of water, building destruction and patient care. Each post describes what the current preview shows.': 'Frühe Tests zu Wasser, Gebäudezerstörung und Patientenversorgung. Jeder Beitrag beschreibt den Stand der gezeigten Vorschau.',
   'Smoke, rain and reflections': 'Rauch, Regen und Spiegelungen',
   Posts: 'Beiträge',

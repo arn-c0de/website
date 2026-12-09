@@ -218,8 +218,8 @@ export const series: Record<string, { title: Localized }> = {
 
 /** Shown under the "Planned" heading; leave empty for none. */
 export const plannedNote: Localized = {
-  en: 'Target dates come from the QLink plan of 27 September 2026 — estimates, not promises.',
-  de: 'Zieltermine aus dem QLink-Plan vom 27. September 2026 — Schätzungen, keine Zusagen.',
+  en: 'QLink’s earlier target dates have been withdrawn. Release and beta: TBA. Planned work is shown without delivery dates while the shared-world scope is refined.',
+  de: 'Die bisherigen QLink-Zieltermine sind aufgehoben. Release und Beta: TBA. Geplante Arbeiten haben noch keine Liefertermine, während der Umfang der gemeinsamen Welt präzisiert wird.',
 }
 
 /**
@@ -239,13 +239,12 @@ export const qlinkHelp: NonNullable<TimelineEntry['help']> = {
 
 const timeline: TimelineEntry[] = [
   // ── Planned ────────────────────────────────────────────────────────────
-  // QLink roadmap, plan of 2026-09-27. Dates are the likely-case targets from
-  // that plan, not promises; move them when the milestone tracker moves.
+  // QLink roadmap revised on 2026-12-09: the old dates are withdrawn.
+  // Keep the published ids stable; no new delivery dates are committed.
   {
     id: 'qlink-shared-room',
     status: 'planned',
-    date: '2027-07',
-    when: { en: '2nd half of 2027', de: '2. Hälfte 2027' },
+    when: { en: 'TBA', de: 'TBA' },
     title: { en: 'QLink: shared room for two players', de: 'QLink: gemeinsamer Raum für zwei Spieler' },
     text: {
       en: 'Two people in the same QLink world, with its own network protocol and privacy design.',
@@ -258,12 +257,11 @@ const timeline: TimelineEntry[] = [
   {
     id: 'qlink-beta',
     status: 'planned',
-    date: '2027-06',
-    when: { en: 'About June 2027', de: 'Etwa Juni 2027' },
-    title: { en: 'QLink public beta', de: 'Öffentliche QLink-Beta' },
+    when: { en: 'TBA', de: 'TBA' },
+    title: { en: 'QLink public release and beta', de: 'QLink: öffentlicher Release und Beta' },
     text: {
-      en: 'Installable packages, a list of exactly tested hardware and published performance measurements. Earliest April, latest October 2027.',
-      de: 'Installierbare Pakete, eine Liste genau getesteter Hardware und veröffentlichte Leistungsmessungen. Frühestens April, spätestens Oktober 2027.',
+      en: 'Public release and beta are TBA. Installable packages, documented hardware coverage and performance measurements remain goals; there is no public build or committed release window.',
+      de: 'Öffentlicher Release und Beta sind TBA. Installierbare Pakete, dokumentierte Hardware-Abdeckung und Leistungsmessungen bleiben Ziele; es gibt keinen öffentlichen Build und kein zugesagtes Veröffentlichungsfenster.',
     },
     layout: 'text',
     tags: ['M8', 'M9', 'linux'],
@@ -272,7 +270,7 @@ const timeline: TimelineEntry[] = [
   {
     id: 'qlink-launcher',
     status: 'planned',
-    date: '2027-04',
+    when: { en: 'TBA', de: 'TBA' },
     title: { en: 'Start Steam games from QLink', de: 'Steam-Spiele aus QLink starten' },
     text: {
       en: 'The QLink home launches OpenXR apps and Steam titles and returns afterwards — the step that replaces the Quest Link PC app.',
@@ -285,11 +283,11 @@ const timeline: TimelineEntry[] = [
   {
     id: 'qlink-audio',
     status: 'planned',
-    date: '2027-03',
+    when: { en: 'TBA', de: 'TBA' },
     title: { en: 'Audio and controller vibration', de: 'Ton und Controller-Vibration' },
     text: {
-      en: 'Headset sound, microphone and haptics. Depends on new observations first; if they take too long, the beta ships without it and says so.',
-      de: 'Ton im Headset, Mikrofon und Vibration. Hängt zuerst von neuen Beobachtungen ab; dauern die zu lange, kommt die Beta ohne und sagt das offen.',
+      en: 'Headset sound, microphone and haptics remain planned. Their scope depends on further protocol observations and validation; no delivery date or beta inclusion is committed.',
+      de: 'Ton im Headset, Mikrofon und Vibration bleiben geplant. Der Umfang hängt von weiteren Protokollbeobachtungen und Prüfungen ab; Termin und Aufnahme in eine Beta sind noch offen.',
     },
     layout: 'text',
     tags: ['M6', 'audio', 'haptics'],
@@ -298,7 +296,7 @@ const timeline: TimelineEntry[] = [
   {
     id: 'qlink-openxr',
     status: 'planned',
-    date: '2027-02',
+    when: { en: 'TBA', de: 'TBA' },
     title: { en: 'OpenXR runtime alpha', de: 'OpenXR-Runtime als Alpha' },
     text: {
       en: 'QLink becomes an OpenXR runtime on Linux, so standard VR applications can render to the Quest 3.',
@@ -311,7 +309,7 @@ const timeline: TimelineEntry[] = [
   {
     id: 'qlink-service',
     status: 'planned',
-    date: '2026-12',
+    when: { en: 'TBA', de: 'TBA' },
     title: { en: 'QLink as a background service', de: 'QLink als Hintergrunddienst' },
     text: {
       en: 'A small service owns the USB connection without root rights; everything else talks to it.',
@@ -324,7 +322,7 @@ const timeline: TimelineEntry[] = [
   {
     id: 'qlink-gpu',
     status: 'planned',
-    date: '2026-11',
+    when: { en: 'TBA', de: 'TBA' },
     title: { en: 'Full resolution on the GPU', de: 'Volle Auflösung auf der GPU' },
     text: {
       en: 'The headset picture rendered with Vulkan at full resolution and handed straight to the hardware encoder, at a steady 72 Hz.',
@@ -337,8 +335,7 @@ const timeline: TimelineEntry[] = [
   {
     id: 'qlink-sound',
     status: 'planned',
-    date: '2026-10',
-    when: { en: 'Next', de: 'Als Nächstes' },
+    when: { en: 'TBA', de: 'TBA' },
     title: { en: 'QLink: sound design', de: 'QLink: Sound-Design' },
     text: {
       en: 'The world gets its sound: ambience, weather from light rain to thunder, water and waves, footsteps and interface sounds. Help is welcome here — and with 3D models and textures for the world.',
@@ -1481,6 +1478,24 @@ const timeline: TimelineEntry[] = [
     layout: 'gallery',
     media: [{ src: '/timeline/qlink-a-new-river-fluid-system-for-the.webp', alt: { en: "View downstream from a wooden bridge over the Market river, with stones in the water and reeds along the banks", de: "Blick von einer Holzbrücke flussabwärts über den Market-Fluss, mit Steinen im Wasser und Schilf an den Ufern" } }, { src: '/timeline/qlink-a-new-river-fluid-system-for-the-2.webp', alt: { en: "A narrow shallow stream runs through tall grass and reeds towards timber-framed village buildings", de: "Ein schmaler flacher Bach führt durch hohes Gras und Schilf zu Fachwerkgebäuden im Dorf" } }, { src: '/timeline/qlink-a-new-river-fluid-system-for-the-3.webp', alt: { en: "Trees reflected in a pond with lily pads near a shallow gravel shoreline", de: "Bäume spiegeln sich in einem Teich mit Seerosenblättern nahe einem flachen Kiesufer" } }],
     tags: ['simulation', 'fluid', 'rust'],
+    project: 'QLink-preview',
+  },
+  {
+    id: 'qlink-shared-world-vision',
+    status: 'done',
+    date: '2026-12-09',
+    title: { en: 'QLink: updated vision for a shared persistent world', de: 'QLink: aktualisierte Vision einer gemeinsamen persistenten Welt' },
+    text: {
+      en: 'The updated vision describes one identity and lasting consequences across exploration, social life, building, trade and cooperative work. An adventurers’ guild is a proposed first connected experience. This is a direction for development, not a completed world; release and beta are TBA.',
+      de: 'Die aktualisierte Vision beschreibt eine Identität und bleibende Folgen über Erkunden, soziales Leben, Bauen, Handel und gemeinsame Aufgaben hinweg. Eine Abenteurergilde ist als erster zusammenhängender Bereich vorgeschlagen. Das ist die Entwicklungsrichtung, keine fertige Welt; Release und Beta sind TBA.',
+    },
+    body: {
+      en: 'The aim is a shared world that people can inhabit and shape. Settlements and their surrounding landscape would connect homes, shops, workshops and routes through ordinary travel. Objects, relationships and repairs should matter beyond a single activity. World size, supported player counts and many of the rules remain open.\n\nThe guild would bring players and NPCs to the same meeting place: find companions, form parties, accept delivery or rescue contracts and earn reputation and ranks. Contracts would use actual goods and funded rewards. The proposed first proof is a delivery whose stock changes, ownership and reward are settled once and survive a restart and reconnect. These mechanics are requested vision and candidate design, not validated features.\n\nThe proposed path starts with one connected local settlement and route, then a shared slice, compatible neighbouring regions and more activities and creator tools. This sequence is provisional and has no committed dates. Current demonstrations remain separate development scenes; they do not establish a continuous persistent online world.\n\nThe earlier roadmap dates are withdrawn. Public release and beta are TBA, and the remaining technical milestones have no delivery dates.',
+      de: 'Das Ziel ist eine gemeinsame Welt, in der Menschen leben und die sie mitgestalten können. Siedlungen und ihre Umgebung sollen Wohnhäuser, Läden, Werkstätten und Wege durch gewöhnliche Reisen verbinden. Gegenstände, Beziehungen und Reparaturen sollen über eine einzelne Aktivität hinaus Bedeutung haben. Weltgröße, unterstützte Spielerzahlen und viele Regeln sind noch offen.\n\nDie Gilde soll Spieler und NPCs an denselben Treffpunkt bringen: Begleiter finden, Gruppen bilden, Liefer- oder Rettungsaufträge annehmen sowie Ansehen und Ränge erwerben. Aufträge sollen tatsächliche Güter und finanzierte Belohnungen nutzen. Der vorgeschlagene erste Nachweis ist eine Lieferung, deren Bestandsänderungen, Eigentum und Belohnung genau einmal verbucht werden und Neustart und Neuverbindung überstehen. Diese Mechaniken sind gewünschte Vision und vorläufiges Konzept, noch keine nachgewiesenen Funktionen.\n\nDer vorgeschlagene Weg beginnt mit einer lokal zusammenhängenden Siedlung und Route. Danach folgen ein gemeinsam spielbarer Ausschnitt, passende Nachbarregionen sowie weitere Aktivitäten und Werkzeuge für eigene Inhalte. Diese Reihenfolge ist vorläufig und hat keine zugesagten Termine. Die aktuellen Vorführungen bleiben getrennte Entwicklungsszenen; sie belegen noch keine zusammenhängende persistente Online-Welt.\n\nDie bisherigen Roadmap-Termine sind aufgehoben. Öffentlicher Release und Beta sind TBA, die übrigen technischen Meilensteine haben noch keine Liefertermine.',
+    },
+    layout: 'text',
+    links: [{ label: { en: 'World vision', de: 'Weltvision' }, href: 'https://arn-c0de.de/qlink/#vision' }],
+    tags: ['qlink', 'vision', 'sandbox', 'persistent-world'],
     project: 'QLink-preview',
   },
 ]
