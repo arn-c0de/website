@@ -78,6 +78,23 @@ function Content() {
   const newest = videos[0]
   const newestVideo = newest?.media?.find((m): m is TimelineYouTube => 'youtube' in m)
 
+  const highlights = [
+    { id: 'qlink-a-new-river-fluid-system-for-the', imageIndex: 0 },
+    { id: 'qlink-buildings-break-apart-in-explosions', imageIndex: 1 },
+    { id: 'qlink-infirmary-medical-care', imageIndex: 0 },
+  ].flatMap(({ id, imageIndex }) => {
+    const entry = entries.find((e) => e.id === id)
+    return entry ? [{ entry, imageIndex }] : []
+  })
+  const systemTests = [
+    'brief-e0fe61fcf0b04af3bbc227500443ccd4',
+    'brief-6e7e1060a4a24cd3a220fde0680b7f67',
+    'qlink-rain-puddle-reflections',
+  ].flatMap((id) => {
+    const entry = entries.find((e) => e.id === id)
+    return entry ? [entry] : []
+  })
+
   const when = (e: TimelineEntry) => (e.when ? pick(e.when, locale) : e.date ? formatTimelineDate(e.date, locale) : '')
 
   return (
@@ -125,6 +142,53 @@ function Content() {
           </a>
           <CopyPageLink />
         </div>
+
+        {highlights.length > 0 && (
+          <section className="qlp__section" aria-labelledby="development-title">
+            <h2 className="pp-label" id="development-title">{t('Recent development')}</h2>
+            <p className="qlp__help-text">{t('Early tests of water, building destruction and patient care. Each post describes what the current preview shows.')}</p>
+            <div className="qlp__highlights">
+              {highlights.map(({ entry, imageIndex }) => {
+                const image = entry.media?.[imageIndex]
+                return (
+                  <article className="qlp__feature qlp__highlight" key={entry.id}>
+                    {image && 'src' in image && (
+                      <a className="qlp__highlight-image" href={href(entryPath(entry.id))}>
+                        <SmoothImg src={image.src} sizes="(max-width: 860px) 100vw, 60vw" alt={pick(image.alt, locale)} />
+                      </a>
+                    )}
+                    <div className="qlp__feature-text">
+                      <p className="post__meta">{when(entry)}</p>
+                      <h3 className="qlp__feature-title">
+                        <a href={href(entryPath(entry.id))}>{pick(entry.title, locale)}</a>
+                      </h3>
+                      <p className="qlp__feature-lede">{pick(entry.text, locale)}</p>
+                      <a className="tl-link" href={href(entryPath(entry.id))}>{t('Read post')}</a>
+                      {entry.id === 'qlink-infirmary-medical-care' && (
+                        <a className="tl-link" href={href(MEDICAL_PATH)}>{MEDICAL_TITLE}</a>
+                      )}
+                    </div>
+                  </article>
+                )
+              })}
+            </div>
+            {systemTests.length > 0 && (
+              <div className="qlp__col">
+                <h3 className="qlp__col-title">{t('Smoke, rain and reflections')}</h3>
+                <ol className="qlp__list">
+                  {systemTests.map((entry) => (
+                    <li key={entry.id}>
+                      <a className="qlp__row" href={href(entryPath(entry.id))}>
+                        <span className="qlp__when">{when(entry)}</span>
+                        <span className="qlp__name">{pick(entry.title, locale)}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            )}
+          </section>
+        )}
 
         {newest && newestVideo && (
           <section className="qlp__section">

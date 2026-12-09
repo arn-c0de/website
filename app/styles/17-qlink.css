@@ -48,6 +48,44 @@
   color: var(--text-muted);
 }
 
+.qlp__highlights {
+  display: grid;
+  gap: 32px;
+  margin: 24px 0 32px;
+}
+
+.qlp__highlight {
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--border);
+}
+
+.qlp__highlight-image {
+  display: block;
+  overflow: hidden;
+  border-radius: 12px;
+  aspect-ratio: 16 / 10;
+}
+
+.qlp__highlight-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.qlp__highlight .qlp__feature-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.qlp__highlight .qlp__feature-title a:hover {
+  color: var(--accent);
+}
+
+.qlp__highlight .qlp__feature-lede {
+  font-size: 16px;
+}
+
 .qlp__road {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
