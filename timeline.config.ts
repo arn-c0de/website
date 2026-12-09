@@ -1450,6 +1450,18 @@ const timeline: TimelineEntry[] = [
     tags: ['qlink', 'gamedev', 'simulation'],
     project: 'QLink-preview',
   },
+  // From the social manager: 2026-12-08-brief-06beda1a70434378baee86d4e590caeb.md
+  {
+    id: 'qlink-a-new-river-fluid-system-for-the',
+    status: 'done',
+    date: '2026-12-09T10:53',
+    title: { en: 'QLink: a new river fluid system for the Market map', de: 'QLink: neues Fluss-Fluidsystem für die Market-Map' },
+    text: { en: 'The river in QLink\'s Market map has a new fluid system, simulated on a stretch by the bridge. The water follows the current, flows around stones and bounces off them.', de: 'Der Fluss in der Market-Map von QLink hat ein neues Fluidsystem, simuliert auf einem Abschnitt an der Brücke. Das Wasser folgt der Strömung, weicht Steinen aus und prallt an ihnen ab.' },
+    layout: 'gallery',
+    media: [{ src: '/timeline/qlink-a-new-river-fluid-system-for-the.webp', alt: { en: 'QLink Market map: cobbled square with market stalls, timber-framed houses and trees', de: 'Market-Map von QLink: gepflasterter Platz mit Marktständen, Fachwerkhäusern und Bäumen' } }, { src: '/timeline/qlink-a-new-river-fluid-system-for-the-2.webp', alt: { en: 'QLink Market map: cobbled square with market stalls, timber-framed houses and trees', de: 'Market-Map von QLink: gepflasterter Platz mit Marktständen, Fachwerkhäusern und Bäumen' } }, { src: '/timeline/qlink-a-new-river-fluid-system-for-the-3.webp', alt: { en: 'QLink Market map: cobbled square with market stalls, timber-framed houses and trees', de: 'Market-Map von QLink: gepflasterter Platz mit Marktständen, Fachwerkhäusern und Bäumen' } }],
+    tags: ['simulation', 'fluid', 'rust'],
+    project: 'QLink-preview',
+  },
 ]
 
 export default timeline
