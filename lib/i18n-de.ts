@@ -19,6 +19,26 @@ export const LONG: Record<string, { en: string; de: string }> = {
     en: 'A Rust sandbox engine for Linux. In the new Hospital scene, you examine injured patients, attach monitors and treat wounds and fractures. The long-term goal is a shared online open world where people, vehicles, weather and medical care interact. Experimental wired PCVR streams from Linux over USB to the stock Quest Link receiver on Quest 3.',
     de: 'Eine Sandbox-Engine in Rust für Linux. In der neuen Krankenstation untersuchst du Verletzte, schließt Monitore an und versorgst Wunden und Brüche. Langfristig sollen Menschen, Fahrzeuge, Wetter und medizinische Versorgung in einer gemeinsamen, online spielbaren offenen Welt zusammenwirken. Der experimentelle PCVR-Modus überträgt das Bild vom Linux-PC per USB an den serienmäßigen Quest-Link-Empfänger der Quest 3.',
   },
+  QLINK_DESKTOP_SCENES: {
+    en: 'The current PC previews are separate scenes. In the Arena, NPCs fight with swords, shields and bows. Biomes connects meadows, woodland and water by trails, with footprints in wet ground. No Man’s Land puts two NPC teams in trenches and around capture points. The Market scene is used for river, weather and building-damage tests.',
+    de: 'Die aktuellen PC-Vorschauen sind getrennte Szenen. In der Arena kämpfen NPCs mit Schwertern, Schilden und Bögen. In Biomes verbinden Pfade Wiesen, Wälder und Gewässer; Schritte hinterlassen Abdrücke im nassen Boden. In No Man’s Land kämpfen zwei NPC-Teams in Schützengräben und um Kontrollpunkte. Die Market-Szene dient für Tests zu Flusswasser, Wetter und Gebäudeschäden.',
+  },
+  QLINK_PATIENT_CARE: {
+    en: 'Wounds and fractures affect bleeding, circulation, breathing and consciousness. In the Hospital, you can examine patients, attach individual monitor sensors, apply dressings or splints, and give fluids or medication. Cases can be restarted, and the care review shows the outcome, blood loss and treatment timeline.',
+    de: 'Wunden und Brüche beeinflussen Blutverlust, Kreislauf, Atmung und Bewusstsein. Im Hospital kannst du Patienten untersuchen, einzelne Monitorsensoren anschließen, Verbände oder Schienen anlegen und Flüssigkeit oder Medikamente geben. Fälle lassen sich neu starten; die Auswertung zeigt Ergebnis, Blutverlust und den zeitlichen Ablauf der Versorgung.',
+  },
+  QLINK_SANDBOX_WORK: {
+    en: 'Recent development adds tree felling, a house-building kit, herb gathering and cuttable fabric. Work on the Hospital adds clinical stations, lighting and care controls. These are additions to an early engine under development; they do not establish a finished connected gameplay loop.',
+    de: 'Zu den jüngsten Erweiterungen gehören Bäumefällen, ein Hausbau-Set, Kräutersammeln und zerschneidbarer Stoff. Im Hospital kamen klinische Stationen, Beleuchtung und Bedienelemente für die Versorgung hinzu. Das sind Ergänzungen einer frühen Engine in Entwicklung; ein fertiger zusammenhängender Spielablauf ist damit noch nicht belegt.',
+  },
+  QLINK_VR_STATUS: {
+    en: 'The wired Linux experiment has displayed a PC-rendered scene on one Quest 3 with one Linux PC and an RTX 3080. That result does not validate every desktop feature in VR. Current headset rendering, wider hardware support and live multiplayer still need validation. Support for standard VR games through OpenXR is planned.',
+    de: 'Das kabelgebundene Linux-Experiment hat eine am PC gerenderte Szene auf einer Quest 3 mit einem Linux-PC und einer RTX 3080 angezeigt. Dieses Ergebnis bestätigt noch nicht jede Desktop-Funktion in VR. Die aktuelle Headset-Darstellung, weitere Hardware und Live-Multiplayer müssen noch geprüft werden. Unterstützung für gewöhnliche VR-Spiele über OpenXR ist geplant.',
+  },
+  QLINK_TEST_ACCESS: {
+    en: 'The public preview contains documentation, screenshots and videos. There is no public engine source or downloadable build. Future testers can register interest; builds are intended to be offered by invitation, and registration does not guarantee access. Public release and beta dates remain TBA.',
+    de: 'Die öffentliche Vorschau enthält Dokumentation, Screenshots und Videos. Engine-Quellcode und Builds stehen nicht öffentlich zum Download bereit. Künftige Tester können ihr Interesse anmelden; Builds sollen auf Einladung angeboten werden, eine Anmeldung garantiert keinen Zugang. Termine für öffentlichen Release und Beta sind weiterhin offen.',
+  },
   QLINK_VISION_WORLD: {
     en: 'The long-term vision is a shared persistent world with one identity across exploration, social life, building, trade and cooperative work. Settlements and their surrounding landscape would connect homes, shops, workshops and routes through ordinary travel. Objects, relationships and changes to places should have lasting consequences.',
     de: 'Die langfristige Vision ist eine gemeinsame persistente Welt mit einer Identität über Erkunden, soziales Leben, Bauen, Handel und gemeinsame Aufgaben hinweg. Siedlungen und ihre Umgebung sollen Wohnhäuser, Läden, Werkstätten und Wege durch gewöhnliche Reisen verbinden. Gegenstände, Beziehungen und Veränderungen an Orten sollen bleibende Folgen haben.',
@@ -431,6 +451,15 @@ export const DE: Record<string, string> = {
   Roadmap: 'Roadmap',
   'All videos': 'Alle Videos',
   'The whole timeline': 'Der ganze Zeitstrahl',
+  'QLink today': 'QLink heute',
+  'Development snapshot: 10 December 2026': 'Entwicklungsstand: 10. Dezember 2026',
+  'Desktop scenes': 'Desktop-Szenen',
+  'Explore the scenes': 'Szenen ansehen',
+  'Patient care': 'Patientenversorgung',
+  'Recent sandbox work': 'Neue Sandbox-Arbeiten',
+  'Experimental Linux PCVR': 'Experimentelles Linux-PCVR',
+  'Trying QLink': 'QLink ausprobieren',
+  'Register interest in testing': 'Interesse am Testen anmelden',
   'Recent development': 'Aktuelle Entwicklung',
   'World vision': 'Weltvision',
   'Adventurers’ guild': 'Abenteurergilde',
