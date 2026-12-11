@@ -1498,6 +1498,18 @@ const timeline: TimelineEntry[] = [
     tags: ['qlink', 'vision', 'sandbox', 'persistent-world'],
     project: 'QLink-preview',
   },
+  // From the social manager: 2026-12-10-qlink-devlog-trees-herbs.md
+  {
+    id: 'qlink-devlog-trees-herbs',
+    status: 'done',
+    date: '2026-12-09',
+    title: { en: 'QLink: felling trees, a housewright\'s kit and herb foraging', de: 'QLink: Bäume fällen, Zimmermanns-Set und Kräuter sammeln' },
+    text: { en: 'QLink has gained tree felling, a housewright\'s kit and herb foraging. The engine is still in very early development.', de: 'In QLink kann man jetzt Bäume fällen und Kräuter sammeln, dazu kommt ein Werkzeugsatz für den Hausbau. Die Engine ist noch in einer sehr frühen Entwicklungsphase.' },
+    layout: 'gallery',
+    media: [{ src: '/timeline/qlink-devlog-trees-herbs.webp', alt: { en: 'QLink renders: a felled log beside a fresh tree stump on a leaf-covered forest floor; a character in a green tunic swinging an axe at a large tree trunk; rows of flowering herbs in tilled soil at the edge of a wood.', de: 'QLink renders: a felled log beside a fresh tree stump on a leaf-covered forest floor; a character in a green tunic swinging an axe at a large tree trunk; rows of flowering herbs in tilled soil at the edge of a wood.' } }, { src: '/timeline/qlink-devlog-trees-herbs-2.webp', alt: { en: 'QLink renders: a felled log beside a fresh tree stump on a leaf-covered forest floor; a character in a green tunic swinging an axe at a large tree trunk; rows of flowering herbs in tilled soil at the edge of a wood.', de: 'QLink renders: a felled log beside a fresh tree stump on a leaf-covered forest floor; a character in a green tunic swinging an axe at a large tree trunk; rows of flowering herbs in tilled soil at the edge of a wood.' } }, { src: '/timeline/qlink-devlog-trees-herbs-3.webp', alt: { en: 'QLink renders: a felled log beside a fresh tree stump on a leaf-covered forest floor; a character in a green tunic swinging an axe at a large tree trunk; rows of flowering herbs in tilled soil at the edge of a wood.', de: 'QLink renders: a felled log beside a fresh tree stump on a leaf-covered forest floor; a character in a green tunic swinging an axe at a large tree trunk; rows of flowering herbs in tilled soil at the edge of a wood.' } }],
+    tags: ['qlink', 'gamedev'],
+    project: 'QLink-preview',
+  },
 ]
 
 export default timeline
