@@ -343,6 +343,15 @@ export const LONG: Record<string, { en: string; de: string }> = {
 }
 
 export const DE: Record<string, string> = {
+  "Status": "Status",
+  "Early version": "Frühe Version",
+  "Written in": "Geschrieben in",
+  "Platform": "Plattform",
+  "Experimental PCVR, Quest 3": "Experimentelles PCVR, Quest 3",
+  "Test builds": "Test-Builds",
+  "On request": "Auf Anfrage",
+  "Release and beta": "Release und Beta",
+  "Shared persistent world": "Gemeinsame persistente Welt",
   "2D world maps": "2D-Weltkarten",
   "Full map atlas on GitHub": "Vollständiger Kartenatlas auf GitHub",
   "Schematic editor maps. Some categories and vegetation outlines are approximate.": "Schematische Editorkarten. Einige Kategorien und Vegetationsumrisse sind Näherungen.",

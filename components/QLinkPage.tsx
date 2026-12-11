@@ -109,8 +109,6 @@ function Content() {
             <p className="pp-head__kicker">{t('Currently building')}</p>
             <h1 className="pp-head__title">QLink</h1>
             <p className="pp-head__lede">{t('QLINK_TEXT')}</p>
-            <p className="qlp__note">{t('Early version · test builds on request')}</p>
-            <p className="qlp__note">{t('Public release and beta: TBA')}</p>
           </div>
         </header>
 
@@ -145,18 +143,48 @@ function Content() {
           <CopyPageLink />
         </div>
 
+        <dl className="qlp__facts">
+          {[
+            [t('Status'), t('Early version')],
+            [t('Written in'), 'Rust'],
+            [t('Platform'), 'Linux'],
+            ['VR', t('Experimental PCVR, Quest 3')],
+            [t('Test builds'), t('On request')],
+            [t('Release and beta'), 'TBA'],
+          ].map(([term, value]) => (
+            <div key={term}>
+              <dt>{term}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <nav className="qlp__jump" aria-label={t('On this page')}>
+          {[
+            highlights.length > 0 && ['development', t('Recent development')],
+            ['current-state', t('QLink today')],
+            ['vision', t('World vision')],
+            newest && newestVideo && ['latest-video', t('Latest video')],
+            ['roadmap', t('Roadmap')],
+            ['world-maps', t('2D world maps')],
+            ['contribute', t('Contribute assets')],
+          ].map((item) => item && (
+            <a key={item[0]} href={`#${item[0]}`}>{item[1]}</a>
+          ))}
+        </nav>
+
         {highlights.length > 0 && (
-          <section className="qlp__section" aria-labelledby="development-title">
+          <section className="qlp__section" id="development" aria-labelledby="development-title">
             <h2 className="pp-label" id="development-title">{t('Recent development')}</h2>
             <p className="qlp__help-text">{t('Early tests of water, building destruction and patient care. Each post describes what the current preview shows.')}</p>
             <div className="qlp__highlights">
               {highlights.map(({ entry, imageIndex }) => {
                 const image = entry.media?.[imageIndex]
                 return (
-                  <article className="qlp__feature qlp__highlight" key={entry.id}>
+                  <article className="qlp__highlight" key={entry.id}>
                     {image && 'src' in image && (
                       <a className="qlp__highlight-image" href={href(entryPath(entry.id))}>
-                        <SmoothImg src={image.src} sizes="(max-width: 860px) 100vw, 60vw" alt={pick(image.alt, locale)} />
+                        <SmoothImg src={image.src} sizes="(max-width: 860px) 100vw, 33vw" alt={pick(image.alt, locale)} />
                       </a>
                     )}
                     <div className="qlp__feature-text">
@@ -195,32 +223,51 @@ function Content() {
         <section className="qlp__section" id="current-state" aria-labelledby="current-state-title">
           <h2 className="pp-label" id="current-state-title">{t('QLink today')}</h2>
           <p className="post__meta">{t('Development snapshot: 10 December 2026')}</p>
-          <h3 className="qlp__col-title">{t('Desktop scenes')}</h3>
-          <p className="qlp__help-text">{t('QLINK_DESKTOP_SCENES')}</p>
-          <a className="tl-link" href={href(entryPath('qlink-arena-biomes-no-mans-land'))}>{t('Explore the scenes')}</a>
-          <h3 className="qlp__col-title">{t('Patient care')}</h3>
-          <p className="qlp__help-text">{t('QLINK_PATIENT_CARE')}</p>
-          <a className="tl-link" href={href(MEDICAL_PATH)}>{MEDICAL_TITLE}</a>
-          <h3 className="qlp__col-title">{t('Recent sandbox work')}</h3>
-          <p className="qlp__help-text">{t('QLINK_SANDBOX_WORK')}</p>
-          <h3 className="qlp__col-title">{t('Experimental Linux PCVR')}</h3>
-          <p className="qlp__help-text">{t('QLINK_VR_STATUS')}</p>
-          <h3 className="qlp__col-title">{t('Trying QLink')}</h3>
-          <p className="qlp__help-text">{t('QLINK_TEST_ACCESS')}</p>
-          <a className="tl-link" href="https://github.com/arn-c0de/QLink-preview/issues/new?template=tester-interest.yml" target="_blank" rel="noopener noreferrer">{t('Register interest in testing')}</a>
+          <div className="qlp__cards">
+            <div className="qlp__card">
+              <h3 className="qlp__col-title">{t('Desktop scenes')}</h3>
+              <p className="qlp__help-text">{t('QLINK_DESKTOP_SCENES')}</p>
+              <a className="tl-link" href={href(entryPath('qlink-arena-biomes-no-mans-land'))}>{t('Explore the scenes')}</a>
+            </div>
+            <div className="qlp__card">
+              <h3 className="qlp__col-title">{t('Patient care')}</h3>
+              <p className="qlp__help-text">{t('QLINK_PATIENT_CARE')}</p>
+              <a className="tl-link" href={href(MEDICAL_PATH)}>{MEDICAL_TITLE}</a>
+            </div>
+            <div className="qlp__card">
+              <h3 className="qlp__col-title">{t('Recent sandbox work')}</h3>
+              <p className="qlp__help-text">{t('QLINK_SANDBOX_WORK')}</p>
+            </div>
+            <div className="qlp__card">
+              <h3 className="qlp__col-title">{t('Experimental Linux PCVR')}</h3>
+              <p className="qlp__help-text">{t('QLINK_VR_STATUS')}</p>
+            </div>
+            <div className="qlp__card qlp__card--wide">
+              <h3 className="qlp__col-title">{t('Trying QLink')}</h3>
+              <p className="qlp__help-text">{t('QLINK_TEST_ACCESS')}</p>
+              <a className="tl-link" href="https://github.com/arn-c0de/QLink-preview/issues/new?template=tester-interest.yml" target="_blank" rel="noopener noreferrer">{t('Register interest in testing')}</a>
+            </div>
+          </div>
         </section>
 
         <section className="qlp__section" id="vision" aria-labelledby="vision-title">
           <h2 className="pp-label" id="vision-title">{t('World vision')}</h2>
-          <p className="qlp__help-text">{t('QLINK_VISION_WORLD')}</p>
-          <h3 className="qlp__col-title">{t('Adventurers’ guild')}</h3>
-          <p className="qlp__help-text">{t('QLINK_VISION_GUILD')}</p>
-          <p className="qlp__help-text">{t('QLINK_VISION_BOUNDARY')}</p>
+          <div className="qlp__cards">
+            <div className="qlp__card">
+              <h3 className="qlp__col-title">{t('Shared persistent world')}</h3>
+              <p className="qlp__help-text">{t('QLINK_VISION_WORLD')}</p>
+            </div>
+            <div className="qlp__card">
+              <h3 className="qlp__col-title">{t('Adventurers’ guild')}</h3>
+              <p className="qlp__help-text">{t('QLINK_VISION_GUILD')}</p>
+            </div>
+          </div>
+          <p className="qlp__help-text qlp__callout">{t('QLINK_VISION_BOUNDARY')}</p>
           <a className="tl-link" href={href(entryPath('qlink-shared-world-vision'))}>{t('Read the vision update')}</a>
         </section>
 
         {newest && newestVideo && (
-          <section className="qlp__section">
+          <section className="qlp__section" id="latest-video">
             <h2 className="pp-label">{t('Latest video')}</h2>
             <div className="qlp__feature">
               <YouTubeFigure video={newestVideo} locale={locale} slot="a" />
@@ -240,7 +287,7 @@ function Content() {
           </section>
         )}
 
-        <section className="qlp__section">
+        <section className="qlp__section" id="roadmap">
           <h2 className="pp-label">{t('Roadmap')}</h2>
           <p className="qlp__help-text">{pick(plannedNote, locale)}</p>
           <div className="qlp__road">
