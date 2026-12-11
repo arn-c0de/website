@@ -1522,6 +1522,18 @@ const timeline: TimelineEntry[] = [
     tags: ['qlink', 'gamedev', 'shoothouse', 'movement'],
     project: 'QLink-preview',
   },
+  // From the social manager: 2026-12-11-brief-38040ab442314f9bb908870d6acbbf21.md
+  {
+    id: 'qlink-reworked-military-outfits-and-new-hazmat-suits',
+    status: 'done',
+    date: '2026-12-11T19:39',
+    title: { en: 'QLink: reworked military outfits and new hazmat suits', de: 'QLink: überarbeitete Militär-Outfits und neue ABC-Anzüge' },
+    text: { en: 'QLink has reworked military outfits and a new modular hazmat suit in four colours and sizes S to XL, with respirator and hood cape. Weapon poses are fully controllable, and weapon positions, controls and gameplay have been reworked.', de: 'QLink hat überarbeitete Militär-Outfits und einen neuen modularen ABC-Anzug in vier Farben und den Größen S bis XL mit Atemschutzmaske und Haubenkragen. Die Waffenposen sind voll steuerbar; Waffenpositionen, Steuerung und Gameplay wurden überarbeitet.' },
+    layout: 'gallery',
+    media: [{ src: '/timeline/qlink-reworked-military-outfits-and-new-hazmat-suits.webp', alt: { en: 'new models', de: 'QLink-Figuren im ABC-Anzug und im Soldaten-Outfit mit Waffen in verschiedenen Posen' } }, { src: '/timeline/qlink-reworked-military-outfits-and-new-hazmat-suits-2.webp', alt: { en: 'new models', de: 'QLink-Figuren im ABC-Anzug und im Soldaten-Outfit mit Waffen in verschiedenen Posen' } }, { src: '/timeline/qlink-reworked-military-outfits-and-new-hazmat-suits-3.webp', alt: { en: 'new models', de: 'QLink-Figuren im ABC-Anzug und im Soldaten-Outfit mit Waffen in verschiedenen Posen' } }],
+    tags: ['qlink', 'gamedev', 'rust'],
+    project: 'QLink-preview',
+  },
 ]
 
 export default timeline
