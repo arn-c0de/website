@@ -42,7 +42,15 @@ export const mapImageUrl = (image: MapCapture) => `${MAP_RAW}${image.file}?v=${i
 
 /** Revalidate the public manifest, independently of the website's static deploy. */
 export async function fetchWorldMaps(signal?: AbortSignal, fetcher: typeof fetch = fetch, now = Date.now()): Promise<WorldMap[]> {
-  const response = await fetcher(`${MAP_CATALOG_API}&v=${Math.floor(now / 60000)}`, { cache: 'no-store', credentials: 'omit', headers: { Accept: 'application/vnd.github.raw+json' }, signal })
-  if (!response.ok) throw new Error(`Map gallery HTTP ${response.status}`)
-  return parseWorldMaps(await response.json())
+  const urls = [`${MAP_RAW}catalog.json?v=${Math.floor(now / 60000)}`, `${MAP_CATALOG_API}&v=${Math.floor(now / 60000)}`]
+  for (const url of urls) {
+    try {
+      const response = await fetcher(url, { cache: 'no-store', credentials: 'omit', headers: { Accept: url.startsWith(MAP_RAW) ? 'application/json' : 'application/vnd.github.raw+json' }, signal })
+      if (!response.ok) continue
+      return parseWorldMaps(await response.json())
+    } catch (error) {
+      if (signal?.aborted) throw error
+    }
+  }
+  throw new Error('Public map gallery is unavailable')
 }

@@ -10,8 +10,8 @@ runtime; a committed snapshot keeps the site working when the API is rate-limite
 ## Stack
 
 Next.js 16 with the App Router, statically exported (`output: 'export'`) to plain files. No CSS
-framework, no icon package, no analytics. Fonts are bundled from `@fontsource`, so the only
-outbound request a visitor's browser makes on its own is to `api.github.com` — a YouTube video in
+framework, no icon package, no analytics. Fonts are bundled from `@fontsource`; the
+automatic data connections are to `api.github.com` and the QLink map directory on `raw.githubusercontent.com` — a YouTube video in
 the timeline only loads after the visitor presses play.
 
 ## Changing what the site shows
@@ -413,12 +413,12 @@ of the Pages artifact.
 
 ## Privacy
 
-No cookies, no tracking, no analytics, no external fonts. The only automatic outbound request is
-to `api.github.com`; opening a project additionally fetches that repository's readme. The chosen
+No cookies, no tracking, no analytics, no external fonts. Repository data and readmes come from
+`api.github.com`; the QLink page additionally reads its public map catalog and images from `raw.githubusercontent.com`. The chosen
 theme and language are stored locally in the browser and are removed with site data.
 
 A content security policy in `lib/rootLayout.tsx` makes the browser enforce that rather than take the
-claim on trust: `connect-src` allows nothing but this origin and `api.github.com`, and `img-src`
+claim on trust: `connect-src` allows this origin, `api.github.com` and only QLink's public map directory on the GitHub content CDN; `img-src` allows
 nothing but this origin, `data:` and where GitHub serves readme images from. `media-src` is this
 origin only, and `frame-src` allows only `youtube-nocookie.com`, which the timeline embeds after a
 click on play. Two limits worth

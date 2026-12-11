@@ -41,7 +41,17 @@ test('refresh reads GitHub without credentials or a static-export cache', async 
   const fetcher: typeof fetch = async (input, init) => { url = String(input); options = init; return new Response(JSON.stringify(sample()), { status: 200 }) }
   const maps = await fetchWorldMaps(undefined, fetcher, 120000)
   assert.equal(maps.length, 1)
-  assert.equal(url, `${MAP_CATALOG_API}&v=2`)
+  assert.equal(url, `${MAP_RAW}catalog.json?v=2`)
   assert.equal(options?.cache, 'no-store')
   assert.equal(options?.credentials, 'omit')
+})
+
+test('a content CDN failure can use the API while API quotas do not affect the primary source', async () => {
+  const calls: string[] = []
+  const fetcher: typeof fetch = async input => {
+    calls.push(String(input))
+    return calls.length === 1 ? new Response('', { status: 503 }) : new Response(JSON.stringify(sample()), { status: 200 })
+  }
+  assert.equal((await fetchWorldMaps(undefined, fetcher, 120000)).length, 1)
+  assert.deepEqual(calls, [`${MAP_RAW}catalog.json?v=2`, `${MAP_CATALOG_API}&v=2`])
 })

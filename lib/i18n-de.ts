@@ -153,12 +153,12 @@ export const LONG: Record<string, { en: string; de: string }> = {
     de: 'Keine Cookies, keine Analyse, kein Tracking. Schriften und Skripte kommen von dieser Domain. Im Browser werden nur Farbschema und Sprache gespeichert. Eine Content Security Policy setzt das durch.',
   },
   PRIVACY_2_PRE: {
-    en: 'The only automatic request goes to',
-    de: 'Die einzige automatische Anfrage geht an',
+    en: 'Public repository requests go to',
+    de: 'Öffentliche Repository-Anfragen gehen an',
   },
   PRIVACY_2_POST: {
-    en: 'for the public repository list, plus a readme when you open a project. Readme images load only after you click Load images.',
-    de: 'für die öffentliche Repository-Liste, plus das Readme beim Öffnen eines Projekts. Bilder aus Readmes laden erst nach Klick auf „Bilder laden“.',
+    en: 'for the public repository list and readmes. QLink map data and images additionally load from raw.githubusercontent.com. Readme images load only after you click Load images.',
+    de: 'für die öffentliche Repository-Liste und Readmes. QLink-Kartendaten und Bilder werden zusätzlich von raw.githubusercontent.com geladen. Bilder aus Readmes laden erst nach Klick auf „Bilder laden“.',
   },
   PRIVACY_VIDEO: {
     en: 'Videos in the timeline come from this site or from YouTube. A YouTube video loads nothing until you press play; then it runs in the privacy-enhanced youtube-nocookie.com player under Google’s privacy policy.',

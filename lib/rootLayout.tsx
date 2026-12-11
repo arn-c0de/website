@@ -62,9 +62,9 @@ export const rootViewport: Viewport = {
 }
 
 /**
- * The site claims in its own footer that the only host it ever talks to is
- * api.github.com. This is that claim written as something the browser
- * enforces instead of something a visitor has to believe.
+ * The footer names GitHub's API and QLink's public map files as data sources.
+ * The browser enforces those connections, with the content CDN restricted to
+ * the public map directory rather than arbitrary remote files.
  *
  * GitHub Pages cannot send headers, so it goes in a meta tag — which means no
  * `frame-ancestors` (header-only) and no nonces, and `script-src` therefore
@@ -81,7 +81,7 @@ const SCRIPT_SRC =
 
 const CSP = [
   "default-src 'self'",
-  "connect-src 'self' https://api.github.com",
+  "connect-src 'self' https://api.github.com https://raw.githubusercontent.com/arn-c0de/QLink-preview/main/media/world-maps/",
   "img-src 'self' data: https://*.githubusercontent.com https://github.com",
   `script-src ${SCRIPT_SRC}`,
   "style-src 'self' 'unsafe-inline'",
