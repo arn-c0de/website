@@ -1510,6 +1510,18 @@ const timeline: TimelineEntry[] = [
     tags: ['qlink', 'gamedev'],
     project: 'QLink-preview',
   },
+  // From the social manager: 2026-12-11-brief-adf006aa8421412bab02cec613e2deb0.md
+  {
+    id: 'qlink-bodycam-shoothouse-run-with-new-movement-mechanics',
+    status: 'done',
+    date: '2026-12-11T18:17',
+    title: { en: 'QLink: bodycam shoothouse run with new movement mechanics', de: 'QLink: Bodycam-Lauf durchs Shoothouse mit neuen Bewegungsmechaniken' },
+    text: { en: 'A new Short shows a full shoothouse run in bodycam mode, with new movement mechanics and reworked weapons. This is an early version with known bugs, for example the arm can ride up when standing too close to a wall. Bodycam mode can be switched off completely.', de: 'Ein neues Short zeigt einen kompletten Lauf durchs Shoothouse im Bodycam-Modus, mit neuen Bewegungsmechaniken und überarbeiteten Waffen. Es ist eine frühe Version mit bekannten Fehlern, zum Beispiel kann der Arm zu nah an einer Wand nach oben rutschen. Der Bodycam-Modus lässt sich komplett abschalten.' },
+    layout: 'gallery',
+    media: [{ src: '/timeline/qlink-bodycam-shoothouse-run-with-new-movement-mechanics.webp', alt: { en: 'QLink engine renders in first person: a pistol aimed at a wooden barricade in a lit waiting room with blue chairs and a vending machine, a pistol aimed through tall storage racks in a dim warehouse, and a rifle held in a dim bedroom with barred windows', de: 'Ego-Ansicht in der QLink-Engine: Eine Pistole feuert in einem dunklen Shoothouse-Raum mit hohen Lagerregalen und vergitterten Fenstern' } }, { src: '/timeline/qlink-bodycam-shoothouse-run-with-new-movement-mechanics-2.webp', alt: { en: 'QLink engine renders in first person: a pistol aimed at a wooden barricade in a lit waiting room with blue chairs and a vending machine, a pistol aimed through tall storage racks in a dim warehouse, and a rifle held in a dim bedroom with barred windows', de: 'Ego-Ansicht in der QLink-Engine: Eine Pistole feuert in einem dunklen Shoothouse-Raum mit hohen Lagerregalen und vergitterten Fenstern' } }, { src: '/timeline/qlink-bodycam-shoothouse-run-with-new-movement-mechanics-3.webp', alt: { en: 'QLink engine renders in first person: a pistol aimed at a wooden barricade in a lit waiting room with blue chairs and a vending machine, a pistol aimed through tall storage racks in a dim warehouse, and a rifle held in a dim bedroom with barred windows', de: 'Ego-Ansicht in der QLink-Engine: Eine Pistole feuert in einem dunklen Shoothouse-Raum mit hohen Lagerregalen und vergitterten Fenstern' } }],
+    tags: ['qlink', 'gamedev', 'shoothouse', 'movement'],
+    project: 'QLink-preview',
+  },
 ]
 
 export default timeline
