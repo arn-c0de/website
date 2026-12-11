@@ -202,14 +202,17 @@ a.qlp__row:hover .qlp__name {
 }
 
 /* GitHub-sourced map atlas: independent of the static site's deployment. */
+.qwm__fold > summary { cursor: pointer; }
+.qwm__fold > summary h2 { display: inline; margin: 0; }
+.qwm__fold[open] > summary { margin-bottom: 16px; }
 .qwm__search { display: grid; gap: 8px; max-width: 32rem; margin-top: 24px; font-size: 14px; }
 .qwm__search input { width: 100%; min-width: 0; padding: 10px 12px; color: var(--text); background: var(--bg-inset); border: 1px solid var(--border); border-radius: 8px; font: inherit; }
-.qwm__worlds { display: grid; gap: 32px; margin-top: 24px; }
-.qwm__world { min-width: 0; padding: 20px; border: 1px solid var(--border); border-radius: 12px; }
-.qwm__world h3 { margin: 0; font-size: 19px; }
-.qwm__images { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+.qwm__worlds { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px; margin-top: 16px; }
+.qwm__world { min-width: 0; padding: 12px; border: 1px solid var(--border); border-radius: 12px; }
+.qwm__world h3 { margin: 0; font-size: 15px; }
+.qwm__world p { font-size: 13px; }
+.qwm__images { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
 .qwm__images figure { margin: 0; min-width: 0; }
 .qwm__images a { display: block; border-radius: 8px; overflow: hidden; }
 .qwm__images img { display: block; width: 100%; height: auto; object-fit: contain; }
-.qwm__images figcaption { margin-top: 8px; color: var(--text-muted); font-size: 12px; line-height: 1.6; overflow-wrap: anywhere; }
-@media (max-width: 650px) { .qwm__images { grid-template-columns: 1fr; } .qwm__world { padding: 14px; } }
+.qwm__images figcaption { margin-top: 6px; color: var(--text-muted); font-size: 11px; line-height: 1.5; overflow-wrap: anywhere; }

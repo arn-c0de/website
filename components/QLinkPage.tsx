@@ -192,8 +192,6 @@ function Content() {
           </section>
         )}
 
-        <QLinkWorldMaps />
-
         <section className="qlp__section" id="current-state" aria-labelledby="current-state-title">
           <h2 className="pp-label" id="current-state-title">{t('QLink today')}</h2>
           <p className="post__meta">{t('Development snapshot: 10 December 2026')}</p>
@@ -285,6 +283,8 @@ function Content() {
             </div>
           </section>
         )}
+
+        <QLinkWorldMaps />
 
         <ContributeAssets home={home} projects={projects} />
       </article>

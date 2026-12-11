@@ -39,38 +39,40 @@ export default function QLinkWorldMaps() {
   const date = (capture: MapCapture) => new Date(capture.rendered).toLocaleString(locale === 'de' ? 'de-DE' : 'en-GB', { dateStyle: 'medium', timeStyle: 'medium', timeZone: 'UTC' }) + ' UTC'
   return (
     <section className="qlp__section qwm" id="world-maps" aria-labelledby="world-maps-title">
-      <h2 className="pp-label" id="world-maps-title">{t('2D world maps')}</h2>
-      <p className="qlp__help-text">{t('QLINK_WORLD_MAPS')}</p>
-      <a className="tl-link" href={MAP_GALLERY} target="_blank" rel="noopener noreferrer">{t('Full map atlas on GitHub')}</a>
-      <p className="qlp__note">{t('Schematic editor maps. Some categories and vegetation outlines are approximate.')}</p>
-      {loading && <p role="status">{t('Loading maps from GitHub…')}</p>}
-      {failed && <p role="status">{t('The map gallery could not be refreshed. Previously loaded maps remain visible.')}</p>}
-      {maps.length > 0 && <>
-        <label className="qwm__search">{t('Find a world')}
-          <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder={t('World name, category or description')} />
-        </label>
-        <p className="qlp__note" aria-live="polite">{t('{shown} of {total} maps', { shown: shown.length, total: maps.length })}</p>
-        <div className="qwm__worlds">
-          {shown.map((map) => <article className="qwm__world" key={map.slug}>
-            <h3>{map.name}</h3>
-            <p className="qlp__note">{map.category}</p>
-            <p className="qlp__help-text" lang="en">{map.summary}</p>
-            <div className="qwm__images">
-              {(['overview', 'detail'] as const).map((kind) => {
-                const image = map[kind]
-                const label = kind === 'overview' ? t('Simple overview') : t('Detailed view')
-                const src = mapImageUrl(image)
-                return <figure key={kind}>
-                  <a href={src} target="_blank" rel="noopener noreferrer" aria-label={t('Open {name}: {view}', { name: map.name, view: label })}>
-                    <SmoothImg src={src} sizes="(min-width: 800px) 45vw, 95vw" width={image.width} height={image.height} alt={t('{name}: {view}', { name: map.name, view: label })} />
-                  </a>
-                  <figcaption><strong>{label}</strong><br />{t('Rendered:')} <time dateTime={image.rendered}>{date(image)}</time></figcaption>
-                </figure>
-              })}
-            </div>
-          </article>)}
-        </div>
-      </>}
+      <details className="qwm__fold">
+        <summary><h2 className="pp-label" id="world-maps-title">{t('2D world maps')}</h2></summary>
+        <p className="qlp__help-text">{t('QLINK_WORLD_MAPS')}</p>
+        <a className="tl-link" href={MAP_GALLERY} target="_blank" rel="noopener noreferrer">{t('Full map atlas on GitHub')}</a>
+        <p className="qlp__note">{t('Schematic editor maps. Some categories and vegetation outlines are approximate.')}</p>
+        {loading && <p role="status">{t('Loading maps from GitHub…')}</p>}
+        {failed && <p role="status">{t('The map gallery could not be refreshed. Previously loaded maps remain visible.')}</p>}
+        {maps.length > 0 && <>
+          <label className="qwm__search">{t('Find a world')}
+            <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder={t('World name, category or description')} />
+          </label>
+          <p className="qlp__note" aria-live="polite">{t('{shown} of {total} maps', { shown: shown.length, total: maps.length })}</p>
+          <div className="qwm__worlds">
+            {shown.map((map) => <article className="qwm__world" key={map.slug}>
+              <h3>{map.name}</h3>
+              <p className="qlp__note">{map.category}</p>
+              <p className="qlp__help-text" lang="en">{map.summary}</p>
+              <div className="qwm__images">
+                {(['overview', 'detail'] as const).map((kind) => {
+                  const image = map[kind]
+                  const label = kind === 'overview' ? t('Simple overview') : t('Detailed view')
+                  const src = mapImageUrl(image)
+                  return <figure key={kind}>
+                    <a href={src} target="_blank" rel="noopener noreferrer" aria-label={t('Open {name}: {view}', { name: map.name, view: label })}>
+                      <SmoothImg src={src} sizes="(min-width: 800px) 22vw, 48vw" width={image.width} height={image.height} alt={t('{name}: {view}', { name: map.name, view: label })} />
+                    </a>
+                    <figcaption><strong>{label}</strong><br />{t('Rendered:')} <time dateTime={image.rendered}>{date(image)}</time></figcaption>
+                  </figure>
+                })}
+              </div>
+            </article>)}
+          </div>
+        </>}
+      </details>
     </section>
   )
 }
