@@ -19,6 +19,7 @@ export function responsive(
   sizes: string,
   variants: ImageVariants = variantData as ImageVariants,
 ): { src: string; srcSet?: string; sizes?: string } {
+  if (/^https?:\/\//.test(src)) return { src }
   const known = variants[src]
   if (!known || known.v.length === 0) return { src: asset(src) }
   const srcSet = [...known.v.map((w) => `${asset(variantPath(src, w))} ${w}w`), `${asset(src)} ${known.w}w`].join(', ')

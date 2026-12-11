@@ -105,3 +105,10 @@ visible under Actions without running anything.
 - Timeline ids are lowercase with dashes and never change, because they are URLs (`/timeline/<id>/`).
 - Pictures go in `public/timeline/`, as WebP around 1200 px wide.
 - Commits are authored as `arn-c0de <arn-c0de@protonmail.com>`.
+
+
+## QLink world maps
+
+The QLink page reads the public `QLink-preview/main/media/world-maps/catalog.json` through the existing allowed GitHub API origin in the browser (raw-file media type). The engine's `tools/dev/world-maps.py` generates that manifest and its overview/detail images. No map list is maintained here. A page refresh, returning to the tab, or five minutes in a visible tab revalidates the manifest; image URLs include their content hash. Original UTC render times come from the capture records, not website build time. Published lossless WebP copies are preferred; PNG remains supported for older records. A failed refresh retains the last loaded gallery and offers the source atlas link.
+
+Regenerate and publish the preview repository in the engine checkout to refresh the site gallery. Website code lives in `components/QLinkWorldMaps.tsx` and `lib/qlinkWorldMaps.ts`; schema/freshness checks are in `test/qlink-world-maps.test.ts`. Both languages share the same source records. Names and source descriptions retain the engine catalog's English wording.

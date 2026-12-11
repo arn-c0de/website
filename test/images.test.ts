@@ -24,3 +24,9 @@ test('a picture without copies is served as it is', () => {
   assert.deepEqual(responsive('/timeline/unknown.webp', '100vw', variants), { src: '/timeline/unknown.webp' })
   assert.deepEqual(responsive('/timeline/small.webp', '100vw', variants), { src: '/timeline/small.webp' })
 })
+
+
+test('remote capture URLs keep their origin and content version', () => {
+  const src = 'https://raw.githubusercontent.com/arn-c0de/QLink-preview/main/media/world-maps/hospital.webp?v=abc'
+  assert.deepEqual(responsive(src, '50vw'), { src })
+})

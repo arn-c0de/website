@@ -41,6 +41,7 @@ import { YouTubeFigure } from './TimelinePane'
 
 const loadRequest = () => import('./RequestModal')
 const RequestModal = dynamic(loadRequest)
+const QLinkWorldMaps = dynamic(() => import('./QLinkWorldMaps'))
 
 /** The repository the QLink entries and the project page belong to. */
 export const QLINK_REPO = 'QLink-preview'
@@ -190,6 +191,8 @@ function Content() {
             )}
           </section>
         )}
+
+        <QLinkWorldMaps />
 
         <section className="qlp__section" id="current-state" aria-labelledby="current-state-title">
           <h2 className="pp-label" id="current-state-title">{t('QLink today')}</h2>

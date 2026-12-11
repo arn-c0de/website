@@ -7,6 +7,7 @@
  * re-wording of the English silently drop the translation.
  */
 export const LONG: Record<string, { en: string; de: string }> = {
+  QLINK_WORLD_MAPS: { en: "World overviews and detail maps with their original render times. The gallery reads published maps directly from GitHub and refreshes on return and every five minutes. New worlds appear automatically after publication.", de: "Übersichten und Detailkarten mit dem ursprünglichen Renderzeitpunkt. Die Galerie lädt veröffentlichte Karten direkt aus GitHub und aktualisiert sich beim Zurückkehren sowie alle fünf Minuten. Neue Karten erscheinen nach ihrer Veröffentlichung automatisch." },
   TIMELINE_LEDE: {
     en: 'What is planned, what I am working on and what is done.',
     de: 'Was geplant ist, woran ich arbeite und was fertig ist.',
@@ -342,6 +343,19 @@ export const LONG: Record<string, { en: string; de: string }> = {
 }
 
 export const DE: Record<string, string> = {
+  "2D world maps": "2D-Weltkarten",
+  "Full map atlas on GitHub": "Vollständiger Kartenatlas auf GitHub",
+  "Schematic editor maps. Some categories and vegetation outlines are approximate.": "Schematische Editorkarten. Einige Kategorien und Vegetationsumrisse sind Näherungen.",
+  "Loading maps from GitHub…": "Karten werden aus GitHub geladen…",
+  "The map gallery could not be refreshed. Previously loaded maps remain visible.": "Die Kartengalerie konnte nicht aktualisiert werden. Bereits geladene Karten bleiben sichtbar.",
+  "Find a world": "Welt suchen",
+  "World name, category or description": "Weltname, Kategorie oder Beschreibung",
+  "{shown} of {total} maps": "{shown} von {total} Karten",
+  "Simple overview": "Einfache Übersicht",
+  "Detailed view": "Detailansicht",
+  "Open {name}: {view}": "{name} öffnen: {view}",
+  "{name}: {view}": "{name}: {view}",
+  "Rendered:": "Gerendert:",
   // Repo files on project pages
   Milestones: 'Meilensteine',
   Features: 'Funktionen',
