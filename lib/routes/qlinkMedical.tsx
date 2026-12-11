@@ -4,6 +4,7 @@ import { SITE_URL } from '@/lib/basePath'
 import type { Locale } from '@/lib/i18n'
 import { localePath, pageAlternates } from '@/lib/localeRoutes'
 import { hospitalFigure, medicalDescription } from '@/lib/qlinkMedical'
+import { medicalCaptures } from '@/lib/qlinkMedicalCaptures'
 import { MEDICAL_PATH, MEDICAL_TITLE } from '@/lib/qlinkMedicalLink'
 
 export function qlinkMedicalMetadata(locale: Locale): Metadata {
@@ -12,8 +13,8 @@ export function qlinkMedicalMetadata(locale: Locale): Metadata {
   const url = SITE_URL + localePath(MEDICAL_PATH, locale)
   const images = [{
     url: SITE_URL + '/medical/hospital.webp',
-    width: 1280,
-    height: 800,
+    width: medicalCaptures.hospital.width,
+    height: medicalCaptures.hospital.height,
     alt: hospitalFigure.alt[locale],
   }]
 

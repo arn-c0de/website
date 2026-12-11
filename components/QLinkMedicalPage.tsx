@@ -10,6 +10,7 @@ import {
   medicalSections,
   type MedicalFigure,
 } from '@/lib/qlinkMedical'
+import { medicalCaptures } from '@/lib/qlinkMedicalCaptures'
 import { MEDICAL_TITLE } from '@/lib/qlinkMedicalLink'
 import PageChrome, { CopyPageLink } from './PageChrome'
 
@@ -29,12 +30,20 @@ function Capture({ figure, eager = false }: { figure: MedicalFigure; eager?: boo
       <img
         src={asset('/medical/' + figure.image + '.webp')}
         alt={figure.alt[locale]}
-        width={figure.size?.width ?? 1280}
-        height={figure.size?.height ?? 800}
+        width={medicalCaptures[figure.image].width}
+        height={medicalCaptures[figure.image].height}
         loading={eager ? 'eager' : 'lazy'}
         decoding="async"
       />
-      <figcaption>{figure.caption[locale]}</figcaption>
+      <figcaption>
+        {figure.caption[locale]}
+        <span className="medical__rendered">
+          {locale === 'de' ? 'Gerendert: ' : 'Rendered: '}
+          <time dateTime={medicalCaptures[figure.image].renderedAt}>
+            {medicalCaptures[figure.image].renderedAt.replace('T', ' ').replace('Z', ' UTC')}
+          </time>
+        </span>
+      </figcaption>
     </figure>
   )
 }

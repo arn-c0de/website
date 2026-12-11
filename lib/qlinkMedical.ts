@@ -1,4 +1,5 @@
 import type { Locale } from './i18n'
+import type { medicalCaptures } from './qlinkMedicalCaptures'
 
 type Text = Record<Locale, string>
 
@@ -8,7 +9,7 @@ export const medicalDescription: Text = {
 }
 
 export type MedicalFigure = {
-  image: string
+  image: keyof typeof medicalCaptures
   alt: Text
   caption: Text
   size?: { width: number; height: number }
@@ -16,38 +17,39 @@ export type MedicalFigure = {
 
 export const hospitalFigure: MedicalFigure = {
   image: 'hospital',
+  size: { width: 1920, height: 1080 },
   alt: {
-    en: 'A patient in a blue gown lies on the treatment couch beside an examination lamp and a trolley.',
-    de: 'Ein Patient im blauen Kittel liegt auf der Behandlungsliege neben Untersuchungslampe und Instrumentenwagen.',
+    en: 'The Hospital building and paved forecourt, seen from outside.',
+    de: 'Das Hospitalgebäude mit gepflastertem Vorplatz in der Außenansicht.',
   },
   caption: {
-    en: 'QLink engine capture of the Hospital scene with the practice patient.',
-    de: 'Aufnahme aus der QLink-Engine mit Übungspatient auf der Krankenstation.',
+    en: 'The current Hospital building, captured in the QLink engine.',
+    de: 'Das aktuelle Hospitalgebäude, aufgenommen in der QLink-Engine.',
   },
 }
 
 const ambulanceFigures: MedicalFigure[] = [
   {
     image: 'ambulance-front',
-    alt: { en: 'Parked ambulance with a tapered high roof, a red side stripe and a blue light bar.', de: 'Geparkter Rettungswagen mit ansteigendem Hochdach, rotem Seitenstreifen und Blaulichtbalken.' },
+    alt: { en: 'Parked ambulance with a box body, red side markings and blue emergency lights.', de: 'Geparkter Rettungswagen mit Kofferaufbau, roten Seitenmarkierungen und Blaulicht.' },
     caption: { en: 'The drivable ambulance outside the Hospital.', de: 'Der fahrbare Rettungswagen vor der Krankenstation.' },
   },
   {
     image: 'ambulance-rear',
-    alt: { en: 'The attendant beside the ambulance, seen with the rear doors open.', de: 'Der Sanitäter neben dem Rettungswagen mit geöffneten Hecktüren.' },
-    caption: { en: 'Rear doors and the step into the patient compartment.', de: 'Hecktüren und Trittstufe zum Patientenraum.' },
+    alt: { en: 'An attendant beside the ambulance, viewed from the rear quarter.', de: 'Ein Sanitäter neben dem Rettungswagen in schräger Heckansicht.' },
+    caption: { en: 'Rear view of the ambulance and its patient-compartment doors.', de: 'Heckansicht des Rettungswagens mit den Türen zum Patientenraum.' },
   },
   {
     image: 'ambulance-compartment',
-    alt: { en: 'A docked stretcher, stocked shelves and an attendant bench inside the ambulance.', de: 'Eingerastete Trage, bestückte Regale und Sitzbank im Rettungswagen.' },
-    caption: { en: 'Walk-in patient compartment with the stretcher secured at the floor mount.', de: 'Begehbarer Patientenraum mit in der Bodenhalterung gesicherter Trage.' },
+    alt: { en: 'Interior of the ambulance with medical storage, a patient monitor and attendant seating.', de: 'Innenraum des Rettungswagens mit Materialfächern, Patientenmonitor und Sitzplätzen.' },
+    caption: { en: 'View into the walk-in patient compartment.', de: 'Blick in den begehbaren Patientenraum.' },
   },
   {
     image: 'ambulance-supplies',
     alt: { en: 'Portable patient monitor on the worktop beside medical supplies on the shelves.', de: 'Tragbarer Patientenmonitor auf der Arbeitsfläche neben den medizinischen Vorräten.' },
     caption: { en: 'Portable patient monitor and supplies that can be picked up and used.', de: 'Tragbarer Patientenmonitor und Vorräte zum Aufnehmen und Verwenden.' },
   },
-].map((figure) => ({ ...figure, size: { width: 1280, height: 720 } }))
+]
 
 export const medicalSections: {
   id: string
@@ -58,11 +60,11 @@ export const medicalSections: {
 }[] = [
   {
     id: 'hospital',
-    title: { en: 'The Hospital scene', de: 'Die Krankenstation' },
+    title: { en: 'The Hospital', de: 'Das Hospital' },
     paragraphs: [
       {
-        en: 'The Hospital is a desktop development scene built around one treatment couch. The glass cabinet holds dressings, medication and fluids, while the trolley puts examination and surgical instruments within reach. The bedside has a monitor, an IV pole and an aimable examination lamp. Doors swing, the stool rolls when pushed, and instruments put down from a hand can rest on the surface below.',
-        de: 'Die Krankenstation ist eine Desktop-Entwicklungsszene mit einer Behandlungsliege. Im Glasschrank liegen Verbände, Medikamente und Infusionslösungen. Auf dem Wagen befinden sich Instrumente für Untersuchung und Chirurgie. An der Liege stehen Monitor, Infusionsständer und eine ausrichtbare Untersuchungslampe. Schranktüren lassen sich öffnen, der Hocker rollt beim Anstoßen, und abgelegte Instrumente kommen auf der Fläche darunter zur Ruhe.',
+        en: 'The Hospital is now a single-storey building with reception, triage, emergency treatment, recovery and ward rooms, a laboratory, an X-ray room and an operating theatre with a scrub area. The resuscitation room retains the treatment couch, stocked cabinets, instrument trolley, bedside monitor, IV pole and examination lamp. The building also has staff and utility rooms, accessible toilets and a paved ambulance apron.',
+        de: 'Das Hospital ist inzwischen ein eingeschossiges Gebäude mit Empfang, Triage, Notfallbehandlung, Aufwachbereich und Patientenzimmern, Labor, Röntgenraum und OP mit Waschbereich. Im Schockraum stehen Behandlungsliege, bestückte Schränke, Instrumentenwagen, Patientenmonitor, Infusionsständer und Untersuchungslampe. Hinzu kommen Personal- und Nebenräume, barrierefreie Toiletten und eine befestigte Rettungswagenzufahrt.',
       },
       {
         en: 'Select a case to admit a patient, restart the same admission or draw a random case by difficulty. The case history tells you what happened and what care the patient may already have received. The practice dummy keeps its vital signs steady so you can learn the controls at your own pace.',
@@ -71,12 +73,34 @@ export const medicalSections: {
     ],
   },
   {
+    id: 'hospital-life',
+    title: { en: 'Reception, mobility and supplies', de: 'Empfang, Mobilität und Material' },
+    paragraphs: [
+      {
+        en: 'Take a numbered ticket at reception; the reception computers call the next waiting number and share the queue with the lobby display. Wheelchairs can be occupied, steered and pushed by another person. Cubicle curtains move on their rails and respond to contact. Loose furniture and supplies retain their simulated positions when you return during the same session.',
+        de: 'Am Empfang kannst du eine Wartenummer ziehen. Die Empfangsrechner rufen die nächste Nummer auf und teilen die Warteschlange mit der Lobbyanzeige. Rollstühle lassen sich besetzen, lenken und von einer anderen Person schieben. Die Vorhänge der Behandlungsplätze bewegen sich auf Schienen und reagieren auf Berührung. Lose Möbel und Vorräte behalten bei einer Rückkehr innerhalb derselben Sitzung ihre simulierte Position.',
+      },
+      {
+        en: 'The treatment room’s free development catalog issues supported medication, dressings, fluids and instruments into your inventory. Search and category filters help select supplies; batch issue is limited by bag capacity and owned items can be returned. Ordinary supplies remain physical objects. Aim and hold F to pick up a loose item; reception controls and doors use a tap.',
+        de: 'Der kostenlose Entwicklungskatalog im Behandlungsraum gibt unterstützte Medikamente, Verbände, Infusionen und Instrumente ins Inventar aus. Suche und Kategorien helfen bei der Auswahl. Die Taschengröße begrenzt Sammelausgaben; eigene Artikel lassen sich zurückgeben. Gewöhnliche Vorräte bleiben physische Gegenstände. Ziele auf einen losen Gegenstand und halte F zum Aufnehmen; Empfangsbedienung und Türen reagieren auf kurzes Drücken.',
+      },
+    ],
+    gallery: [
+      { image: 'hospital-lobby', size: { width: 1920, height: 1080 }, alt: { en: 'Hospital lobby with seating and wayfinding signs.', de: 'Hospital-Lobby mit Sitzplätzen und Wegweisern.' }, caption: { en: 'Reception and waiting area.', de: 'Empfang und Wartebereich.' } },
+      { image: 'hospital-resus', size: { width: 1920, height: 1080 }, alt: { en: 'Resuscitation room with a patient couch and clinical equipment.', de: 'Schockraum mit Patientenliege und klinischer Ausstattung.' }, caption: { en: 'Emergency treatment room and bedside equipment.', de: 'Notfallbehandlung und Ausstattung am Patientenbett.' } },
+      { image: 'hospital-ward', size: { width: 1920, height: 1080 }, alt: { en: 'Hospital ward with beds and bedside furnishings.', de: 'Patientenzimmer mit Betten und Ausstattung am Bett.' }, caption: { en: 'The inpatient ward.', de: 'Das Patientenzimmer.' } },
+      { image: 'hospital-theatre', size: { width: 1920, height: 1080 }, alt: { en: 'Operating theatre with an operating table and surgical lights.', de: 'Operationssaal mit OP-Tisch und Operationsleuchten.' }, caption: { en: 'Operating theatre.', de: 'Operationssaal.' } },
+      { image: 'hospital-lab', size: { width: 1920, height: 1080 }, alt: { en: 'Laboratory benches and equipment in the Hospital.', de: 'Arbeitsflächen und Geräte im Hospital-Labor.' }, caption: { en: 'Laboratory room; the room capture does not demonstrate laboratory procedures.', de: 'Laborraum; die Raumaufnahme belegt keine Laborverfahren.' } },
+      { image: 'hospital-xray', size: { width: 1920, height: 1080 }, alt: { en: 'X-ray room with examination equipment.', de: 'Röntgenraum mit Untersuchungsausstattung.' }, caption: { en: 'X-ray room; the room capture does not demonstrate diagnostic imaging.', de: 'Röntgenraum; die Raumaufnahme belegt keine bildgebende Diagnostik.' } },
+    ],
+  },
+  {
     id: 'controls',
     title: { en: 'Using the desktop controls', de: 'Bedienung am Desktop' },
     paragraphs: [
       {
-        en: 'In local Play with the simulation enabled, Alt + H opens medical mode. Look at a patient to select a body part, or choose it on the patient card. Right-click a body part for its local actions. Alt + Shift + H opens your own body map. You can also pick up supplies with F and use compatible items directly from your hands.',
-        de: 'Im lokalen Play-Modus mit aktiver Simulation öffnet Alt + H den Medizinmodus. Wähle eine Körperregion, indem du den Patienten ansiehst oder die Region auf der Patientenkarte anklickst. Ein Rechtsklick öffnet die Aktionen für diese Stelle. Alt + Umschalt + H öffnet deine eigene Körperübersicht. Mit F nimmst du Material auf und kannst passende Gegenstände direkt aus der Hand verwenden.',
+        en: 'In local Play with the simulation enabled, H opens medical mode. Tap H to look around or return to treatment; hold H to leave medical mode. Look at a patient to select a body part, or choose it on the patient card. Right-click a body part for its local actions. Choose Treat yourself to open your own body map. You can also pick up loose supplies by holding F and use compatible items directly from your hands.',
+        de: 'Im lokalen Play-Modus mit aktiver Simulation öffnet H den Medizinmodus. Tippe H zum Umschalten zwischen Umsehen und Behandlung; halte H zum Verlassen des Medizinmodus. Wähle eine Körperregion, indem du den Patienten ansiehst oder die Region auf der Patientenkarte anklickst. Ein Rechtsklick öffnet die Aktionen für diese Stelle. Mit Selbst behandeln öffnest du deine eigene Körperübersicht. Durch Halten von F nimmst du loses Material auf und kannst passende Gegenstände direkt aus der Hand verwenden.',
       },
       {
         en: 'The menu shows which actions you can start, how much stock you carry and how long each action takes. Unavailable actions explain the reason. The case clock keeps running while the menu is open. An on-screen strip shows progress and the age of recent observations, and you can stop a treatment from the panel.',
@@ -114,8 +138,8 @@ export const medicalSections: {
     figure: {
       image: 'examination',
       alt: {
-        en: 'Bedside view with the treatment menu on the left and the patient card and highlighted body regions on the right.',
-        de: 'Ansicht am Krankenbett mit Behandlungsmenü links sowie Patientenkarte und markierten Körperregionen rechts.',
+        en: 'Bedside view with the combined medical panel, treatment actions, examination findings and highlighted body regions on the left.',
+        de: 'Ansicht am Krankenbett mit gemeinsamem Medizinpanel, Behandlungsaktionen, Befunden und markierten Körperregionen links.',
       },
       caption: { en: 'Desktop treatment menu and patient card after an examination.', de: 'Desktop-Behandlungsmenü und Patientenkarte nach einer Untersuchung.' },
     },
@@ -132,9 +156,14 @@ export const medicalSections: {
         en: 'The ECG follows the simulated rhythm, including changes during arrest and artefacts during chest compressions. Audible alarms react to conditions in the model. A portable monitor uses the same readings and can accompany a patient on other simulated maps within cable reach.',
         de: 'Das EKG folgt dem simulierten Herzrhythmus, auch bei Kreislaufstillstand und mit Störungen durch Herzdruckmassage. Akustische Alarme reagieren auf Zustände im Modell. Ein tragbarer Monitor nutzt dieselben Messgrößen und kann Patienten auf anderen Simulationskarten innerhalb der Kabelreichweite begleiten.',
       },
+      {
+        en: 'A clinical wall display is bound to the resuscitation couch. It uses the occupant’s acquired examinations and sensor readings, leaving unknown values unavailable. Its advice follows the same patient state as treatment and monitoring.',
+        de: 'Eine klinische Wandanzeige ist der Schockraumliege zugeordnet. Sie verwendet erhobene Befunde und angeschlossene Sensoren des jeweiligen Patienten; unbekannte Werte bleiben offen. Ihre Hinweise folgen demselben Patientenzustand wie Behandlung und Monitoring.',
+      },
     ],
     figure: {
       image: 'monitor',
+      size: { width: 1920, height: 1080 },
       alt: {
         en: 'QLink monitor showing an ECG trace, pulse, cuff pressure, oxygen saturation and respiratory rate.',
         de: 'QLink-Monitor mit EKG-Kurve, Puls, Manschettenblutdruck, Sauerstoffsättigung und Atemfrequenz.',
@@ -181,6 +210,10 @@ export const medicalSections: {
       {
         en: 'Available procedures cover case-specific work such as removing a retained fragment, controlling bleeding in an open field, repairing accessible tissue, placing a drain or fixing a fracture with a plate. The simulation checks the site, instrument and state of the operative field. Closure is modelled in layers, with sutures represented on the patient.',
         de: 'Je nach Fall lassen sich etwa ein verbliebener Fremdkörper entfernen, eine Blutung im offenen Feld stillen, zugängliches Gewebe versorgen, eine Drainage legen oder ein Bruch mit einer Platte fixieren. Die Simulation prüft Körperstelle, Instrument und Zustand des Operationsfelds. Der Wundverschluss ist in Schichten modelliert. Nähte werden am Patienten dargestellt.',
+      },
+      {
+        en: 'Medical targeting, scalpel previews, incisions and skin sutures now share the character’s shaped skin surface. Changes to a supported humanoid’s stature, build or face move existing injury and surgery anchors while preserving care state. Internal anatomy remains authored; arbitrary rigs and new organ layouts need separate integration.',
+        de: 'Medizinisches Zielen, Skalpellvorschau, Schnitte und Hautnähte verwenden jetzt gemeinsam die geformte Hautoberfläche der Figur. Änderungen an Größe, Körperbau oder Gesicht eines unterstützten Humanoiden verschieben bestehende Verletzungs- und Operationsanker, während der Behandlungszustand erhalten bleibt. Die innere Anatomie bleibt vorgegeben; beliebige Skelette und neue Organanordnungen benötigen eine eigene Integration.',
       },
     ],
     figure: {
@@ -241,8 +274,8 @@ export const medicalSections: {
     title: { en: 'Development status and validation', de: 'Entwicklungsstand und Validierung' },
     paragraphs: [
       {
-        en: 'Medical V0.2 documents the desktop development build. The engine owns injury progression, care actions, vital signs and transport state. The desktop console sends player actions and shows the results. Registered treatment and procedure data can be reloaded in a development session while the scene is open.',
-        de: 'Medical V0.2 dokumentiert den Desktop-Entwicklungsstand. Die Engine verarbeitet Verletzungsverlauf, Behandlungsaktionen, Vitalwerte und Transportzustand. Die Desktop-Konsole übermittelt die Eingaben und zeigt die Ergebnisse. Registrierte Behandlungs- und Prozedurdaten lassen sich in einer Entwicklungssitzung bei geöffneter Szene neu laden.',
+        en: 'This page describes the desktop development build reviewed on 11 December 2026. The engine owns injury progression, care actions, vital signs and transport state. The desktop console sends player actions and shows the results. Registered treatment and procedure data can be reloaded in a development session while the scene is open.',
+        de: 'Diese Seite beschreibt den am 11. Dezember 2026 geprüften Desktop-Entwicklungsstand. Die Engine verarbeitet Verletzungsverlauf, Behandlungsaktionen, Vitalwerte und Transportzustand. Die Desktop-Konsole übermittelt die Eingaben und zeigt die Ergebnisse. Registrierte Behandlungs- und Prozedurdaten lassen sich in einer Entwicklungssitzung bei geöffneter Szene neu laden.',
       },
       {
         en: 'Scripted offline scenarios compare untreated cases, treatment variants and common mistakes. Separate simulation tests cover stretcher handling and ambulance motion, including repeatability with identical inputs. The findings describe game behaviour on a PC. The dedicated medical workflow is documented for desktop, and the shared online world remains the long-term direction.',
@@ -280,4 +313,9 @@ export const medicalCases: { title: Text; difficulty: Difficulty }[] = [
   { title: { en: 'Groin wound with junctional bleeding', de: 'Leistenwunde mit Blutung am Übergang zum Rumpf' }, difficulty: 'critical' },
   { title: { en: 'Combined thigh and chest injuries', de: 'Kombinierte Oberschenkel- und Brustverletzung' }, difficulty: 'critical' },
   { title: { en: 'Cardiac arrest from blood loss', de: 'Kreislaufstillstand durch Blutverlust' }, difficulty: 'critical' },
+  { title: { en: 'Training: retained projectile in the upper arm', de: 'Übung: verbliebenes Projektil im Oberarm' }, difficulty: 'training' },
+  { title: { en: 'Training: broken arrow shaft in the upper arm', de: 'Übung: abgebrochener Pfeilschaft im Oberarm' }, difficulty: 'training' },
+  { title: { en: 'Retained projectile in the upper arm', de: 'Verbliebenes Projektil im Oberarm' }, difficulty: 'easy' },
+  { title: { en: 'Broken arrow shaft in the upper arm', de: 'Abgebrochener Pfeilschaft im Oberarm' }, difficulty: 'easy' },
+  { title: { en: 'Three traumatic amputations, immediate rescue', de: 'Drei traumatische Amputationen, sofortige Rettung' }, difficulty: 'critical' },
 ]

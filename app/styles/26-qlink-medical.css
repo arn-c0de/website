@@ -153,3 +153,9 @@
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
   }
 }
+
+.medical__rendered {
+  display: block;
+  margin-top: 4px;
+  font-variant-numeric: tabular-nums;
+}
