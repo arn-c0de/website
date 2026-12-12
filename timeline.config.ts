@@ -1535,6 +1535,18 @@ const timeline: TimelineEntry[] = [
     tags: ['qlink', 'gamedev', 'rust'],
     project: 'QLink-preview',
   },
+  // From the social manager: 2026-12-11-qlink-plastikbrand.md
+  {
+    id: 'qlink-plastikbrand',
+    status: 'done',
+    date: '2026-12-12T17:07',
+    title: { en: 'QLink: burning materials can now spread fire', de: 'QLink: Brennende Materialien stecken jetzt Nebenliegendes an' },
+    text: { en: 'Plastic and other materials now burn down in a full simulation in QLink and can set neighbouring objects on fire. This is early work, tested offline on PC.', de: 'Kunststoff und andere Materialien brennen in QLink jetzt vollständig simuliert ab und können Nebenliegendes anstecken. Das ist ein früher Stand, offline am PC getestet.' },
+    layout: 'gallery',
+    media: [{ src: '/timeline/qlink-plastikbrand.webp', alt: { en: 'QLink engine render of a building breaking apart in an explosion', de: 'QLink engine render of a building breaking apart in an explosion' } }, { src: '/timeline/qlink-plastikbrand-2.webp', alt: { en: 'QLink engine render of a building breaking apart in an explosion', de: 'QLink engine render of a building breaking apart in an explosion' } }, { src: '/timeline/qlink-plastikbrand-3.webp', alt: { en: 'QLink engine render of a building breaking apart in an explosion', de: 'QLink engine render of a building breaking apart in an explosion' } }],
+    tags: ['qlink', 'simulation', 'fire'],
+    project: 'QLink-preview',
+  },
 ]
 
 export default timeline
