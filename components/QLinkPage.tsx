@@ -433,6 +433,12 @@ function ContributeAssets({ home, projects }: { home: string; projects: Project[
       </div>
       <p className="qlp__note qlp-contrib__note">{t('Nothing is sent from here. You send it from your own mail app.')}</p>
 
+      <h3 className="qlp__col-title">{t('Content Packs')}</h3>
+      <p className="qlp__help-text">{t('QLINK_CONTENT_PACKS_TEXT')}</p>
+      <a className="tl-link" href="https://github.com/QLink-Engine/packs" target="_blank" rel="noopener noreferrer">
+        {t('Content Packs on GitHub (private)')}
+      </a>
+
       {open && (
         <RequestModal
           projects={projects}

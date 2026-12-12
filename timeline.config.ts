@@ -233,6 +233,7 @@ export const qlinkHelp: NonNullable<TimelineEntry['help']> = {
     { en: 'Sound design', de: 'Sound-Design' },
     { en: '3D models and meshes', de: '3D-Modelle und Meshes' },
     { en: 'Texturing', de: 'Texturierung' },
+    { en: 'Content Packs', de: 'Content Packs' },
   ],
   href: 'https://arn-c0de.de/qlink/#contribute',
 }

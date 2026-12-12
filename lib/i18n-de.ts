@@ -89,8 +89,12 @@ export const LONG: Record<string, { en: string; de: string }> = {
     de: 'Der aktuelle Entwicklungsstand umfasst die Übungspuppe und Patientenfälle unter Zeitdruck. Du kannst einen Fall nach Schwierigkeit wählen oder die Zufallsauswahl in der Krankenstation nutzen.',
   },
   QLINK_ASSETS_TEXT: {
-    en: 'Sound, 3D models and textures are the parts I cannot do alone. Artists and sound designers work in private repositories on GitHub, one per area, and preview their work in Asset Lab and Sound Lab. Access is by invitation: pick the areas you would like to join and send a short request with something you made.',
-    de: 'Sound, 3D-Modelle und Texturen sind die Teile, die ich nicht allein schaffe. Künstler und Sound-Designer arbeiten in privaten Repositories auf GitHub, eines pro Bereich, und sehen ihre Arbeit in Asset Lab und Sound Lab vorab. Zugang gibt es auf Einladung: Wähl die Bereiche, in denen du mitmachen möchtest, und schick eine kurze Anfrage mit etwas, das du gemacht hast.',
+    en: 'Help create sounds, 3D models, textures or content packs for QLink. Contributors work in private GitHub repositories and preview their work in Asset Lab, Sound Lab or Clipmaker. To request an invitation, pick the areas you would like to join and include a sample of your work.',
+    de: 'Hilf mit, Sounds, 3D-Modelle, Texturen oder Content Packs für QLink zu erstellen. Mitwirkende arbeiten in privaten GitHub-Repositories und können ihre Beiträge in Asset Lab, Sound Lab oder Clipmaker ausprobieren. Wähl für deine Zugangsanfrage die gewünschten Bereiche aus und füge eine Arbeitsprobe bei.',
+  },
+  QLINK_CONTENT_PACKS_TEXT: {
+    en: 'Content packs add optional scenes and assets to Clipmaker. The SCP pack contains two story previews based on source material and a Class D wardrobe scene. More packs are planned. Each pack includes its own source references, credits and licence details.',
+    de: 'Content Packs ergänzen Clipmaker um optionale Szenen und Assets. Das SCP-Pack enthält zwei Story-Vorschauen auf Basis der Vorlagen und eine Garderobenszene für Klasse D. Weitere Packs sind geplant. Jedes Pack enthält seine eigenen Quellen, Credits und Lizenzangaben.',
   },
   STACK_ACTIVITY_HINT: {
     en: 'Projects active per month, and how many started.',
@@ -849,6 +853,9 @@ export const DE: Record<string, string> = {
   // QLink asset contributions (page section and request dialog)
   'Contribute assets': 'Assets beisteuern',
   'Contribute assets to QLink': 'Assets für QLink beisteuern',
+  'Content Packs': 'Content Packs',
+  'Content Packs on GitHub (private)': 'Content Packs auf GitHub (privat)',
+  'Optional scenes and assets for Clipmaker': 'Optionale Szenen und Assets für Clipmaker',
   'Pick the areas you would like to work on.': 'Wähl die Bereiche, in denen du arbeiten möchtest.',
   'Send the request from your mail app, with your GitHub username.':
     'Schick die Anfrage aus deinem Mailprogramm, mit deinem GitHub-Namen.',
@@ -912,4 +919,5 @@ export const DE: Record<string, string> = {
   'QLink assets: Characters': 'QLink-Assets: Figuren',
   'QLink assets: Sounds': 'QLink-Assets: Sounds',
   'QLink assets: Textures': 'QLink-Assets: Texturen',
+  'QLink assets: Content Packs': 'QLink-Assets: Content Packs',
 }

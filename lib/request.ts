@@ -38,6 +38,7 @@ export const QLINK_ASSET_AREAS = [
   { id: 'qlink-characters', title: 'QLink assets: Characters', short: 'Characters', text: 'Bodies, faces and animation clips', keywords: 'character body face animation rig mocap' },
   { id: 'qlink-sounds', title: 'QLink assets: Sounds', short: 'Sounds', text: 'Synthesised sound designs, no recordings', keywords: 'sound audio synthesis sfx design' },
   { id: 'qlink-textures', title: 'QLink assets: Textures', short: 'Textures', text: 'Texture sources and packs', keywords: 'texture material pbr albedo normal map painting' },
+  { id: 'qlink-packs', title: 'QLink assets: Content Packs', short: 'Content Packs', text: 'Optional scenes and assets for Clipmaker', keywords: 'content packs szenenpakete clipmaker animation lab scp story wardrobe credits attribution license lizenz quellen' },
 ] as const
 
 export type QLinkAssetAreaId = (typeof QLINK_ASSET_AREAS)[number]['id']

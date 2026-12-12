@@ -190,11 +190,11 @@ test('every QLink asset area can be picked in the dialog and has a German title'
   }
 })
 
-test('an asset request names the areas and the GitHub account to invite', () => {
-  const d = draft({ type: 'assets', areas: ['qlink-weapons', 'qlink-sounds'], github: '@octo-cat' })
+test('an asset request names the areas, including Content Packs, and the GitHub account to invite', () => {
+  const d = draft({ type: 'assets', areas: ['qlink-weapons', 'qlink-packs'], github: '@octo-cat' })
   assert.equal(buildSubject(d), 'Contribute assets to QLink — QLink assets: Weapons +1 more')
   const body = buildBody(d)
-  assert.match(body, /Areas: {5}QLink assets: Weapons\n {11}QLink assets: Sounds/)
+  assert.match(body, /Areas: {5}QLink assets: Weapons\n {11}QLink assets: Content Packs/)
   assert.match(body, /GitHub: {4}octo-cat — https:\/\/github\.com\/octo-cat/)
   assert.doesNotMatch(buildBody(draft()), /GitHub:/)
 })
