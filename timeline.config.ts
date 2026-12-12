@@ -1547,6 +1547,18 @@ const timeline: TimelineEntry[] = [
     tags: ['qlink', 'simulation', 'fire'],
     project: 'QLink-preview',
   },
+  // From the social manager: 2026-12-13-brief-54588f75be8c441f9f351220fb9aa730.md
+  {
+    id: 'qlink-station-nadir-a-windowless-underground-lab',
+    status: 'done',
+    date: '2026-12-13T00:52',
+    title: { en: 'QLink: Station NADIR, a windowless underground lab', de: 'QLink: Station NADIR, ein fensterloses Untergrundlabor' },
+    text: { en: 'Station NADIR is an early lab map built from procedural assets. Room layouts, room sizes, looks, lighting failures and weapon positions change on every start. Missions: a power outage with breakout, or a serum heist. QLife, the central life simulation, controls researchers, Class-D personnel and patrolling soldiers; armed units and creatures also fight each other.', de: 'Station NADIR ist eine frühe Laborkarte aus prozeduralen Assets. Raumaufteilung, Raumgrößen, Aussehen, Lichtausfälle und Waffenpositionen ändern sich bei jedem Start. Missionen: Stromausfall mit Ausbruch oder Serum-Raub. Die Lebenssimulation QLife steuert Forscher, Class-D-Personal und Soldaten; bewaffnete Einheiten und Kreaturen bekämpfen sich auch gegenseitig.' },
+    layout: 'gallery',
+    media: [{ src: '/timeline/qlink-station-nadir-a-windowless-underground-lab.webp', alt: { en: 'Offline QLink render on an airfield, not inside Station NADIR: a character in a yellow hazmat suit with respirator aims a carbine, shown from three angles', de: 'Offline-Render aus QLink auf einem Flugfeld, nicht aus Station NADIR: eine Figur im gelben Schutzanzug mit Atemmaske zielt mit einem Karabiner, aus drei Blickwinkeln' } }, { src: '/timeline/qlink-station-nadir-a-windowless-underground-lab-2.webp', alt: { en: 'Offline QLink render on an airfield, not inside Station NADIR: a character in a yellow hazmat suit with respirator aims a carbine, shown from three angles', de: 'Offline-Render aus QLink auf einem Flugfeld, nicht aus Station NADIR: eine Figur im gelben Schutzanzug mit Atemmaske zielt mit einem Karabiner, aus drei Blickwinkeln' } }, { src: '/timeline/qlink-station-nadir-a-windowless-underground-lab-3.webp', alt: { en: 'Offline QLink render on an airfield, not inside Station NADIR: a character in a yellow hazmat suit with respirator aims a carbine, shown from three angles', de: 'Offline-Render aus QLink auf einem Flugfeld, nicht aus Station NADIR: eine Figur im gelben Schutzanzug mit Atemmaske zielt mit einem Karabiner, aus drei Blickwinkeln' } }, { src: '/timeline/qlink-station-nadir-a-windowless-underground-lab-4.webp', alt: { en: 'Offline QLink render on an airfield, not inside Station NADIR: a character in a yellow hazmat suit with respirator aims a carbine, shown from three angles', de: 'Offline-Render aus QLink auf einem Flugfeld, nicht aus Station NADIR: eine Figur im gelben Schutzanzug mit Atemmaske zielt mit einem Karabiner, aus drei Blickwinkeln' } }],
+    tags: ['qlink', 'gamedev', 'procgen'],
+    project: 'QLink-preview',
+  },
 ]
 
 export default timeline
