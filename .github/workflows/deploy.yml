@@ -10,12 +10,11 @@ on:
     - cron: '23 5 * * *'
   workflow_dispatch:
 
-# Only the built site is published; nothing writes back to the repository,
-# apart from the `report` job at the end, which may write issues.
+# Only the built site is published; nothing writes back to the repository.
+# The build runs third-party code and only reads; `deploy` and `report` get
+# their own rights.
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 # A newer push supersedes an in-flight deploy instead of queueing behind it.
 concurrency:
@@ -32,6 +31,8 @@ jobs:
       PAGES_BASE_PATH: ""
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-node@v7
         with:
@@ -107,6 +108,9 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

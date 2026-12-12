@@ -331,7 +331,12 @@ function AppShellContent() {
   // Project pages link to an entry as ?tab=timeline#tl-<id>.
   useEffect(() => {
     const match = location.hash.match(/^#tl-(.+)$/)
-    if (match) openTimeline(decodeURIComponent(match[1]))
+    if (!match) return
+    try {
+      openTimeline(decodeURIComponent(match[1]))
+    } catch {
+      // A hand-made address such as #tl-% is not valid encoding.
+    }
     // Only the address the visitor arrived on.
   }, [])
 

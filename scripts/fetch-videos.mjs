@@ -102,6 +102,8 @@ async function main() {
   mkdirSync(thumbDir, { recursive: true })
   const videos = []
   for (const v of feed) {
+    // The id names a thumbnail file.
+    if (!/^[\w-]{11}$/.test(v.id)) continue
     videos.push({
       id: v.id,
       title: v.title,
