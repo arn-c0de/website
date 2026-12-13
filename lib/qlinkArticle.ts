@@ -28,6 +28,8 @@ export type ArticleSection = {
 
 export type Article = {
   path: string
+  /** Where the back link leads when it is not the QLink page. */
+  parent?: { path: string; label: string }
   /** The page's own name, the same in both languages. */
   title: string
   description: Text
@@ -43,5 +45,7 @@ export const QLIFE_TITLE = 'QLife'
 
 export const PACKS_PATH = '/qlink/packs/'
 export const PACKS_TITLE = 'Content Packs'
+export const SCP_PACK_PATH = '/qlink/packs/scp/'
+export const SCP_PACK_TITLE = 'SCP Pack'
 
 export const same = (s: string): Text => ({ en: s, de: s })

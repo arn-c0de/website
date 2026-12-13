@@ -1,7 +1,10 @@
-import { NADIR_PATH, PACKS_PATH, PACKS_TITLE, QLIFE_PATH, same, type Article, type ArticleFigure, type Text } from './qlinkArticle'
+import { NADIR_PATH, PACKS_PATH, PACKS_TITLE, QLIFE_PATH, SCP_PACK_PATH, SCP_PACK_TITLE, same, type Article, type ArticleFigure, type Text } from './qlinkArticle'
+
+const RERENDERED = ['researcher', 'technician', 'security', 'task-force', 'class-d', 'class-d-world', 'lab-suit', 'hazard-team']
 
 function shot(name: string, width: number, height: number, en: string, de: string): ArticleFigure {
-  return { src: `/qlink/packs/${name}.webp`, width, height, caption: { en, de }, alt: { en, de }, date: '2026-12-12' }
+  const date = RERENDERED.includes(name) ? '2026-12-13' : '2026-12-12'
+  return { src: `/qlink/packs/${name}.webp`, width, height, caption: { en, de }, alt: { en, de }, date }
 }
 
 const row = (...cells: [string, string][]) => cells.map(([en, de]) => ({ en, de }))
@@ -11,17 +14,18 @@ const early: Text = {
   de: 'Das ist eine frühe Phase. Im Moment wird das Pack hauptsächlich für QLife genutzt: Seine Figuren sind Gefahren, die die Menschen dort sehen, vor denen sie einander warnen und fliehen. Aussehen, Bewegung, Klang und Verhalten werden später noch ausgearbeitet.',
 }
 
-export const packsArticle: Article = {
-  path: PACKS_PATH,
-  title: PACKS_TITLE,
+export const scpPackArticle: Article = {
+  path: SCP_PACK_PATH,
+  title: SCP_PACK_TITLE,
+  parent: { path: PACKS_PATH, label: PACKS_TITLE },
   description: {
-    en: 'Optional content packs for QLink, starting with an early SCP pack: figures, uniforms, missions and scenes, with their own credits and licenses.',
-    de: 'Optionale Inhaltspakete für QLink, zuerst ein frühes SCP-Pack: Figuren, Uniformen, Missionen und Szenen mit eigenen Nachweisen und Lizenzen.',
+    en: 'The first content pack for QLink, at an early stage: SCP figures, staff uniforms, missions and scenes, with their credits and license.',
+    de: 'Das erste Inhaltspaket für QLink, in früher Phase: SCP-Figuren, Personaluniformen, Missionen und Szenen mit Nachweisen und Lizenz.',
   },
   hero: shot('lab-suit', 1400, 583, 'Sealed lab suit from the SCP pack.', 'Laborschutzanzug aus dem SCP-Pack.'),
   facts: [
     [same('Status'), { en: 'Early stage', de: 'Frühe Phase' }],
-    [{ en: 'First pack', de: 'Erstes Pack' }, same('SCP')],
+    [{ en: 'Pack', de: 'Pack' }, same('SCP')],
     [{ en: 'Figures in the engine', de: 'Figuren in der Engine' }, same('SCP-049, SCP-096')],
     [{ en: 'Outfits', de: 'Outfits' }, same('8')],
     [{ en: 'Missions', de: 'Missionen' }, same('2')],
@@ -29,19 +33,13 @@ export const packsArticle: Article = {
   ],
   sections: [
     {
-      id: 'packs',
-      title: { en: 'What a pack is', de: 'Was ein Pack ist' },
-      paragraphs: [
-        {
-          en: 'A content pack is optional. It adds missions, characters, clothing, dialogue and scenes to the engine and brings its own credits and license notices. The engine runs without it.',
-          de: 'Ein Inhaltspaket ist optional. Es ergänzt die Engine um Missionen, Figuren, Kleidung, Dialoge und Szenen und bringt eigene Nachweise und Lizenzhinweise mit. Die Engine läuft auch ohne.',
-        },
-        early,
-      ],
+      id: 'stage',
+      title: { en: 'Where it stands', de: 'Stand' },
+      paragraphs: [early],
       links: [
         { label: { en: 'QLife', de: 'QLife' }, href: QLIFE_PATH },
         { label: same('Station NADIR'), href: NADIR_PATH },
-        { label: { en: 'Contribute to packs', de: 'Bei Packs mitmachen' }, href: '/qlink/#contribute' },
+        { label: { en: 'All content packs', de: 'Alle Content Packs' }, href: PACKS_PATH },
       ],
     },
     {
@@ -129,6 +127,49 @@ export const packsArticle: Article = {
         { label: same('SCP Wiki'), href: 'https://scp-wiki.wikidot.com/' },
         { label: same('CC BY-SA 3.0'), href: 'https://creativecommons.org/licenses/by-sa/3.0/' },
       ],
+    },
+  ],
+}
+
+export const packsArticle: Article = {
+  path: PACKS_PATH,
+  title: PACKS_TITLE,
+  description: {
+    en: 'Optional content packs for QLink. Each pack has a page of its own with what it adds, its state, credits and license.',
+    de: 'Optionale Inhaltspakete für QLink. Jedes Pack hat eine eigene Seite mit Inhalt, Stand, Nachweisen und Lizenz.',
+  },
+  hero: scpPackArticle.hero,
+  facts: [
+    [{ en: 'Packs', de: 'Packs' }, same('1')],
+    [{ en: 'First pack', de: 'Erstes Pack' }, same('SCP')],
+    [same('Status'), { en: 'Early stage', de: 'Frühe Phase' }],
+  ],
+  sections: [
+    {
+      id: 'what',
+      title: { en: 'What a pack is', de: 'Was ein Pack ist' },
+      paragraphs: [
+        {
+          en: 'A content pack is optional. It adds missions, characters, clothing, dialogue and scenes to the engine and brings its own credits and license notices. The engine runs without it.',
+          de: 'Ein Inhaltspaket ist optional. Es ergänzt die Engine um Missionen, Figuren, Kleidung, Dialoge und Szenen und bringt eigene Nachweise und Lizenzhinweise mit. Die Engine läuft auch ohne.',
+        },
+      ],
+      links: [{ label: { en: 'Contribute to packs', de: 'Bei Packs mitmachen' }, href: '/qlink/#contribute' }],
+    },
+    {
+      id: 'scp',
+      title: same('SCP Pack'),
+      paragraphs: [
+        {
+          en: 'SCP figures, staff uniforms, two missions on Station NADIR and scenes for the clip maker. Early stage, so far mainly used for QLife.',
+          de: 'SCP-Figuren, Personaluniformen, zwei Missionen auf Station NADIR und Szenen für den Clipmaker. Frühe Phase, bisher hauptsächlich für QLife genutzt.',
+        },
+      ],
+      gallery: [
+        shot('096-face', 1200, 1500, 'SCP-096, licensed CC BY-SA 3.0; credits on the pack page.', 'SCP-096, Lizenz CC BY-SA 3.0; Nachweise auf der Pack-Seite.'),
+        shot('049-mask', 800, 1000, 'SCP-049, licensed CC BY-SA 3.0; credits on the pack page.', 'SCP-049, Lizenz CC BY-SA 3.0; Nachweise auf der Pack-Seite.'),
+      ],
+      links: [{ label: { en: 'Open the SCP pack page', de: 'Zur Seite des SCP-Packs' }, href: SCP_PACK_PATH }],
     },
   ],
 }

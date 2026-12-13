@@ -1,4 +1,4 @@
-import { NADIR_PATH, NADIR_TITLE, PACKS_PATH, QLIFE_PATH, same, type Article, type ArticleFigure, type Text } from './qlinkArticle'
+import { NADIR_PATH, NADIR_TITLE, SCP_PACK_PATH, QLIFE_PATH, same, type Article, type ArticleFigure, type Text } from './qlinkArticle'
 
 const DAY = '2026-12-12'
 
@@ -134,7 +134,7 @@ export const nadirArticle: Article = {
         shot('specimen-doctor', 1600, 1067, { en: 'SCP-049 gliding through the laboratory, film strip.', de: 'SCP-049 gleitet durchs Labor, Bildfolge.' }),
       ],
       links: [
-        { label: { en: 'SCP pack and list', de: 'SCP-Pack und Liste' }, href: PACKS_PATH },
+        { label: { en: 'SCP pack and list', de: 'SCP-Pack und Liste' }, href: SCP_PACK_PATH },
         { label: same('SCP-096'), href: 'https://scp-wiki.wikidot.com/scp-096' },
         { label: same('SCP-049'), href: 'https://scp-wiki.wikidot.com/scp-049' },
         { label: same('CC BY-SA 3.0'), href: 'https://creativecommons.org/licenses/by-sa/3.0/' },

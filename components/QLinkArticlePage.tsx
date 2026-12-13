@@ -46,7 +46,7 @@ function Content({ article }: { article: Article }) {
   const { href, locale, t } = useI18n()
 
   return (
-    <PageChrome back={{ href: href('/qlink/'), label: 'QLink' }} action={<CopyPageLink />}>
+    <PageChrome back={{ href: href(article.parent?.path ?? '/qlink/'), label: article.parent?.label ?? 'QLink' }} action={<CopyPageLink />}>
       <article className="pane medical qla">
         <header className="medical__hero">
           <div className="pp-head__text">
