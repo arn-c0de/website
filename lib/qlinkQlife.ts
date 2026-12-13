@@ -11,8 +11,8 @@ const trails: ArticleFigure = {
     de: 'Draufsicht auf einen Teil der Ebene B2: farbige Wege von Forschern, Class-D-Probanden und Soldaten durch die Flure, mit einer eingespielten Gefahr im Labor.',
   },
   caption: {
-    en: 'Plotted from one recorded Fast Run on Station NADIR (cleaning round, seed 7, 120 simulated seconds, a danger injected after 15 s). A plot of recorded positions, not an engine render.',
-    de: 'Aus einem aufgezeichneten Fast Run auf Station NADIR gezeichnet (Reinigungsrunde, Startwert 7, 120 simulierte Sekunden, nach 15 s eine eingespielte Gefahr). Eine Darstellung aufgezeichneter Positionen, kein Engine-Render.',
+    en: 'An example from one of the maps: a recorded Fast Run on Station NADIR (cleaning round, seed 7, 120 simulated seconds, a danger injected after 15 s). A plot of recorded positions, not an engine render.',
+    de: 'Ein Beispiel von einer der Karten: ein aufgezeichneter Fast Run auf Station NADIR (Reinigungsrunde, Startwert 7, 120 simulierte Sekunden, nach 15 s eine eingespielte Gefahr). Eine Darstellung aufgezeichneter Positionen, kein Engine-Render.',
   },
 }
 
@@ -22,16 +22,17 @@ export const qlifeArticle: Article = {
   path: QLIFE_PATH,
   title: QLIFE_TITLE,
   description: {
-    en: 'QLife is the life simulation of QLink: daily routines, knowledge of danger and survival for the people of any map, plus a headless fast run that checks their behaviour.',
-    de: 'QLife ist die Lebenssimulation von QLink: Tagesabläufe, Wissen über Gefahren und Überleben für die Menschen jeder Karte, dazu ein schneller Lauf ohne Grafik, der ihr Verhalten prüft.',
+    en: 'QLife is the life simulation of QLink, built for every map: daily routines, knowledge of danger and survival. The goal is for it to simulate the life of the whole open world in the background.',
+    de: 'QLife ist die Lebenssimulation von QLink, gebaut für jede Karte: Tagesabläufe, Wissen über Gefahren und Überleben. Das Ziel: Sie simuliert im Hintergrund das Leben der gesamten offenen Welt.',
   },
   hero: trails,
   facts: [
     [same('Status'), { en: 'Tested in simulation, not yet played live', de: 'In der Simulation getestet, noch nicht live gespielt' }],
     [{ en: 'Written in', de: 'Geschrieben in' }, same('Rust')],
-    [{ en: 'First big map', de: 'Erste große Karte' }, same('Station NADIR')],
-    [{ en: 'Fast run', de: 'Schnelllauf' }, { en: '2.4 to 3.25 times real time', de: '2,4- bis 3,25-fache Echtzeit' }],
-    [{ en: 'People on NADIR', de: 'Personen auf NADIR' }, same('43')],
+    [{ en: 'Runs on', de: 'Läuft auf' }, { en: 'Any map, not tied to one', de: 'Jeder Karte, an keine gebunden' }],
+    [{ en: 'Goal', de: 'Ziel' }, { en: 'Life of the whole open world (planned)', de: 'Leben der ganzen offenen Welt (geplant)' }],
+    [{ en: 'Roles', de: 'Rollen' }, same('8')],
+    [{ en: 'Jobs', de: 'Aufgaben' }, same('19')],
     [{ en: 'Rules checked', de: 'Geprüfte Regeln' }, same('9')],
   ],
   sections: [
@@ -40,10 +41,124 @@ export const qlifeArticle: Article = {
       title: { en: 'The idea', de: 'Die Idee' },
       paragraphs: [
         {
-          en: 'One life simulation for every map instead of a separate script per scene. People have jobs that follow from what a room is for, so a new or moved room takes part by itself. They learn about danger from what they see and hear, tell others, and decide by role and nerve what to do.',
-          de: 'Eine Lebenssimulation für alle Karten statt eines eigenen Skripts je Szene. Aufgaben ergeben sich aus dem Zweck eines Raums, ein neuer oder verschobener Raum macht also von selbst mit. Die Menschen erfahren von Gefahr durch das, was sie sehen und hören, sagen es weiter und entscheiden je nach Rolle und Nerven, was sie tun.',
+          en: 'One life simulation for everything instead of a separate script per scene or map. It does not belong to any particular level: a map only says what its rooms and ground are for, and who lives there.',
+          de: 'Eine Lebenssimulation für alles statt eines eigenen Skripts je Szene oder Karte. Sie gehört zu keinem bestimmten Level: Eine Karte sagt nur, wofür ihre Räume und ihr Gelände da sind und wer dort lebt.',
+        },
+        {
+          en: 'People have jobs that follow from what a room is for, so a new or moved room takes part by itself. They get hungry and tired and want company. They learn about danger from what they see and hear, tell others, and decide by role and nerve what to do.',
+          de: 'Aufgaben ergeben sich aus dem Zweck eines Raums, ein neuer oder verschobener Raum macht also von selbst mit. Die Menschen werden hungrig und müde und suchen Gesellschaft. Von Gefahr erfahren sie durch das, was sie sehen und hören, sagen es weiter und entscheiden je nach Rolle und Nerven, was sie tun.',
         },
       ],
+    },
+    {
+      id: 'goal',
+      title: { en: 'The goal: the whole open world', de: 'Das Ziel: die ganze offene Welt' },
+      paragraphs: [
+        {
+          en: 'QLink is being built towards one large, connected world that can be played online. QLife is meant to run in the background of that whole world and simulate everything that lives in it, not only what a player happens to be looking at. People should keep their lives while nobody is near, and what happens to them should have consequences.',
+          de: 'QLink wird auf eine große, zusammenhängende Welt hin gebaut, die online spielbar ist. QLife soll im Hintergrund dieser ganzen Welt laufen und alles simulieren, was darin lebt, nicht nur das, was ein Spieler gerade sieht. Menschen sollen ihr Leben weiterführen, wenn niemand in der Nähe ist, und was ihnen passiert, soll Folgen haben.',
+        },
+        {
+          en: 'This is the direction, not the current state: today the maps are separate and a round starts fresh. One piece of the foundation exists. A person is simulated either abstractly, moved along the ways of the map without a body, or embodied, with a body in the world. Needs, jobs, knowledge and decisions are the same for both.',
+          de: 'Das ist die Richtung, nicht der heutige Stand: Heute sind die Karten getrennt, und jede Runde beginnt neu. Ein Stück Fundament gibt es schon. Eine Person wird entweder abstrakt simuliert, ohne Körper entlang der Wege der Karte bewegt, oder verkörpert, mit einem Körper in der Welt. Bedürfnisse, Aufgaben, Wissen und Entscheidungen sind für beide gleich.',
+        },
+      ],
+      table: {
+        caption: { en: 'Steps on the way, all still open', de: 'Schritte auf dem Weg, alle noch offen' },
+        columns: row(['Step', 'Schritt'], ['What it should do', 'Was er leisten soll']),
+        rows: [
+          row(['Continuity', 'Durchgängigkeit'], ['The same person, with health and knowledge, moves between body and abstract simulation and back', 'Dieselbe Person wechselt samt Gesundheit und Wissen zwischen Körper und abstrakter Simulation und zurück']),
+          row(['Changing ways', 'Veränderte Wege'], ['A closed passage changes the route, for people with and without a body', 'Ein gesperrter Durchgang ändert den Weg, für Menschen mit und ohne Körper']),
+          row(['Consequences', 'Folgen'], ['Deliveries, shortages and incidents change what people do; news reaches only those who saw or heard it', 'Lieferungen, Mangel und Zwischenfälle ändern, was Menschen tun; Nachrichten erreichen nur, wer sie gesehen oder gehört hat']),
+          row(['Persistence', 'Dauerhaftigkeit'], ['People and what happened to them survive saving, restarting and travel between regions', 'Menschen und ihre Erlebnisse überstehen Speichern, Neustart und Wege zwischen Regionen']),
+          row(['Scale', 'Größe'], ['Many people across a large world at a cost the computer can carry, without giving up graphics', 'Viele Menschen in einer großen Welt mit tragbarem Rechenaufwand, ohne Abstriche bei der Grafik']),
+        ],
+      },
+    },
+    {
+      id: 'life',
+      title: { en: 'Everyday life', de: 'Alltag' },
+      paragraphs: [
+        {
+          en: 'Each role has a daily schedule. Hunger, fatigue and the wish for company rise with the hours and decide what happens in free time. A job takes a while, from a minute on patrol to a whole night of sleep.',
+          de: 'Jede Rolle hat einen Tagesplan. Hunger, Müdigkeit und der Wunsch nach Gesellschaft wachsen mit den Stunden und entscheiden, was in der freien Zeit geschieht. Eine Aufgabe dauert ihre Zeit, von einer Minute auf Streife bis zu einer ganzen Nacht Schlaf.',
+        },
+      ],
+      table: {
+        caption: { en: 'The roles and their day', de: 'Die Rollen und ihr Tag' },
+        columns: row(['Role', 'Rolle'], ['Ordinary day', 'Gewöhnlicher Tag'], ['When there is danger', 'Bei Gefahr']),
+        rows: [
+          row(['Scientist', 'Forscher'], ['Bench work, tests, observation, paperwork', 'Laborarbeit, Tests, Beobachtung, Papierkram'], ['Flees, raises the alarm, warns others', 'Flieht, schlägt Alarm, warnt andere']),
+          row(['Class D', 'Class D'], ['Cleaning and tests under guard, locked up at night', 'Reinigen und Tests unter Bewachung, nachts eingesperrt'], ['Flees, hides, tries to escape', 'Flieht, versteckt sich, versucht zu entkommen']),
+          row(['Soldier', 'Soldat'], ['Guard posts and patrol rounds in pairs', 'Wachposten und Streifen zu zweit'], ['Armed: holds the danger in, raises the alarm, rescues', 'Bewaffnet: dämmt die Gefahr ein, schlägt Alarm, rettet']),
+          row(['Technician', 'Techniker'], ['Maintenance and cleaning', 'Wartung und Reinigung'], ['Flees, warns, raises the alarm', 'Flieht, warnt, schlägt Alarm']),
+          row(['Medic', 'Sanitäter'], ['Treating patients, paperwork', 'Patienten behandeln, Papierkram'], ['Rescues the fallen first', 'Rettet zuerst die Gefallenen']),
+          row(['Worker', 'Arbeiter'], ['Works outdoors', 'Arbeitet draußen'], ['Flees, warns, raises the alarm', 'Flieht, warnt, schlägt Alarm']),
+          row(['Civilian', 'Zivilist'], ['Walks, stands about, takes it easy', 'Spaziert, steht herum, lässt es ruhig angehen'], ['Flees, hides', 'Flieht, versteckt sich']),
+          row(['Resident', 'Bewohner'], ['Keeps the day their own world already gives them', 'Behält den Tag, den die eigene Welt schon vorgibt'], ['Flees, hides', 'Flieht, versteckt sich']),
+        ],
+      },
+    },
+    {
+      id: 'danger',
+      title: { en: 'Danger and survival', de: 'Gefahr und Überleben' },
+      paragraphs: [
+        {
+          en: 'Nobody knows everything. News of a danger travels by sight, noise through the next door, word of mouth, radio and, once somebody raises the alarm, the public address. A player can raise the alarm too, which has not been tried in live play yet. Creatures on the move and gunfire from outsiders count as danger.',
+          de: 'Niemand weiß alles. Die Nachricht von einer Gefahr verbreitet sich durch Sehen, Lärm durch die nächste Tür, Weitersagen, Funk und, sobald jemand Alarm auslöst, Durchsagen. Auch ein Spieler kann Alarm auslösen, das wurde live noch nicht ausprobiert. Als Gefahr zählen umherziehende Wesen und Schüsse von Fremden.',
+        },
+        {
+          en: 'A rescuer picks up a fallen person and carries them to the infirmary. If a heart stops, someone nearby starts chest compressions. Armed people take up a rifle before holding a danger in. After a quiet minute the alarm ends and cleaners take up the rooms where something happened.',
+          de: 'Ein Retter hebt eine gefallene Person auf und trägt sie auf die Krankenstation. Bleibt ein Herz stehen, beginnt jemand in der Nähe mit der Herzdruckmassage. Bewaffnete greifen zum Gewehr, bevor sie eine Gefahr eindämmen. Nach einer ruhigen Minute endet der Alarm, und Reinigungskräfte nehmen sich die betroffenen Räume vor.',
+        },
+      ],
+      links: [{ label: { en: 'Creatures from the SCP pack', de: 'Wesen aus dem SCP-Pack' }, href: SCP_PACK_PATH }],
+    },
+    {
+      id: 'maps',
+      title: { en: 'Where it runs today', de: 'Wo es heute läuft' },
+      paragraphs: [
+        {
+          en: 'A map either brings its own population or only hands over the residents it already has. A map QLife knows nothing about gets a few civilians once its open ground has been measured. That survey covers 30 m around the start and does not know the rooms inside buildings yet.',
+          de: 'Eine Karte bringt entweder ihre eigene Bevölkerung mit oder übergibt nur die Bewohner, die sie schon hat. Eine Karte, über die QLife nichts weiß, bekommt ein paar Zivilisten, sobald ihr offenes Gelände vermessen ist. Diese Vermessung reicht 30 m um den Start und kennt noch keine Räume in Gebäuden.',
+        },
+      ],
+      table: {
+        caption: { en: 'People per map', de: 'Menschen je Karte' },
+        columns: row(['Map', 'Karte'], ['Who lives there', 'Wer dort lebt']),
+        rows: [
+          row(['Station NADIR (underground lab)', 'Station NADIR (unterirdisches Labor)'], ['43: 14 scientists, 12 Class D, 10 soldiers, 5 technicians, 2 medics', '43: 14 Forscher, 12 Class D, 10 Soldaten, 5 Techniker, 2 Sanitäter']),
+          row(['Airfield', 'Flugplatz'], ['6 workers, 4 soldiers', '6 Arbeiter, 4 Soldaten']),
+          row(['Biomes', 'Biomes'], ['4 workers, 2 civilians', '4 Arbeiter, 2 Zivilisten']),
+          row(['Island', 'Insel'], ['5 civilians', '5 Zivilisten']),
+          row(['Race track', 'Rennstrecke'], ['4 workers', '4 Arbeiter']),
+          row(['Observatory, studio', 'Observatorium, Studio'], ['4 and 3 civilians', '4 und 3 Zivilisten']),
+          row(['Market and village', 'Markt und Dorf'], ['Residents keep their own day; QLife takes over while there is something to fear', 'Die Bewohner behalten ihren Tag; QLife übernimmt, solange es etwas zu fürchten gibt']),
+          row(['New maps', 'Neue Karten'], ['4 civilians', '4 Zivilisten']),
+        ],
+      },
+    },
+    {
+      id: 'example',
+      title: { en: 'One example: a round on Station NADIR', de: 'Ein Beispiel: eine Runde auf Station NADIR' },
+      paragraphs: [
+        {
+          en: 'Station NADIR is the first map with a large population, and so where most of the testing happens. It is one user of QLife, not its home. A round there starts in one of five situations. Open maps have an ordinary day and an evening.',
+          de: 'Station NADIR ist die erste Karte mit großer Bevölkerung und deshalb der Ort, an dem am meisten getestet wird. Sie ist ein Nutzer von QLife, nicht seine Heimat. Eine Runde beginnt dort in einer von fünf Situationen. Offene Karten haben einen gewöhnlichen Tag und einen Abend.',
+        },
+      ],
+      table: {
+        caption: { en: 'Start scenarios on Station NADIR', de: 'Startszenarien auf Station NADIR' },
+        columns: row(['Scenario', 'Szenario'], ['Time', 'Uhrzeit'], ['What is going on', 'Was los ist']),
+        rows: [
+          row(['Cleaning round', 'Reinigungsrunde'], ['06:30', '06:30'], ['Class D clean cells and labs under guard', 'Class D reinigen unter Bewachung Zellen und Labore']),
+          row(['Morning shift', 'Frühschicht'], ['08:00', '08:00'], ['Day staff start, the night guard goes off', 'Die Tagschicht beginnt, die Nachtwache geht']),
+          row(['Test series', 'Testreihe'], ['10:00', '10:00'], ['Tests with subjects, observers behind glass', 'Tests mit Probanden, Beobachter hinter Glas']),
+          row(['Lunch', 'Mittag'], ['12:30', '12:30'], ['Canteen is full, posts are thin', 'Die Kantine ist voll, die Posten dünn']),
+          row(['Night watch', 'Nachtwache'], ['02:00', '02:00'], ['Most sleep, the watch walks its round', 'Die meisten schlafen, die Wache geht ihre Runde']),
+        ],
+      },
+      links: [{ label: { en: 'The map: Station NADIR', de: 'Die Karte: Station NADIR' }, href: NADIR_PATH }],
     },
     {
       id: 'parts',
@@ -59,52 +174,6 @@ export const qlifeArticle: Article = {
           row(['Simulation', 'Simulation'], ['Bodies, walking, doors and card readers, injuries and dangers', 'Körper, Gehen, Türen und Kartenleser, Verletzungen und Gefahren']),
         ],
       },
-    },
-    {
-      id: 'people',
-      title: { en: 'Roles', de: 'Rollen' },
-      paragraphs: [
-        {
-          en: 'Station NADIR gets 43 people across its 295 rooms. Airfield, biomes, island, race track, observatory and studio get a few workers, guards or civilians. Market and village residents keep their own day, and QLife takes over only while there is something to fear.',
-          de: 'Station NADIR bekommt 43 Personen in seinen 295 Räumen. Flugplatz, Biomes, Insel, Rennstrecke, Observatorium und Studio bekommen ein paar Arbeiter, Wachen oder Zivilisten. Markt- und Dorfbewohner behalten ihren Tag, QLife übernimmt nur, solange es etwas zu fürchten gibt.',
-        },
-      ],
-      table: {
-        caption: { en: 'How each role reacts', de: 'So reagiert jede Rolle' },
-        columns: row(['Role', 'Rolle'], ['When there is danger', 'Bei Gefahr']),
-        rows: [
-          row(['Scientist', 'Forscher'], ['Flees, raises the alarm, warns others', 'Flieht, schlägt Alarm, warnt andere']),
-          row(['Class D', 'Class D'], ['Flees, hides, tries to escape', 'Flieht, versteckt sich, versucht zu entkommen']),
-          row(['Soldier', 'Soldat'], ['Armed: holds the danger in, raises the alarm, rescues', 'Bewaffnet: dämmt die Gefahr ein, schlägt Alarm, rettet']),
-          row(['Technician', 'Techniker'], ['Flees, warns, raises the alarm', 'Flieht, warnt, schlägt Alarm']),
-          row(['Medic', 'Sanitäter'], ['Rescues the fallen first', 'Rettet zuerst die Gefallenen']),
-        ],
-      },
-    },
-    {
-      id: 'round',
-      title: { en: 'A round', de: 'Eine Runde' },
-      paragraphs: [
-        {
-          en: 'News of a danger travels by sight, noise through the next door, word of mouth, radio and, once somebody raises the alarm, the public address. After a quiet minute the alarm ends and cleaners take up the rooms where something happened. A rescuer picks up a fallen person and carries them to the infirmary.',
-          de: 'Die Nachricht von einer Gefahr verbreitet sich durch Sehen, Lärm durch die nächste Tür, Weitersagen, Funk und, sobald jemand Alarm auslöst, Durchsagen. Nach einer ruhigen Minute endet der Alarm, und Reinigungskräfte nehmen sich die betroffenen Räume vor. Ein Retter hebt eine gefallene Person auf und trägt sie auf die Krankenstation.',
-        },
-      ],
-      table: {
-        caption: { en: 'Start scenarios on Station NADIR', de: 'Startszenarien auf Station NADIR' },
-        columns: row(['Scenario', 'Szenario'], ['Time', 'Uhrzeit'], ['What is going on', 'Was los ist']),
-        rows: [
-          row(['Cleaning round', 'Reinigungsrunde'], ['06:30', '06:30'], ['Class D clean cells and labs under guard', 'Class D reinigen unter Bewachung Zellen und Labore']),
-          row(['Morning shift', 'Frühschicht'], ['08:00', '08:00'], ['Day staff start, the night guard goes off', 'Die Tagschicht beginnt, die Nachtwache geht']),
-          row(['Test series', 'Testreihe'], ['10:00', '10:00'], ['Tests with subjects, observers behind glass', 'Tests mit Probanden, Beobachter hinter Glas']),
-          row(['Lunch', 'Mittag'], ['12:30', '12:30'], ['Canteen is full, posts are thin', 'Die Kantine ist voll, die Posten dünn']),
-          row(['Night watch', 'Nachtwache'], ['02:00', '02:00'], ['Most sleep, the watch walks its round', 'Die meisten schlafen, die Wache geht ihre Runde']),
-        ],
-      },
-      links: [
-        { label: { en: 'The map: Station NADIR', de: 'Die Karte: Station NADIR' }, href: NADIR_PATH },
-        { label: { en: 'Dangers from the SCP pack', de: 'Gefahren aus dem SCP-Pack' }, href: SCP_PACK_PATH },
-      ],
     },
     {
       id: 'fast-run',
@@ -130,7 +199,6 @@ export const qlifeArticle: Article = {
           row(['Returning fire', 'Feuern'], ['An armed being sees an enemy for 6 s without a shot', 'Ein Bewaffneter 6 s lang einen Feind sieht, ohne zu schießen']),
         ],
       },
-      figure: trails,
     },
     {
       id: 'results',
@@ -147,19 +215,21 @@ export const qlifeArticle: Article = {
       },
       list: [
         { en: 'Eight seeds of 120 s with an injected danger: the alarm came 5.8 to 51.3 s after the first sighting (median 10.7 s), none of 26 flights ran towards the danger.', de: 'Acht Startwerte mit je 120 s und eingespielter Gefahr: Der Alarm kam 5,8 bis 51,3 s nach der ersten Sichtung (Median 10,7 s), keine der 26 Fluchten lief zur Gefahr hin.' },
-        { en: 'Three of those runs had one person stuck each, around the stairs. A later fix reported no stuck walkers in a repeat of that check.', de: 'In drei dieser Läufe hing je eine Person fest, im Bereich der Treppen. Nach einer Korrektur meldete eine Wiederholung dieser Prüfung keine Hänger mehr.' },
+        { en: 'Three of those runs had one person stuck each. A repeat still found three; the causes were found and addressed, which a new batch has not confirmed yet.', de: 'In drei dieser Läufe hing je eine Person fest. Eine Wiederholung fand noch immer drei; die Ursachen sind gefunden und angegangen, eine neue Serie hat das noch nicht bestätigt.' },
         { en: 'The same seed in two separate processes gave 400 identical frames and identical events.', de: 'Derselbe Startwert ergab in zwei getrennten Prozessen 400 identische Bilder und identische Ereignisse.' },
-        { en: 'Nobody fell in these runs, so rescue and getting up are not yet tested by them.', de: 'In diesen Läufen ist niemand gefallen, Rettung und Aufstehen sind damit noch nicht geprüft.' },
+        { en: 'Planning everyone’s way was brought from 5.75 to 1.46 ms per simulation step, with identical results.', de: 'Die Wegplanung aller Personen sank von 5,75 auf 1,46 ms je Simulationsschritt, bei identischem Ergebnis.' },
+        { en: 'Rescue and getting up have not been put to the test in a recorded run yet.', de: 'Rettung und Aufstehen wurden in einem aufgezeichneten Lauf noch nicht auf die Probe gestellt.' },
       ],
     },
     {
       id: 'open',
       title: { en: 'Still open', de: 'Noch offen' },
       list: [
-        { en: 'Live play, a rendered review and QLife’s own frame cost on busy maps.', de: 'Live spielen, im gerenderten Bild prüfen und den eigenen Zeitbedarf von QLife auf vollen Karten messen.' },
+        { en: 'Live play, a rendered review and QLife’s total frame cost on busy maps.', de: 'Live spielen, im gerenderten Bild prüfen und den gesamten Zeitbedarf von QLife auf vollen Karten messen.' },
         { en: 'No speech and no work motions yet: at a job a person stands.', de: 'Noch keine Sprache und keine Arbeitsbewegungen: Bei der Arbeit steht die Person.' },
-        { en: 'Keeping one person’s record through travel between built and unbuilt parts of a map.', de: 'Eine Person mit ihrem Stand durch gebaute und ungebaute Teile einer Karte führen.' },
+        { en: 'Rooms inside buildings on measured maps, and places to take the injured there.', de: 'Räume in Gebäuden auf vermessenen Karten und dort ein Ort für Verletzte.' },
         { en: 'Moving village residents’ everyday life into QLife.', de: 'Den Alltag der Dorfbewohner in QLife überführen.' },
+        { en: 'The open world itself and the steps towards it listed above.', de: 'Die offene Welt selbst und die oben genannten Schritte dorthin.' },
       ],
     },
   ],
