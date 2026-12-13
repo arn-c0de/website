@@ -48,7 +48,7 @@ test('a project feed has its own address, title and page', () => {
   const xml = buildAtomFeed([entry('q', 'done', '2026-05-02')], 'de', 'https://x.test', 30, QLINK_FEED)
   assert.match(xml, /<link rel="self" type="application\/atom\+xml" href="https:\/\/x\.test\/de\/qlink\/feed\.xml"\/>/)
   assert.match(xml, /<title>QLink — Entwicklungstagebuch<\/title>/)
-  assert.match(xml, /<link rel="alternate" type="text\/html" href="https:\/\/x\.test\/de\/qlink\/"\/>/)
+  assert.match(xml, /<link rel="alternate" type="text\/html" href="https:\/\/x\.test\/de\/projects\/qlink\/"\/>/)
 })
 
 test("a post's picture goes in as an enclosure, an 18+ still never", () => {

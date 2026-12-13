@@ -189,7 +189,7 @@ export function RootDocument({
               <summary>Pages / Seiten</summary>
               <ul>
                 <li>
-                  <a href={asset('/qlink/')}>QLink</a>
+                  <a href={asset('/projects/qlink/')}>QLink</a>
                 </li>
                 <li>
                   <a href={asset('/deepvision/')}>DeepVision-Web</a>

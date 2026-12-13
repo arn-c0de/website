@@ -4,6 +4,9 @@ import { join } from 'node:path'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import ProjectPage from '@/components/ProjectPage'
+import QLinkPage from '@/components/QLinkPage'
+import { QLINK_REPO } from '@/lib/qlinkPath'
+import { qlinkMetadata } from '@/lib/routes/qlink'
 import { OG_IMAGE, SITE_URL } from '@/lib/basePath'
 import type { Locale } from '@/lib/i18n'
 import { localePath, pageAlternates } from '@/lib/localeRoutes'
@@ -46,6 +49,7 @@ function find(slug: string) {
 export function projectMetadata(slugParam: string, locale: Locale): Metadata {
   const project = find(slugParam)
   if (!project) return {}
+  if (project.name === QLINK_REPO) return qlinkMetadata(locale)
   const slug = projectSlug(project)
   const path = `/projects/${slug}/`
   const url = `${SITE_URL}${localePath(path, locale)}`
@@ -98,6 +102,15 @@ export function ProjectRoute({ slug, locale }: { slug: string; locale: Locale })
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
       <Breadcrumbs section="projects" name={project.title} path={`/projects/${projectSlug(project)}/`} locale={locale} />
+      {project.name === QLINK_REPO ? (
+        <QLinkPage
+          readme={bakedReadme(project.name)}
+          docs={bakedDocs(project.name)}
+          history={historyOf(historyData as HistoryFile, project.name)}
+          historyUntil={new Date().toISOString().slice(0, 10)}
+          locale={locale}
+        />
+      ) : (
       <ProjectPage
         name={project.name}
         readme={bakedReadme(project.name)}
@@ -107,6 +120,7 @@ export function ProjectRoute({ slug, locale }: { slug: string; locale: Locale })
         historyUntil={new Date().toISOString().slice(0, 10)}
         locale={locale}
       />
+      )}
     </>
   )
 }

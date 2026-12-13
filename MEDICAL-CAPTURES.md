@@ -1,7 +1,7 @@
 # Medical page captures
 
 `lib/qlinkMedicalCaptures.ts` records the UTC render time, original PNG hash,
-review-relative source file and dimensions for each image on `/qlink/medical/`.
+review-relative source file and dimensions for each image on `/projects/qlink/medical/`.
 The shared `Capture` component prints the original time below every figure in
 both languages. Never replace that time with a conversion, file-copy or deploy time.
 

@@ -1,7 +1,7 @@
-import { QLinkMedicalRoute, qlinkMedicalMetadata } from '@/lib/routes/qlinkMedical'
+import MovedPage, { movedMetadata } from '@/components/MovedPage'
 
-export const metadata = qlinkMedicalMetadata('en')
+export const metadata = movedMetadata('/projects/qlink/medical/')
 
 export default function Page() {
-  return <QLinkMedicalRoute locale="en" />
+  return <MovedPage to="/projects/qlink/medical/" />
 }

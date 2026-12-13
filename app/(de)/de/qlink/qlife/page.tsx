@@ -1,9 +1,7 @@
-import QLinkArticlePage from '@/components/QLinkArticlePage'
-import { qlifeArticle } from '@/lib/qlinkQlife'
-import { articleMetadata } from '@/lib/routes/qlinkArticle'
+import MovedPage, { movedMetadata } from '@/components/MovedPage'
 
-export const metadata = articleMetadata(qlifeArticle, 'de')
+export const metadata = movedMetadata('/de/projects/qlink/qlife/')
 
 export default function Page() {
-  return <QLinkArticlePage article={qlifeArticle} locale="de" />
+  return <MovedPage to="/de/projects/qlink/qlife/" />
 }

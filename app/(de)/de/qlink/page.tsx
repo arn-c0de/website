@@ -1,7 +1,7 @@
-import { QLinkRoute, qlinkMetadata } from '@/lib/routes/qlink'
+import MovedPage, { movedMetadata } from '@/components/MovedPage'
 
-export const metadata = qlinkMetadata('de')
+export const metadata = movedMetadata('/de/projects/qlink/')
 
 export default function Page() {
-  return <QLinkRoute locale="de" />
+  return <MovedPage to="/de/projects/qlink/" />
 }

@@ -10,8 +10,13 @@ import { QLINK_FEED } from '@/lib/feed'
 import { MEDICAL_PATH, MEDICAL_TITLE } from '@/lib/qlinkMedicalLink'
 import { NADIR_PATH, NADIR_TITLE, PACKS_PATH, PACKS_TITLE, QLIFE_PATH, QLIFE_TITLE } from '@/lib/qlinkArticle'
 import { snapshotProjects } from '@/lib/github'
+import { QLINK_REPO } from '@/lib/qlinkPath'
 import { I18nProvider, useI18n, type Locale } from '@/lib/i18n'
-import { projectHref } from '@/lib/projectPages'
+import { languageHue, formatMonth } from '@/lib/format'
+import type { PreparedReadme } from '@/lib/readmeHtml'
+import type { RepoDoc } from '@/lib/repoDocs'
+import type { HistoryPoint } from '@/lib/history'
+import { latestRelease } from '@/lib/releases'
 import { YOUTUBE } from '@/lib/socials'
 import type { Project } from '@/lib/types'
 import {
@@ -38,29 +43,38 @@ import {
   IndieDbIcon,
 } from './Icons'
 import PageChrome, { CopyPageLink } from './PageChrome'
+import HistoryChart from './HistoryChart'
+import { ReleaseSection, RepoDocSection } from './ProjectPage'
+import Readme from './Readme'
+import RelativeTime from './RelativeTime'
 import { YouTubeFigure } from './TimelinePane'
 
 const loadRequest = () => import('./RequestModal')
 const RequestModal = dynamic(loadRequest)
 const QLinkWorldMaps = dynamic(() => import('./QLinkWorldMaps'))
 
-/** The repository the QLink entries and the project page belong to. */
-export const QLINK_REPO = 'QLink-preview'
-
 /**
  * QLink in one place: what it is, the newest video, where it stands on the
  * roadmap, every video so far, and how to help. Everything comes from the
  * timeline config, so a new entry there shows up here without touching this.
  */
-export default function QLinkPage({ locale }: { locale: Locale }) {
+export default function QLinkPage({ locale, ...repo }: { locale: Locale } & RepoData) {
   return (
     <I18nProvider locale={locale}>
-      <Content />
+      <Content {...repo} />
     </I18nProvider>
   )
 }
 
-function Content() {
+/** What the build read from the repository, as every project page shows it. */
+interface RepoData {
+  readme: PreparedReadme | null
+  docs: RepoDoc[]
+  history: HistoryPoint[]
+  historyUntil: string | null
+}
+
+function Content({ readme, docs, history, historyUntil }: RepoData) {
   const { t, locale, labels, href } = useI18n()
   const projects = useMemo(() => snapshotProjects(), [])
   const project = projects.find((p) => p.name === QLINK_REPO)
@@ -120,11 +134,6 @@ function Content() {
               {t('Repository')}
             </a>
           )}
-          {project && (
-            <a className="btn" href={projectHref(project, locale)}>
-              {t('Project page')}
-            </a>
-          )}
           <a className="btn btn--youtube" href={YOUTUBE.href} target="_blank" rel="me noopener noreferrer">
             <YouTubeIcon />
             {t('YouTube channel')}
@@ -181,6 +190,7 @@ function Content() {
             ['roadmap', t('Roadmap')],
             ['world-maps', t('2D world maps')],
             ['contribute', t('Contribute assets')],
+            ['repository', t('Repository')],
           ].map((item) => item && (
             <a key={item[0]} href={`#${item[0]}`}>{item[1]}</a>
           ))}
@@ -347,8 +357,60 @@ function Content() {
         <QLinkWorldMaps />
 
         <ContributeAssets home={home} projects={projects} />
+
+        {project && <RepositorySection project={project} readme={readme} docs={docs} history={history} historyUntil={historyUntil} />}
       </article>
     </PageChrome>
+  )
+}
+
+/** The repository's numbers, releases and files, folded below the curated page. */
+function RepositorySection({ project, readme, docs, history, historyUntil }: RepoData & { project: Project }) {
+  const { t, locale } = useI18n()
+  const release = latestRelease(project.name)
+  return (
+    <section className="qlp__section" id="repository" aria-labelledby="repository-title">
+      <h2 className="pp-label" id="repository-title">{t('Repository')}</h2>
+      <div className="metrics pp-metrics">
+        <div className="metric">
+          <div className="metric__v">{project.stargazers_count}</div>
+          <div className="metric__k">{t('Stars')}</div>
+        </div>
+        <div className="metric">
+          <div className="metric__v">{project.forks_count}</div>
+          <div className="metric__k">{t('Forks')}</div>
+        </div>
+        <div className="metric">
+          <div className="metric__v metric__v--text">{formatMonth(project.created_at, locale)}</div>
+          <div className="metric__k">{t('Created')}</div>
+        </div>
+        <div className="metric">
+          <div className="metric__v metric__v--text"><RelativeTime iso={project.pushed_at} locale={locale} /></div>
+          <div className="metric__k">{t('Last push')}</div>
+        </div>
+      </div>
+      {project.language && (
+        <p className="post__meta">
+          <span className="lang" style={{ '--hue': languageHue(project.language) } as React.CSSProperties}>
+            <span className="lang__dot" />
+            {project.language}
+          </span>
+        </p>
+      )}
+      <HistoryChart points={history} until={historyUntil} />
+      {release && <ReleaseSection release={release} />}
+      <div className="pp-readme">
+        <details>
+          <summary className="pp-doc__summary">
+            <h3 className="pp-label">{t('Readme')}</h3>
+          </summary>
+          <Readme project={project} prerendered={readme} />
+        </details>
+        {docs.map((doc) => (
+          <RepoDocSection key={doc.path} doc={doc} repoUrl={project.html_url} />
+        ))}
+      </div>
+    </section>
   )
 }
 

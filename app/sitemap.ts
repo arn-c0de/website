@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next'
+import { QLINK_PATH } from '@/lib/qlinkPath'
 import { SITE_URL } from '@/lib/basePath'
 import { snapshotProjects } from '@/lib/github'
 import { localePath } from '@/lib/localePath'
@@ -38,7 +39,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const entries = allTimelineEntries(snapshotProjects())
   const pages: Page[] = [
     { path: '/', changeFrequency: 'weekly', priority: 1 },
-    { path: '/qlink/', lastModified: newest(entries.filter((e) => e.project === 'QLink-preview')), changeFrequency: 'weekly', priority: 0.9 },
+    { path: QLINK_PATH, lastModified: newest(entries.filter((e) => e.project === 'QLink-preview')), changeFrequency: 'weekly', priority: 0.9 },
     { path: MEDICAL_PATH, changeFrequency: 'monthly', priority: 0.8 },
     { path: NADIR_PATH, changeFrequency: 'weekly', priority: 0.8 },
     { path: QLIFE_PATH, changeFrequency: 'monthly', priority: 0.8 },
@@ -46,7 +47,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: SCP_PACK_PATH, changeFrequency: 'monthly', priority: 0.7 },
     { path: '/deepvision/', changeFrequency: 'monthly', priority: 0.8 },
     { path: '/agent-office/', changeFrequency: 'monthly', priority: 0.8 },
-    ...pageProjects().map(
+    ...pageProjects()
+      .filter((p) => `/projects/${projectSlug(p)}/` !== QLINK_PATH)
+      .map(
       (p): Page => ({
         path: `/projects/${projectSlug(p)}/`,
         lastModified: p.pushed_at || undefined,

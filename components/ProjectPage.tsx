@@ -144,11 +144,6 @@ function Content({
               {link.label}
             </SiteLink>
           ))}
-          {project.name === 'QLink-preview' && (
-            <a className="btn" href={href('/qlink/')}>
-              {t('Videos, roadmap and more')}
-            </a>
-          )}
           <CopyPageLink />
         </div>
 
@@ -173,40 +168,7 @@ function Content({
 
         <HistoryChart points={history} until={historyUntil} />
 
-        {release && (
-          <section className="pp-release">
-            <h2 className="pp-label">{t('Latest release')}</h2>
-            <p className="pp-release__head">
-              <a href={release.url} target="_blank" rel="noopener noreferrer">
-                {release.name}
-              </a>
-              {release.name !== release.tag && <span className="mono">{release.tag}</span>}
-              {release.date && <span>{formatTimelineDate(release.date, locale)}</span>}
-              {release.prerelease && <span className="card__flag card__flag--preview">{t('Pre-release')}</span>}
-            </p>
-            {release.assets.length > 0 ? (
-              <ul className="pp-release__files">
-                {release.assets.map((a) => (
-                  <li key={a.url}>
-                    <a href={a.url} rel="noopener noreferrer">
-                      <span className="pp-release__file">{a.name}</span>
-                      <span className="pp-release__size">{formatBytes(a.size)}</span>
-                      <span className="pp-release__get">{t('Download')}</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="pp-release__none">{t('Source code only — download it from the release page.')}</p>
-            )}
-            {release.notes && (
-              <details className="pp-release__notes">
-                <summary>{t('Release notes')}</summary>
-                <div className="readme" dangerouslySetInnerHTML={{ __html: release.notes }} />
-              </details>
-            )}
-          </section>
-        )}
+        {release && <ReleaseSection release={release} />}
 
         <div className="pp-body">
           <section className="pp-readme">
@@ -320,6 +282,45 @@ function Content({
   )
 }
 
+/** The newest release with its files and notes. */
+export function ReleaseSection({ release }: { release: NonNullable<ReturnType<typeof latestRelease>> }) {
+  const { t, locale } = useI18n()
+  return (
+    <section className="pp-release">
+      <h2 className="pp-label">{t('Latest release')}</h2>
+      <p className="pp-release__head">
+        <a href={release.url} target="_blank" rel="noopener noreferrer">
+          {release.name}
+        </a>
+        {release.name !== release.tag && <span className="mono">{release.tag}</span>}
+        {release.date && <span>{formatTimelineDate(release.date, locale)}</span>}
+        {release.prerelease && <span className="card__flag card__flag--preview">{t('Pre-release')}</span>}
+      </p>
+      {release.assets.length > 0 ? (
+        <ul className="pp-release__files">
+          {release.assets.map((a) => (
+            <li key={a.url}>
+              <a href={a.url} rel="noopener noreferrer">
+                <span className="pp-release__file">{a.name}</span>
+                <span className="pp-release__size">{formatBytes(a.size)}</span>
+                <span className="pp-release__get">{t('Download')}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="pp-release__none">{t('Source code only — download it from the release page.')}</p>
+      )}
+      {release.notes && (
+        <details className="pp-release__notes">
+          <summary>{t('Release notes')}</summary>
+          <div className="readme" dangerouslySetInnerHTML={{ __html: release.notes }} />
+        </details>
+      )}
+    </section>
+  )
+}
+
 const DOC_LABEL: Record<DocKind, string> = {
   roadmap: 'Roadmap',
   milestones: 'Milestones',
@@ -332,7 +333,7 @@ const DOC_LABEL: Record<DocKind, string> = {
  * A markdown file from the repo under the readme. Roadmap and milestones
  * open, the rest folded; images stay parked until the visitor asks.
  */
-function RepoDocSection({ doc, repoUrl }: { doc: RepoDoc; repoUrl: string }) {
+export function RepoDocSection({ doc, repoUrl }: { doc: RepoDoc; repoUrl: string }) {
   const { t } = useI18n()
   const [imagesShown, setImagesShown] = useState(false)
   const url = `${repoUrl}/blob/HEAD/${doc.path}`

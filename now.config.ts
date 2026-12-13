@@ -65,7 +65,7 @@ export const now: { reviewed: string; items: NowItem[] } = {
     },
     {
       name: 'QLink',
-      href: '/qlink/',
+      href: '/projects/qlink/',
       about: {
         en: 'Rust sandbox engine for Linux, currently building bedside care and patient transport',
         de: 'Sandbox-Engine in Rust für Linux, derzeit mit Fokus auf Patientenversorgung und -transport',

@@ -154,7 +154,7 @@ export const packsArticle: Article = {
           de: 'Ein Inhaltspaket ist optional. Es ergänzt die Engine um Missionen, Figuren, Kleidung, Dialoge und Szenen und bringt eigene Nachweise und Lizenzhinweise mit. Die Engine läuft auch ohne.',
         },
       ],
-      links: [{ label: { en: 'Contribute to packs', de: 'Bei Packs mitmachen' }, href: '/qlink/#contribute' }],
+      links: [{ label: { en: 'Contribute to packs', de: 'Bei Packs mitmachen' }, href: '/projects/qlink/#contribute' }],
     },
     {
       id: 'scp',

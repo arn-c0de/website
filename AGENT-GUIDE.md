@@ -27,7 +27,7 @@ server and no database; everything the site says is in the repository.
 | Translate a UI label | `lib/i18n-de.ts` → `DE` (key = the English text) | 1 min |
 | Give a repo an icon | `images/repo_icons/<repo>.png` → `node scripts/generate-repo-icons.mjs` | 3 min |
 | Give a private project an icon (light + dark) | `public/projects/<name>/` + `icon`/`iconDark` in `lib/privateProjects.ts` | 5 min |
-| Add a page of its own (like `/qlink/`, `/deepvision/`) | see [New page](#a-new-page-of-its-own) | 20 min |
+| Add a page of its own (like `/projects/qlink/`, `/deepvision/`) | see [New page](#a-new-page-of-its-own) | 20 min |
 | Redraw the site and project link-preview cards (commit them) | `node --import ./scripts/test-setup.mjs scripts/generate-og.mjs` | 3 min |
 | Link-preview cards of timeline posts | nothing: the deploy draws them (`generate-og.mjs --posts`) | 0 min |
 | Change contact channels, socials | `lib/socials.ts`, `components/ContactPane.tsx` | 5 min |
@@ -125,7 +125,7 @@ date. `npm run content:audit` lists overdue plans and stale `now` entries.
 
 ### A new page of its own
 
-Model it on `/deepvision/` (static content) or `/qlink/` (built from the timeline):
+Model it on `/deepvision/` (static content) or `/projects/qlink/` (built from the timeline):
 
 1. `components/<Name>Page.tsx`: `'use client'`, wraps `<Content />` in
    `<I18nProvider locale={locale}>` and `<PageChrome back={…}>`. Texts through `t(…)`, links

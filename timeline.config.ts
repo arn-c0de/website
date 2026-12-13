@@ -235,7 +235,7 @@ export const qlinkHelp: NonNullable<TimelineEntry['help']> = {
     { en: 'Texturing', de: 'Texturierung' },
     { en: 'Content Packs', de: 'Content Packs' },
   ],
-  href: 'https://arn-c0de.de/qlink/#contribute',
+  href: 'https://arn-c0de.de/projects/qlink/#contribute',
 }
 
 const timeline: TimelineEntry[] = [
@@ -1402,7 +1402,7 @@ const timeline: TimelineEntry[] = [
     },
     layout: 'image-right',
     media: [{ src: '/medical/hospital.webp', alt: { en: 'A patient on the Hospital treatment couch beside an examination lamp, patient monitor and instrument trolley', de: 'Ein Patient auf der Behandlungsliege im Hospital neben Untersuchungslampe, Patientenmonitor und Instrumentenwagen' } }],
-    links: [{ label: 'Medical V0.2', href: 'https://arn-c0de.de/qlink/medical/' }],
+    links: [{ label: 'Medical V0.2', href: 'https://arn-c0de.de/projects/qlink/medical/' }],
     tags: ['health-simulation', 'gamedev'],
     project: 'QLink-preview',
   },
@@ -1420,7 +1420,7 @@ const timeline: TimelineEntry[] = [
       de: 'Die Trage hat schwenkbare Rollen, eine verstellbare Höhe und eine neigbare Rückenlehne. Hinter den Hecktüren des Rettungswagens liegen ein begehbarer Patientenraum und die Bodenhalterung für die Trage. Offline-Tests prüfen das Einladen, die Fahrt und das Ausladen.',
     },
     layout: 'text',
-    links: [{ label: 'Medical V0.2', href: 'https://arn-c0de.de/qlink/medical/#transport' }],
+    links: [{ label: 'Medical V0.2', href: 'https://arn-c0de.de/projects/qlink/medical/#transport' }],
     tags: ['health-simulation', 'vehicles'],
     project: 'QLink-preview',
   },
@@ -1495,7 +1495,7 @@ const timeline: TimelineEntry[] = [
       de: 'Das Ziel ist eine gemeinsame Welt, in der Menschen leben und die sie mitgestalten können. Siedlungen und ihre Umgebung sollen Wohnhäuser, Läden, Werkstätten und Wege durch gewöhnliche Reisen verbinden. Gegenstände, Beziehungen und Reparaturen sollen über eine einzelne Aktivität hinaus Bedeutung haben. Weltgröße, unterstützte Spielerzahlen und viele Regeln sind noch offen.\n\nDie Gilde soll Spieler und NPCs an denselben Treffpunkt bringen: Begleiter finden, Gruppen bilden, Liefer- oder Rettungsaufträge annehmen sowie Ansehen und Ränge erwerben. Aufträge sollen tatsächliche Güter und finanzierte Belohnungen nutzen. Der vorgeschlagene erste Nachweis ist eine Lieferung, deren Bestandsänderungen, Eigentum und Belohnung genau einmal verbucht werden und Neustart und Neuverbindung überstehen. Diese Mechaniken sind gewünschte Vision und vorläufiges Konzept, noch keine nachgewiesenen Funktionen.\n\nDer vorgeschlagene Weg beginnt mit einer lokal zusammenhängenden Siedlung und Route. Danach folgen ein gemeinsam spielbarer Ausschnitt, passende Nachbarregionen sowie weitere Aktivitäten und Werkzeuge für eigene Inhalte. Diese Reihenfolge ist vorläufig und hat keine zugesagten Termine. Die aktuellen Vorführungen bleiben getrennte Entwicklungsszenen; sie belegen noch keine zusammenhängende persistente Online-Welt.\n\nDie bisherigen Roadmap-Termine sind aufgehoben. Öffentlicher Release und Beta sind TBA, die übrigen technischen Meilensteine haben noch keine Liefertermine.',
     },
     layout: 'text',
-    links: [{ label: { en: 'World vision', de: 'Weltvision' }, href: 'https://arn-c0de.de/qlink/#vision' }],
+    links: [{ label: { en: 'World vision', de: 'Weltvision' }, href: 'https://arn-c0de.de/projects/qlink/#vision' }],
     tags: ['qlink', 'vision', 'sandbox', 'persistent-world'],
     project: 'QLink-preview',
   },
@@ -1558,8 +1558,8 @@ const timeline: TimelineEntry[] = [
     media: [{ src: '/timeline/qlink-station-nadir-a-windowless-underground-lab.webp', alt: { en: 'Offline QLink render on an airfield, not inside Station NADIR: a character in a yellow hazmat suit with respirator aims a carbine, shown from three angles', de: 'Offline-Render aus QLink auf einem Flugfeld, nicht aus Station NADIR: eine Figur im gelben Schutzanzug mit Atemmaske zielt mit einem Karabiner, aus drei Blickwinkeln' } }, { src: '/timeline/qlink-station-nadir-a-windowless-underground-lab-2.webp', alt: { en: 'Offline QLink render on an airfield, not inside Station NADIR: a character in a yellow hazmat suit with respirator aims a carbine, shown from three angles', de: 'Offline-Render aus QLink auf einem Flugfeld, nicht aus Station NADIR: eine Figur im gelben Schutzanzug mit Atemmaske zielt mit einem Karabiner, aus drei Blickwinkeln' } }, { src: '/timeline/qlink-station-nadir-a-windowless-underground-lab-3.webp', alt: { en: 'Offline QLink render on an airfield, not inside Station NADIR: a character in a yellow hazmat suit with respirator aims a carbine, shown from three angles', de: 'Offline-Render aus QLink auf einem Flugfeld, nicht aus Station NADIR: eine Figur im gelben Schutzanzug mit Atemmaske zielt mit einem Karabiner, aus drei Blickwinkeln' } }, { src: '/timeline/qlink-station-nadir-a-windowless-underground-lab-4.webp', alt: { en: 'Offline QLink render on an airfield, not inside Station NADIR: a character in a yellow hazmat suit with respirator aims a carbine, shown from three angles', de: 'Offline-Render aus QLink auf einem Flugfeld, nicht aus Station NADIR: eine Figur im gelben Schutzanzug mit Atemmaske zielt mit einem Karabiner, aus drei Blickwinkeln' } }],
     tags: ['qlink', 'gamedev', 'procgen'],
     links: [
-      { label: { en: 'Station NADIR: plans and renders', de: 'Station NADIR: Grundrisse und Render' }, href: 'https://arn-c0de.de/qlink/nadir/' },
-      { label: { en: 'QLife: the life simulation', de: 'QLife: die Lebenssimulation' }, href: 'https://arn-c0de.de/qlink/qlife/' },
+      { label: { en: 'Station NADIR: plans and renders', de: 'Station NADIR: Grundrisse und Render' }, href: 'https://arn-c0de.de/projects/qlink/nadir/' },
+      { label: { en: 'QLife: the life simulation', de: 'QLife: die Lebenssimulation' }, href: 'https://arn-c0de.de/projects/qlink/qlife/' },
     ],
     project: 'QLink-preview',
   },

@@ -1,5 +1,6 @@
 'use client'
 
+import { QLINK_PATH } from '@/lib/qlinkPath'
 import { asset } from '@/lib/basePath'
 import { I18nProvider, useI18n, type Locale } from '@/lib/i18n'
 import {
@@ -52,7 +53,7 @@ function MedicalContent() {
   const { href, locale, t } = useI18n()
 
   return (
-    <PageChrome back={{ href: href('/qlink/'), label: 'QLink' }} action={<CopyPageLink />}>
+    <PageChrome back={{ href: href(QLINK_PATH), label: 'QLink' }} action={<CopyPageLink />}>
       <article className="pane medical">
         <header className="medical__hero">
           <div className="pp-head__text">

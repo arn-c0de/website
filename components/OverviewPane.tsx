@@ -1,5 +1,6 @@
 'use client'
 
+import { QLINK_PATH } from '@/lib/qlinkPath'
 import SmoothImg from './SmoothImg'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { asset } from '@/lib/basePath'
@@ -142,7 +143,7 @@ export default function OverviewPane({
         <aside className="now" aria-labelledby="now-title">
           <p className="now__label">{t('Currently building')}</p>
           <h2 className="now__title" id="now-title">
-            <a className="now__link" href={href('/qlink/')}>
+            <a className="now__link" href={href(QLINK_PATH)}>
               {qlinkIcon && <img className="now__icon" src={qlinkIcon} alt="" width={40} height={40} />}
               QLink
               <ArrowIcon />
@@ -154,7 +155,7 @@ export default function OverviewPane({
             <span aria-hidden> · </span>
             <a className="now__more" href={href(MEDICAL_PATH)}>{MEDICAL_TITLE}</a>
             <span aria-hidden> · </span>
-            <a className="now__more" href={href('/qlink/')}>
+            <a className="now__more" href={href(QLINK_PATH)}>
               {t('Videos, roadmap and more')}
             </a>
           </p>

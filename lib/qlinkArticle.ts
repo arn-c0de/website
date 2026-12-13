@@ -38,14 +38,14 @@ export type Article = {
   sections: ArticleSection[]
 }
 
-export const NADIR_PATH = '/qlink/nadir/'
+export const NADIR_PATH = '/projects/qlink/nadir/'
 export const NADIR_TITLE = 'Station NADIR'
-export const QLIFE_PATH = '/qlink/qlife/'
+export const QLIFE_PATH = '/projects/qlink/qlife/'
 export const QLIFE_TITLE = 'QLife'
 
-export const PACKS_PATH = '/qlink/packs/'
+export const PACKS_PATH = '/projects/qlink/packs/'
 export const PACKS_TITLE = 'Content Packs'
-export const SCP_PACK_PATH = '/qlink/packs/scp/'
+export const SCP_PACK_PATH = '/projects/qlink/packs/scp/'
 export const SCP_PACK_TITLE = 'SCP Pack'
 
 export const same = (s: string): Text => ({ en: s, de: s })

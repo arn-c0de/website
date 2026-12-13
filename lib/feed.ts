@@ -75,7 +75,7 @@ export const QLINK_FEED: FeedSpec = {
     de: 'Fortschritt, Videos und Releases von QLink, der Rust-Engine für Linux und Quest 3.',
   },
   path: { en: '/qlink/feed.xml', de: '/de/qlink/feed.xml' },
-  page: '/qlink/',
+  page: '/projects/qlink/',
   project: 'QLink-preview',
 }
 
