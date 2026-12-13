@@ -1,4 +1,4 @@
-import { NADIR_PATH, QLIFE_PATH, QLIFE_TITLE, same, type Article, type ArticleFigure } from './qlinkArticle'
+import { NADIR_PATH, PACKS_PATH, QLIFE_PATH, QLIFE_TITLE, same, type Article, type ArticleFigure } from './qlinkArticle'
 
 const trails: ArticleFigure = {
   src: '/qlink/qlife/trails-b2.svg',
@@ -101,7 +101,10 @@ export const qlifeArticle: Article = {
           row(['Night watch', 'Nachtwache'], ['02:00', '02:00'], ['Most sleep, the watch walks its round', 'Die meisten schlafen, die Wache geht ihre Runde']),
         ],
       },
-      links: [{ label: { en: 'The map: Station NADIR', de: 'Die Karte: Station NADIR' }, href: NADIR_PATH }],
+      links: [
+        { label: { en: 'The map: Station NADIR', de: 'Die Karte: Station NADIR' }, href: NADIR_PATH },
+        { label: { en: 'Dangers from the SCP pack', de: 'Gefahren aus dem SCP-Pack' }, href: PACKS_PATH },
+      ],
     },
     {
       id: 'fast-run',

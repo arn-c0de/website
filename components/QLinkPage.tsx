@@ -8,7 +8,7 @@ import { CARD_SIZES } from '@/lib/images'
 import { QLINK_ASSET_AREAS, type QLinkAssetAreaId } from '@/lib/request'
 import { QLINK_FEED } from '@/lib/feed'
 import { MEDICAL_PATH, MEDICAL_TITLE } from '@/lib/qlinkMedicalLink'
-import { NADIR_PATH, NADIR_TITLE, QLIFE_PATH, QLIFE_TITLE } from '@/lib/qlinkArticle'
+import { NADIR_PATH, NADIR_TITLE, PACKS_PATH, PACKS_TITLE, QLIFE_PATH, QLIFE_TITLE } from '@/lib/qlinkArticle'
 import { snapshotProjects } from '@/lib/github'
 import { I18nProvider, useI18n, type Locale } from '@/lib/i18n'
 import { projectHref } from '@/lib/projectPages'
@@ -147,6 +147,10 @@ function Content() {
           </a>
           <a className="btn" href={href(QLIFE_PATH)}>
             {QLIFE_TITLE}
+            <ArrowIcon />
+          </a>
+          <a className="btn" href={href(PACKS_PATH)}>
+            {PACKS_TITLE}
             <ArrowIcon />
           </a>
           <CopyPageLink />

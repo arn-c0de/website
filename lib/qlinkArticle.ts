@@ -41,4 +41,7 @@ export const NADIR_TITLE = 'Station NADIR'
 export const QLIFE_PATH = '/qlink/qlife/'
 export const QLIFE_TITLE = 'QLife'
 
+export const PACKS_PATH = '/qlink/packs/'
+export const PACKS_TITLE = 'Content Packs'
+
 export const same = (s: string): Text => ({ en: s, de: s })
