@@ -1557,6 +1557,10 @@ const timeline: TimelineEntry[] = [
     layout: 'gallery',
     media: [{ src: '/timeline/qlink-station-nadir-a-windowless-underground-lab.webp', alt: { en: 'Offline QLink render on an airfield, not inside Station NADIR: a character in a yellow hazmat suit with respirator aims a carbine, shown from three angles', de: 'Offline-Render aus QLink auf einem Flugfeld, nicht aus Station NADIR: eine Figur im gelben Schutzanzug mit Atemmaske zielt mit einem Karabiner, aus drei Blickwinkeln' } }, { src: '/timeline/qlink-station-nadir-a-windowless-underground-lab-2.webp', alt: { en: 'Offline QLink render on an airfield, not inside Station NADIR: a character in a yellow hazmat suit with respirator aims a carbine, shown from three angles', de: 'Offline-Render aus QLink auf einem Flugfeld, nicht aus Station NADIR: eine Figur im gelben Schutzanzug mit Atemmaske zielt mit einem Karabiner, aus drei Blickwinkeln' } }, { src: '/timeline/qlink-station-nadir-a-windowless-underground-lab-3.webp', alt: { en: 'Offline QLink render on an airfield, not inside Station NADIR: a character in a yellow hazmat suit with respirator aims a carbine, shown from three angles', de: 'Offline-Render aus QLink auf einem Flugfeld, nicht aus Station NADIR: eine Figur im gelben Schutzanzug mit Atemmaske zielt mit einem Karabiner, aus drei Blickwinkeln' } }, { src: '/timeline/qlink-station-nadir-a-windowless-underground-lab-4.webp', alt: { en: 'Offline QLink render on an airfield, not inside Station NADIR: a character in a yellow hazmat suit with respirator aims a carbine, shown from three angles', de: 'Offline-Render aus QLink auf einem Flugfeld, nicht aus Station NADIR: eine Figur im gelben Schutzanzug mit Atemmaske zielt mit einem Karabiner, aus drei Blickwinkeln' } }],
     tags: ['qlink', 'gamedev', 'procgen'],
+    links: [
+      { label: { en: 'Station NADIR: plans and renders', de: 'Station NADIR: Grundrisse und Render' }, href: 'https://arn-c0de.de/qlink/nadir/' },
+      { label: { en: 'QLife: the life simulation', de: 'QLife: die Lebenssimulation' }, href: 'https://arn-c0de.de/qlink/qlife/' },
+    ],
     project: 'QLink-preview',
   },
 ]

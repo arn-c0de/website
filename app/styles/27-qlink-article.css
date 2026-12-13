@@ -1,0 +1,30 @@
+/* ── QLink article pages (Station NADIR, QLife) ───────────────────────── */
+
+.qla .qlp__facts {
+  margin-block: 24px 0;
+}
+
+.qla .dtable__table thead th {
+  text-align: start;
+}
+
+.qla__list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-inline-start: 20px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.qla__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 18px;
+}
+
+.medical__body .dtable + .qla__list,
+.medical__body p + .dtable {
+  margin-top: 18px;
+}
