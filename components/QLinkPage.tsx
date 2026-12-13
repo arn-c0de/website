@@ -2,7 +2,7 @@
 
 import SmoothImg from './SmoothImg'
 import dynamic from 'next/dynamic'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { asset } from '@/lib/basePath'
 import { CARD_SIZES } from '@/lib/images'
 import { QLINK_ASSET_AREAS, type QLinkAssetAreaId } from '@/lib/request'
@@ -12,11 +12,9 @@ import { NADIR_PATH, NADIR_TITLE, PACKS_PATH, PACKS_TITLE, QLIFE_PATH, QLIFE_TIT
 import { snapshotProjects } from '@/lib/github'
 import { QLINK_REPO } from '@/lib/qlinkPath'
 import { I18nProvider, useI18n, type Locale } from '@/lib/i18n'
-import { languageHue, formatMonth } from '@/lib/format'
 import type { PreparedReadme } from '@/lib/readmeHtml'
 import type { RepoDoc } from '@/lib/repoDocs'
 import type { HistoryPoint } from '@/lib/history'
-import { latestRelease } from '@/lib/releases'
 import { YOUTUBE } from '@/lib/socials'
 import type { Project } from '@/lib/types'
 import {
@@ -43,15 +41,13 @@ import {
   IndieDbIcon,
 } from './Icons'
 import PageChrome, { CopyPageLink } from './PageChrome'
-import HistoryChart from './HistoryChart'
-import { ReleaseSection, RepoDocSection } from './ProjectPage'
-import Readme from './Readme'
-import RelativeTime from './RelativeTime'
 import { YouTubeFigure } from './TimelinePane'
 
 const loadRequest = () => import('./RequestModal')
 const RequestModal = dynamic(loadRequest)
 const QLinkWorldMaps = dynamic(() => import('./QLinkWorldMaps'))
+// Loaded on the way down: its chart and readme code would otherwise weigh on the first view.
+const QLinkRepository = dynamic(() => import('./QLinkRepository'), { ssr: false })
 
 /**
  * QLink in one place: what it is, the newest video, where it stands on the
@@ -67,7 +63,7 @@ export default function QLinkPage({ locale, ...repo }: { locale: Locale } & Repo
 }
 
 /** What the build read from the repository, as every project page shows it. */
-interface RepoData {
+export interface RepoData {
   readme: PreparedReadme | null
   docs: RepoDoc[]
   history: HistoryPoint[]
@@ -358,59 +354,38 @@ function Content({ readme, docs, history, historyUntil }: RepoData) {
 
         <ContributeAssets home={home} projects={projects} />
 
-        {project && <RepositorySection project={project} readme={readme} docs={docs} history={history} historyUntil={historyUntil} />}
+        {project && (
+          <NearView id="repository">
+            <QLinkRepository project={project} readme={readme} docs={docs} history={history} historyUntil={historyUntil} />
+          </NearView>
+        )}
       </article>
     </PageChrome>
   )
 }
 
-/** The repository's numbers, releases and files, folded below the curated page. */
-function RepositorySection({ project, readme, docs, history, historyUntil }: RepoData & { project: Project }) {
-  const { t, locale } = useI18n()
-  const release = latestRelease(project.name)
+/** Renders its children once the reader gets close; until then it only holds the anchor. */
+function NearView({ id, children }: { id: string; children: React.ReactNode }) {
+  const [near, setNear] = useState(false)
+  const ref = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const node = ref.current
+    if (!node) return
+    const observer = new IntersectionObserver(
+      (seen) => {
+        if (seen.some((s) => s.isIntersecting)) setNear(true)
+      },
+      { rootMargin: '400px' },
+    )
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [])
+
   return (
-    <section className="qlp__section" id="repository" aria-labelledby="repository-title">
-      <h2 className="pp-label" id="repository-title">{t('Repository')}</h2>
-      <div className="metrics pp-metrics">
-        <div className="metric">
-          <div className="metric__v">{project.stargazers_count}</div>
-          <div className="metric__k">{t('Stars')}</div>
-        </div>
-        <div className="metric">
-          <div className="metric__v">{project.forks_count}</div>
-          <div className="metric__k">{t('Forks')}</div>
-        </div>
-        <div className="metric">
-          <div className="metric__v metric__v--text">{formatMonth(project.created_at, locale)}</div>
-          <div className="metric__k">{t('Created')}</div>
-        </div>
-        <div className="metric">
-          <div className="metric__v metric__v--text"><RelativeTime iso={project.pushed_at} locale={locale} /></div>
-          <div className="metric__k">{t('Last push')}</div>
-        </div>
-      </div>
-      {project.language && (
-        <p className="post__meta">
-          <span className="lang" style={{ '--hue': languageHue(project.language) } as React.CSSProperties}>
-            <span className="lang__dot" />
-            {project.language}
-          </span>
-        </p>
-      )}
-      <HistoryChart points={history} until={historyUntil} />
-      {release && <ReleaseSection release={release} />}
-      <div className="pp-readme">
-        <details>
-          <summary className="pp-doc__summary">
-            <h3 className="pp-label">{t('Readme')}</h3>
-          </summary>
-          <Readme project={project} prerendered={readme} />
-        </details>
-        {docs.map((doc) => (
-          <RepoDocSection key={doc.path} doc={doc} repoUrl={project.html_url} />
-        ))}
-      </div>
-    </section>
+    <div id={id} ref={ref} style={{ minHeight: 1 }}>
+      {near && children}
+    </div>
   )
 }
 
