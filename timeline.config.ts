@@ -1563,6 +1563,18 @@ const timeline: TimelineEntry[] = [
     ],
     project: 'QLink-preview',
   },
+  // From the social manager: 2026-12-13-brief-27d97f68b87b474dbd487fe46c64cf8a.md
+  {
+    id: 'qlink-sunrise-on-the-river-in-the-market',
+    status: 'done',
+    date: '2026-12-13T17:19',
+    title: { en: 'QLink: sunrise on the river in the market valley', de: 'QLink: Sonnenaufgang am Fluss im Markttal' },
+    text: { en: 'A sunrise scene in QLink combines a calendar-driven sun, volumetric clouds, computed river flow, reflections, valley fog and light shafts, with no post-processing. It is not fully photorealistic yet: the stones are angular and the mountains look flat in the haze.', de: 'Eine Sonnenaufgangsszene in QLink verbindet den kalenderabhängigen Sonnenstand, volumetrische Wolken, berechnete Flussströmung, Spiegelungen, Talnebel und Lichtstrahlen, ganz ohne Nachbearbeitung. Fotorealistisch ist sie noch nicht: Die Steine sind kantig und die Berge wirken im Dunst flach.' },
+    layout: 'gallery',
+    media: [{ src: '/timeline/qlink-sunrise-on-the-river-in-the-market.webp', alt: { en: 'QLink at sunrise, a misty river with rocks and tree reflections, and the valley seen from a wooden bridge', de: 'QLink at sunrise, a misty river with rocks and tree reflections, and the valley seen from a wooden bridge' } }, { src: '/timeline/qlink-sunrise-on-the-river-in-the-market-2.webp', alt: { en: 'QLink at sunrise, a misty river with rocks and tree reflections, and the valley seen from a wooden bridge', de: 'QLink at sunrise, a misty river with rocks and tree reflections, and the valley seen from a wooden bridge' } }],
+    tags: ['rendering', 'simulation', 'rust'],
+    project: 'QLink-preview',
+  },
 ]
 
 export default timeline
