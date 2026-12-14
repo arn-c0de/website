@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13",
+  "updatedAt": "2026-12-14",
   "repos": {
     "A-AIO-process-optimization-and-training": {
       "backfilled": "2026-12-06",
@@ -54,7 +54,8 @@
         {"date":"2026-07-29","forks":0,"commits":177},
         {"date":"2026-08-05","forks":0,"commits":178},
         {"date":"2026-10-30","forks":0,"commits":190},
-        {"date":"2026-12-06","stars":44,"forks":0,"commits":190,"watchers":0,"issues":5}
+        {"date":"2026-12-06","stars":44,"forks":0,"commits":190,"watchers":0,"issues":5},
+        {"date":"2026-12-14","stars":43,"forks":0,"commits":190,"watchers":0,"issues":5}
       ]
     },
     "ATMEGA-ButtonPanel": {
@@ -134,7 +135,8 @@
         {"date":"2026-12-04","forks":7,"commits":532},
         {"date":"2026-12-05","forks":7,"commits":534},
         {"date":"2026-12-06","stars":108,"forks":4,"commits":534,"watchers":4,"issues":9},
-        {"date":"2026-12-07","stars":108,"forks":4,"commits":542,"watchers":4,"issues":10}
+        {"date":"2026-12-07","stars":108,"forks":4,"commits":542,"watchers":4,"issues":10},
+        {"date":"2026-12-14","stars":106,"forks":4,"commits":542,"watchers":4,"issues":10}
       ]
     },
     "ESP-Pin-spectrum-monitor": {
@@ -153,7 +155,8 @@
         {"date":"2026-04-18","forks":0,"commits":28},
         {"date":"2026-05-11","forks":0,"commits":30},
         {"date":"2026-06-03","forks":0,"commits":45},
-        {"date":"2026-12-06","stars":11,"forks":0,"commits":45,"watchers":0,"issues":2}
+        {"date":"2026-12-06","stars":11,"forks":0,"commits":45,"watchers":0,"issues":2},
+        {"date":"2026-12-14","stars":10,"forks":0,"commits":45,"watchers":0,"issues":2}
       ]
     },
     "ESP-SATDUMP": {
@@ -248,7 +251,8 @@
         {"date":"2026-12-06","stars":34,"forks":3,"commits":176,"watchers":1,"issues":12},
         {"date":"2026-12-07","stars":35,"forks":3,"commits":176,"watchers":1,"issues":12},
         {"date":"2026-12-10","stars":36,"forks":3,"commits":176,"watchers":1,"issues":12},
-        {"date":"2026-12-13","stars":36,"forks":4,"commits":176,"watchers":1,"issues":12}
+        {"date":"2026-12-13","stars":36,"forks":4,"commits":176,"watchers":1,"issues":12},
+        {"date":"2026-12-14","stars":35,"forks":4,"commits":176,"watchers":1,"issues":12}
       ]
     },
     "GPG-Meister": {
@@ -278,7 +282,8 @@
         {"date":"2026-10-11","forks":2,"commits":176},
         {"date":"2026-11-03","forks":2,"commits":180},
         {"date":"2026-11-29","forks":2,"commits":181},
-        {"date":"2026-12-06","stars":32,"forks":1,"commits":181,"watchers":0,"issues":5}
+        {"date":"2026-12-06","stars":32,"forks":1,"commits":181,"watchers":0,"issues":5},
+        {"date":"2026-12-14","stars":31,"forks":1,"commits":181,"watchers":0,"issues":5}
       ]
     },
     "InteractiveChecklists": {
