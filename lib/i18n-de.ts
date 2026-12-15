@@ -168,6 +168,22 @@ export const LONG: Record<string, { en: string; de: string }> = {
     en: 'Videos in the timeline come from this site or from YouTube. A YouTube video loads nothing until you press play; then it runs in the privacy-enhanced youtube-nocookie.com player under Google’s privacy policy.',
     de: 'Videos im Zeitstrahl kommen von dieser Seite oder von YouTube. Ein YouTube-Video lädt nichts, bis du auf Abspielen drückst; dann läuft es im datenschutzfreundlichen Player von youtube-nocookie.com nach den Datenschutzbestimmungen von Google.',
   },
+  PRIVACY_PAGE_LEDE: {
+    en: 'No cookies, no analytics, no tracking. This page says what the site and my social accounts do with data.',
+    de: 'Keine Cookies, keine Analyse, kein Tracking. Diese Seite sagt, was die Website und meine Social-Konten mit Daten tun.',
+  },
+  PRIVACY_SOCIAL: {
+    en: 'I post about my projects on X, Mastodon, Bluesky, YouTube and Pinterest. Each post is written and approved by me before it goes out. This site does not load any widgets or scripts from those services and does not collect data about their users.',
+    de: 'Ich poste über meine Projekte auf X, Mastodon, Bluesky, YouTube und Pinterest. Jeder Beitrag wird von mir geschrieben und freigegeben, bevor er rausgeht. Diese Seite lädt keine Widgets oder Skripte dieser Dienste und sammelt keine Daten über deren Nutzer.',
+  },
+  PRIVACY_PINTEREST: {
+    en: 'To publish my own images as pins on pinterest.com/arnc0de I use a personal tool that talks to the Pinterest API with an access token for my own account. It creates pins with my own images, titles and descriptions on my own board and reads only my account name and board list. It does not read, store or share data about other Pinterest users, and it does not follow, like or message anyone.',
+    de: 'Um meine eigenen Bilder als Pins auf pinterest.com/arnc0de zu veröffentlichen, nutze ich ein persönliches Werkzeug, das mit einem Zugangstoken für mein eigenes Konto mit der Pinterest-API spricht. Es legt Pins mit meinen eigenen Bildern, Titeln und Beschreibungen auf meinem eigenen Board an und liest nur meinen Kontonamen und die Board-Liste. Es liest, speichert oder teilt keine Daten anderer Pinterest-Nutzer und folgt, liket oder schreibt niemandem.',
+  },
+  PRIVACY_CONTACT: {
+    en: 'Questions about data or a request to remove something: use the contact options on the overview page of this site.',
+    de: 'Fragen zu Daten oder ein Wunsch, etwas zu entfernen: über die Kontaktmöglichkeiten auf der Übersichtsseite dieser Seite.',
+  },
   PRIVACY_3: {
     en: 'Hosted on GitHub Pages. GitHub sees your IP address when it serves the page; I do not receive those logs.',
     de: 'Gehostet auf GitHub Pages. GitHub sieht beim Ausliefern deine IP-Adresse; diese Logs erhalte ich nicht.',
@@ -426,6 +442,8 @@ export const DE: Record<string, string> = {
   'Showing committed snapshot': 'Zeigt gespeicherten Stand',
   'No tracking, no cookies, no analytics.': 'Kein Tracking, keine Cookies, keine Analyse.',
   Privacy: 'Datenschutz',
+  'This website': 'Diese Website',
+  'Social accounts and Pinterest': 'Social-Konten und Pinterest',
   'Legal notice': 'Impressum',
   'Theme: follows system': 'Design: folgt dem System',
   'Theme: dark (click to change)': 'Design: dunkel (klicken zum Wechseln)',

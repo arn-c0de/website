@@ -47,6 +47,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: SCP_PACK_PATH, changeFrequency: 'monthly', priority: 0.7 },
     { path: '/deepvision/', changeFrequency: 'monthly', priority: 0.8 },
     { path: '/agent-office/', changeFrequency: 'monthly', priority: 0.8 },
+    { path: '/privacy/', changeFrequency: 'monthly', priority: 0.3 },
     ...pageProjects()
       .filter((p) => `/projects/${projectSlug(p)}/` !== QLINK_PATH)
       .map(
