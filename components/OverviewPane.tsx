@@ -1,6 +1,6 @@
 'use client'
 
-import { QLINK_PATH } from '@/lib/qlinkPath'
+import { QLINK_PATH, QLINK_REPO } from '@/lib/qlinkPath'
 import SmoothImg from './SmoothImg'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { asset } from '@/lib/basePath'
@@ -68,7 +68,8 @@ export default function OverviewPane({
   const latest = useMemo(() => latestEntries(timelineEntries, 3), [timelineEntries])
   const lastVisit = useLastVisit()
   const hasHeat = useMemo(() => commitDays(commitWeeks()).length > 0, [])
-  const qlinkIcon = projects.find((p) => p.name === 'QLink-preview')?.icon ?? null
+  const qlink = projects.find((p) => p.name === QLINK_REPO) ?? null
+  const qlinkIcon = qlink?.icon ?? null
   const stats = useMemo(() => {
     const languages = new Map<string, number>()
     let stars = 0
@@ -96,7 +97,10 @@ export default function OverviewPane({
     const rest = open
       .filter((p) => !p.featured)
       .sort((a, b) => b.stargazers_count - a.stargazers_count)
-    return [...featured, ...rest].slice(0, GALLERY_SIZE)
+    const all = [...featured, ...rest]
+    // The main project always leads the row.
+    const main = all.find((p) => p.name === QLINK_REPO)
+    return (main ? [main, ...all.filter((p) => p !== main)] : all).slice(0, GALLERY_SIZE)
   }, [projects])
   const privateGallery = useMemo(
     () => sortProjects(projects.filter((p) => p.isPrivate), 'featured'),
@@ -141,7 +145,7 @@ export default function OverviewPane({
         {/* What is on the bench right now — the detail the introduction used
             to carry in one long paragraph. */}
         <aside className="now" aria-labelledby="now-title">
-          <p className="now__label">{t('Currently building')}</p>
+          <p className="now__label">{t('Main project')} · {t('Currently building')}</p>
           <h2 className="now__title" id="now-title">
             <a className="now__link" href={href(QLINK_PATH)}>
               {qlinkIcon && <img className="now__icon" src={qlinkIcon} alt="" width={40} height={40} />}
@@ -150,6 +154,24 @@ export default function OverviewPane({
             </a>
           </h2>
           <p className="now__text">{t('QLINK_TEXT')}</p>
+          {qlink && (
+            <dl className="now__stats">
+              <div>
+                <dt>{t('Last push')}</dt>
+                <dd><RelativeTime iso={qlink.pushed_at} locale={locale} /></dd>
+              </div>
+              <div>
+                <dt>{t('Stars')}</dt>
+                <dd>{qlink.stargazers_count}</dd>
+              </div>
+              {qlink.language && (
+                <div>
+                  <dt>{t('Language')}</dt>
+                  <dd>{qlink.language}</dd>
+                </div>
+              )}
+            </dl>
+          )}
           <p className="now__note">
             {t('Early version · test builds on request')}
             <span aria-hidden> · </span>
@@ -234,7 +256,7 @@ export default function OverviewPane({
               return (
                 <a
                   key={entry.id}
-                  className="latest__item"
+                  className={`latest__item${entry.project === QLINK_REPO ? ' latest__item--qlink' : ''}`}
                   data-reveal
                   style={{ '--i': i } as React.CSSProperties}
                   href={href(entryPath(entry.id))}
@@ -253,6 +275,7 @@ export default function OverviewPane({
                     {entry.date && formatTimelineDate(entry.date, locale)}
                     <span aria-hidden>·</span>
                     {video ? t('Video') : entry.status === 'now' ? t('In progress') : t('Milestone')}
+                    {entry.project === QLINK_REPO && <span className="latest__qlink">QLink</span>}
                     {isNewSince(entry.date, lastVisit) && <span className="new-badge">{t('New')}</span>}
                   </span>
                   <span className="latest__title">{pick(entry.title, locale)}</span>

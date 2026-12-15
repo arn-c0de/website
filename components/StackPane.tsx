@@ -5,6 +5,9 @@ import { commitSummary, commitWeeks, weeksSince } from '@/lib/commits'
 import { languageShare, monthlyActivity, projectSpans } from '@/lib/stats'
 import type { Project } from '@/lib/types'
 import { useI18n } from '@/lib/i18n'
+import { QLINK_PATH, QLINK_REPO } from '@/lib/qlinkPath'
+import RelativeTime from './RelativeTime'
+import { ArrowIcon } from './Icons'
 import Metric from './Metric'
 import { ActivityChart, CommitChart, LanguageBars, SpanChart } from './Charts'
 
@@ -29,8 +32,9 @@ export default function StackPane({
   onLanguageSelect: (language: string) => void
   onOpenProject: (name: string) => void
 }) {
-  const { t, locale } = useI18n()
+  const { t, locale, href } = useI18n()
   const [range, setRange] = useState<Range>(12)
+  const qlink = projects.find((p) => p.name === QLINK_REPO) ?? null
 
   const stats = useMemo(() => {
     const topics = new Map<string, number>()
@@ -81,6 +85,22 @@ export default function StackPane({
         <h1 className="pane__title">Stack</h1>
         <p className="pane__lede">{t('STACK_LEDE')}</p>
       </div>
+
+      {qlink && (
+        <a className="mainproj" href={href(QLINK_PATH)} data-reveal>
+          {qlink.icon && <img className="mainproj__icon" src={qlink.icon} alt="" width={28} height={28} />}
+          <span className="mainproj__label">{t('Main project')}</span>
+          <span className="mainproj__name">{qlink.title}</span>
+          <span className="mainproj__meta">
+            {qlink.language && <span>{qlink.language}</span>}
+            <span>
+              {t('Last push')} <RelativeTime iso={qlink.pushed_at} locale={locale} />
+            </span>
+            <span>★ {qlink.stargazers_count}</span>
+          </span>
+          <span className="mainproj__go" aria-hidden><ArrowIcon /></span>
+        </a>
+      )}
 
       <div className="metrics" data-reveal>
         <Metric value={projects.length} label={t('Projects')} />

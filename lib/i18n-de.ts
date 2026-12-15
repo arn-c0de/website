@@ -437,6 +437,7 @@ export const DE: Record<string, string> = {
   'Private access & requests': 'Privater Zugang & Anfragen',
   'Browse projects': 'Projekte ansehen',
   'Currently building': 'Gerade in Arbeit',
+  'Main project': 'Hauptprojekt',
   'Early version · test builds on request': 'Frühe Version · Test-Builds auf Anfrage',
   'Also in progress': 'Außerdem in Arbeit',
   'Public projects': 'Öffentliche Projekte',

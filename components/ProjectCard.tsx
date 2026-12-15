@@ -3,6 +3,7 @@
 import type { Project } from '@/lib/types'
 import RelativeTime from '@/components/RelativeTime'
 import { useI18n } from '@/lib/i18n'
+import { QLINK_REPO } from '@/lib/qlinkPath'
 import { ArrowIcon, ForkIcon, LanguageIcon, StarIcon } from './Icons'
 import ProjectIcon from './ProjectIcon'
 
@@ -41,11 +42,12 @@ export default function ProjectCard({
   const topics = visibleTopics(project.topics)
   const extra = project.topics.length - topics.length
   const badge = showFeaturedBadge && project.featured
+  const main = project.name === QLINK_REPO
 
   return (
     <button
       type="button"
-      className={`card${badge ? ' card--featured' : ''}`}
+      className={`card${badge ? ' card--featured' : ''}${main ? ' card--main' : ''}`}
       style={{ '--i': index } as React.CSSProperties}
       data-reveal
       onClick={() => onOpen(project.name)}
@@ -64,6 +66,7 @@ export default function ProjectCard({
         <span className="card__title">{project.title}</span>
         {/* Active is the normal state; only the exceptions earn a badge.
             Private gets a pill in the top-right corner so it reads at a glance. */}
+        {main && <span className="card__main">{t('Main project')}</span>}
         {project.isPrivate ? (
           <span className="card__private">{t('private')}</span>
         ) : project.status !== 'active' && (

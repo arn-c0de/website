@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { useI18n } from '@/lib/i18n'
+import { QLINK_REPO } from '@/lib/qlinkPath'
 import type { CommitWeek } from '@/lib/commits'
 import { activityDomain, formatSpan, type ActivityMonth, type LanguageSlice, type ProjectSpan } from '@/lib/stats'
 import { LanguageIcon } from './Icons'
@@ -501,6 +502,7 @@ export function SpanChart({
                   role="button"
                   tabIndex={0}
                   data-recent={recent(span)}
+                  data-main={span.name === QLINK_REPO}
                   data-on={hover === i}
                   aria-label={`${span.title} — ${span.language ?? '—'}, ${date(span.from)} – ${date(span.to)}`}
                   onClick={() => onOpen(span.name)}
