@@ -24,6 +24,8 @@ export const rootMetadata: Metadata = {
   description: DESCRIPTION,
   authors: [{ name: 'arn-c0de', url: 'https://github.com/arn-c0de' }],
   manifest: asset('/manifest.webmanifest'),
+  // Pinterest domain verification (pinterest.com/arnc0de).
+  other: { 'p:domain_verify': '46c8fb6652b22980f18c1b30f6f113e7' },
   // The timeline as Atom, one feed per language — see lib/feed.ts.
   alternates: {
     types: {
