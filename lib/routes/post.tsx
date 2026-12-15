@@ -32,12 +32,19 @@ function postImage(id: string, alt: string, locale: Locale) {
   return visual && !visual.sensitive ? { url: `${SITE_URL}${visual.src}`, alt } : OG_IMAGE
 }
 
+/** QLink posts carry the engine name in the page title, so search results show "QLink Engine". */
+function seoTitle(entry: { title: Parameters<typeof pick>[0]; project?: string }, locale: Locale): string {
+  const t = pick(entry.title, locale)
+  if (entry.project !== 'QLink-preview' || /qlink[ -]engine/i.test(t)) return t
+  return /^QLink\b/.test(t) ? `${t} (QLink Engine)` : `${t} — QLink Engine`
+}
+
 export function postMetadata(id: string, locale: Locale): Metadata {
   const entry = posts().find((e) => e.id === id)
   if (!entry) return {}
   const path = entryPath(entry.id)
   const url = `${SITE_URL}${localePath(path, locale)}`
-  const title = `${pick(entry.title, locale)} — arn-c0de`
+  const title = `${seoTitle(entry, locale)} — arn-c0de`
   const description = pick(entry.text, locale) || pick(entry.title, locale)
   const image = postImage(entry.id, pick(entry.title, locale), locale)
   return {
@@ -71,6 +78,7 @@ export function PostRoute({ id, locale }: { id: string; locale: Locale }) {
     inLanguage: locale,
     url: `${SITE_URL}${localePath(entryPath(entry.id), locale)}`,
     keywords: entry.tags?.length ? entry.tags.join(', ') : undefined,
+    about: entry.project === 'QLink-preview' ? { '@type': 'SoftwareApplication', name: 'QLink Engine', url: `${SITE_URL}/projects/qlink/` } : undefined,
     author: { '@type': 'Person', name: 'arn-c0de', url: SITE_URL },
   }
 
