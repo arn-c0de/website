@@ -51,8 +51,8 @@ overrides: {
 }
 ```
 
-`show` is the exception to the filters, not to `hidden`: it is what keeps `Project_Nova` listed
-while `showForks` is false, because that repo is a fork of my own game.
+`show` is the exception to the filters, not to `hidden`: it keeps a fork listed while
+`showForks` is false.
 
 Categories are inferred from topics and language via the `categories` array — first match wins,
 `fallbackCategory` catches the rest. The Stack tab needs no maintenance at all: it counts

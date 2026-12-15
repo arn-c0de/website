@@ -88,7 +88,6 @@ const config: SiteConfig = {
     'seclog-linux',
     'GPG-Meister',
     'Nova.AiLab',
-    'Project_Nova',
     'AD8232-EMG',
     'ZombieEscape-Preview',
   ],
@@ -163,16 +162,6 @@ const config: SiteConfig = {
       description:
         'Deterministic simulation and diagnostics lab for the AI behind Project Nova / Hashkrieg: NPC goal systems, round-based RPG fights and movement run headless, so a change can be replayed, measured and compared against the branch before it.',
       category: 'Games & Simulation',
-      links: [{ label: 'The game', href: 'https://github.com/arn-c0de/Project_Nova' }],
-    },
-    // A fork of my own repository, so `show` is what keeps it on the page.
-    Project_Nova: {
-      title: 'Hashkrieg',
-      description:
-        'Real-time strategy game in the Command & Conquer tradition. Unity 6 and C#, with a deterministic simulation core that runs without Unity, developed in the open. Working title moving from Project Nova to Hashkrieg.',
-      category: 'Games & Simulation',
-      show: true,
-      links: [{ label: 'AI lab', href: 'https://github.com/arn-c0de/Nova.AiLab' }],
     },
     'ZombieEscape-Preview': {
       title: 'ZombieEscape',

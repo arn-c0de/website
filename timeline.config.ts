@@ -1093,8 +1093,7 @@ const timeline: TimelineEntry[] = [
       { src: '/timeline/project-nova-hashkrieg-2.webp', alt: { en: 'Concept art: the Legion command post', de: 'Concept-Art: der Gefechtsstand der Legion' }, fit: 'contain' },
     ],
     tags: ['rts', 'unity', 'game-ai', 'simulation'],
-    project: 'Project_Nova',
-    mentions: ['Nova.AiLab'],
+    project: 'Nova.AiLab',
   },
   {
     id: 'gdef-suite',
