@@ -1574,6 +1574,18 @@ const timeline: TimelineEntry[] = [
     tags: ['rendering', 'simulation', 'rust'],
     project: 'QLink-preview',
   },
+  // From the social manager: 2026-12-17-brief-6a09ee2e00c649eeb9bf2f135c6b8783.md
+  {
+    id: 'armour-coverage-maps-in-qlink',
+    status: 'done',
+    date: '2026-12-17T14:03',
+    title: { en: 'Armour coverage maps in QLink', de: 'Schutzkarten für Rüstungen in QLink' },
+    text: { en: 'A new dev tool dresses a character in a kit and renders it from four sides next to a protection map. Each body area is coloured by how much energy the gear absorbs from a pistol and a rifle round, using the same hit volumes and armour values as the simulation. Twelve kits run in one pass and land on the review board as sheets.', de: 'Ein neues Entwicklerwerkzeug kleidet eine Figur in ein Kit ein und rendert sie aus vier Seiten neben einer Schutzkarte. Jeder Körperbereich wird danach eingefärbt, wie viel Energie die Ausrüstung von einer Pistolen- und einer Gewehrkugel aufnimmt, mit denselben Trefferkörpern und Rüstungswerten wie die Simulation. Zwölf Kits laufen in einem Durchgang und landen als Sheets auf dem Review-Board.' },
+    layout: 'gallery',
+    media: [{ src: '/timeline/armour-coverage-maps-in-qlink.webp', alt: { en: 'QLink character in a hazmat suit with respirator and hood cape, plus the hit zones of the body used for damage', de: 'QLink character in a hazmat suit with respirator and hood cape, plus the hit zones of the body used for damage' } }, { src: '/timeline/armour-coverage-maps-in-qlink-2.webp', alt: { en: 'QLink character in a hazmat suit with respirator and hood cape, plus the hit zones of the body used for damage', de: 'QLink character in a hazmat suit with respirator and hood cape, plus the hit zones of the body used for damage' } }],
+    tags: ['qlink', 'gamedev', 'simulation'],
+    project: 'QLink-preview',
+  },
 ]
 
 export default timeline
