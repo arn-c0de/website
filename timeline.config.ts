@@ -1598,6 +1598,18 @@ const timeline: TimelineEntry[] = [
     tags: ['qlink', 'simulation', 'anatomy'],
     project: 'QLink-preview',
   },
+  // From the social manager: 2026-12-17-brief-cab39351564d483caeec1d0a1f9ec30c.md
+  {
+    id: 'qlink-infection-worsens-vision-and-skin-in-stages',
+    status: 'done',
+    date: '2026-12-17T21:23',
+    title: { en: 'QLink: infection worsens vision and skin in stages', de: 'QLink: Infektion verschlechtert Sicht und Haut stufenweise' },
+    text: { en: 'A real infection run (dose 0.45) was rendered in the engine on the shooting range with the headset vision effects. The stages run from about 2% to 95% progress, shortly before transformation. The desktop view uses the same values and vein pattern as an overlay.', de: 'Ein echter Infektionsverlauf (Dosis 0,45) wurde in der Engine auf dem Schießstand mit den Headset-Sichteffekten gerendert. Die Stufen reichen von etwa 2 % bis 95 % Fortschritt, kurz vor der Verwandlung. Die Desktop-Ansicht nutzt dieselben Werte und dasselbe Adernmuster als Overlay.' },
+    layout: 'image-right',
+    media: [{ src: '/timeline/qlink-infection-worsens-vision-and-skin-in-stages.webp', alt: { en: 'QLink health system render with hit zones, used as a placeholder for the infection stage grid', de: 'QLink health system render with hit zones, used as a placeholder for the infection stage grid' } }],
+    tags: ['qlink', 'gamedev', 'simulation'],
+    project: 'QLink-preview',
+  },
 ]
 
 export default timeline
