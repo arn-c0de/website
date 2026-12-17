@@ -1586,6 +1586,18 @@ const timeline: TimelineEntry[] = [
     tags: ['qlink', 'gamedev', 'simulation'],
     project: 'QLink-preview',
   },
+  // From the social manager: 2026-12-17-brief-ff088d85427e475da1b117058b302b93.md
+  {
+    id: 'qlink-injuries-that-reach-the-body',
+    status: 'done',
+    date: '2026-12-17T19:41',
+    title: { en: 'QLink: injuries that reach the body', de: 'QLink: Verletzungen, die den Körper treffen' },
+    text: { en: 'Every QLink character has a full inside: skin, muscle, bone, blood vessels, nerves and organs. It works closely with the medical system, so every hit and injury is simulated and damages the body. A new tool cuts the whole body into colour-coded slices to check the anatomy.', de: 'Jede QLink-Figur hat ein vollständiges Innenleben: Haut, Muskeln, Knochen, Blutgefäße, Nerven und Organe. Es arbeitet eng mit dem Medizinsystem zusammen, sodass jeder Treffer und jede Verletzung simuliert wird und den Körper schädigt. Ein neues Werkzeug schneidet den ganzen Körper in farbcodierte Schichten, um die Anatomie zu prüfen.' },
+    layout: 'gallery',
+    media: [{ src: '/timeline/qlink-injuries-that-reach-the-body.webp', alt: { en: 'QLink health and hit zones on a character body', de: 'Gesundheits- und Trefferzonen einer QLink-Figur' } }, { src: '/timeline/qlink-injuries-that-reach-the-body-2.webp', alt: { en: 'QLink health and hit zones on a character body', de: 'Gesundheits- und Trefferzonen einer QLink-Figur' } }, { src: '/timeline/qlink-injuries-that-reach-the-body-3.webp', alt: { en: 'QLink health and hit zones on a character body', de: 'Gesundheits- und Trefferzonen einer QLink-Figur' } }],
+    tags: ['qlink', 'simulation', 'anatomy'],
+    project: 'QLink-preview',
+  },
 ]
 
 export default timeline
