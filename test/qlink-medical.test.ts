@@ -9,8 +9,9 @@ test('every Medical image has its original UTC capture time and provenance', () 
   assert.equal(new Set(figures.map(f => f.image)).size, figures.length)
   for (const figure of figures) {
     const capture = medicalCaptures[figure.image]
-    assert.match(capture.renderedAt, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/)
-    assert.equal(new Date(capture.renderedAt).toISOString().replace('.000Z', 'Z'), capture.renderedAt)
+    // A date alone is allowed where only the day of the render is on record.
+    assert.match(capture.renderedAt, /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}:\d{2}Z)?$/)
+    assert.ok(new Date(capture.renderedAt).toISOString().startsWith(capture.renderedAt.replace('Z', '')))
     assert.match(capture.sourceSha256, /^[a-f0-9]{64}$/)
     assert.ok(existsSync(`public/medical/${figure.image}.webp`))
   }
@@ -20,5 +21,8 @@ test('every Medical image has its original UTC capture time and provenance', () 
 
 test('Medical documents the expanded Hospital and all authored patient cases', () => {
   assert.ok(medicalSections.find(s => s.id === 'hospital-life')?.gallery?.length)
+  for (const id of ['clinic', 'hospital-systems', 'imaging', 'care-guide', 'anatomy']) {
+    assert.ok(medicalSections.some(s => s.id === id), id)
+  }
   assert.equal(medicalCases.length, 22)
 })

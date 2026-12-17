@@ -12,6 +12,14 @@ Original PNGs, logs and the capture manifest are preserved in QLink's ignored
 encoded from those originals at quality 86. They are engine captures, not
 illustrations or claims of clinical accuracy.
 
+The 17 December 2026 refresh takes its pictures from QLink's local Review Board
+(renders of 14 and 17 December). Where the original file still exists,
+`renderedAt` is its time; where only the board copy is left, it is the day of
+the render without a time. `crop` gives the pixel box (left, top, right, bottom)
+cut from the hashed source. The radiographs, organ views and cross-sections come
+from the tissue model's review tools, and the operation board is an offline
+drawing of the screen; the captions and texts say so.
+
 Existing QLink capture entry points:
 
 - `hospital_building_review`: exterior, rooms, and the connected monitor.
