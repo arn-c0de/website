@@ -1,4 +1,4 @@
-import { NADIR_PATH, SCP_PACK_PATH, QLIFE_PATH, QLIFE_TITLE, same, type Article, type ArticleFigure } from './qlinkArticle'
+import { NADIR_PATH, ZONE_PATH, SCP_PACK_PATH, QLIFE_PATH, QLIFE_TITLE, same, type Article, type ArticleFigure } from './qlinkArticle'
 
 const trails: ArticleFigure = {
   src: '/qlink/qlife/trails-b2.svg',
@@ -16,22 +16,38 @@ const trails: ArticleFigure = {
   },
 }
 
+const zoneLife: ArticleFigure = {
+  src: '/qlink/zone/life-all.webp',
+  width: 1600,
+  height: 840,
+  date: '2026-12-20',
+  zoom: true,
+  alt: {
+    en: 'The 2D map of the Exclusion Zone with camps, posts, events and faction ground after about three simulated days.',
+    de: 'Die 2D-Karte der Sperrzone mit Lagern, Posten, Ereignissen und Fraktionsgebieten nach etwa drei simulierten Tagen.',
+  },
+  caption: {
+    en: 'QLife in the Exclusion Zone, about three simulated days in. The 2D map view, not an engine render.',
+    de: 'QLife in der Sperrzone nach etwa drei simulierten Tagen. Die 2D-Kartenansicht, kein Engine-Render.',
+  },
+}
+
 const row = (...cells: [string, string][]) => cells.map(([en, de]) => ({ en, de }))
 
 export const qlifeArticle: Article = {
   path: QLIFE_PATH,
   title: QLIFE_TITLE,
   description: {
-    en: 'QLife is the life simulation of QLink, built for every map: daily routines, knowledge of danger and survival. The goal is for it to simulate the life of the whole open world in the background.',
-    de: 'QLife ist die Lebenssimulation von QLink, gebaut für jede Karte: Tagesabläufe, Wissen über Gefahren und Überleben. Das Ziel: Sie simuliert im Hintergrund das Leben der gesamten offenen Welt.',
+    en: 'QLife is the modular life simulation of QLink, used in all its worlds, the Exclusion Zone included: daily routines, knowledge of danger and survival. The goal is for it to simulate the life of the whole open world in the background.',
+    de: 'QLife ist die modulare Lebenssimulation von QLink, genutzt in all seinen Welten, auch in der Sperrzone: Tagesabläufe, Wissen über Gefahren und Überleben. Das Ziel: Sie simuliert im Hintergrund das Leben der gesamten offenen Welt.',
   },
-  hero: trails,
+  hero: zoneLife,
   facts: [
     [same('Status'), { en: 'Tested in simulation, not yet played live', de: 'In der Simulation getestet, noch nicht live gespielt' }],
     [{ en: 'Written in', de: 'Geschrieben in' }, same('Rust')],
-    [{ en: 'Runs on', de: 'Läuft auf' }, { en: 'Any map, not tied to one', de: 'Jeder Karte, an keine gebunden' }],
+    [{ en: 'Runs on', de: 'Läuft auf' }, { en: 'All worlds, built from modules', de: 'Allen Welten, aus Modulen aufgebaut' }],
     [{ en: 'Goal', de: 'Ziel' }, { en: 'Life of the whole open world (planned)', de: 'Leben der ganzen offenen Welt (geplant)' }],
-    [{ en: 'Roles', de: 'Rollen' }, same('8')],
+    [{ en: 'Roles on room maps', de: 'Rollen auf Raumkarten' }, same('8')],
     [{ en: 'Jobs', de: 'Aufgaben' }, same('19')],
     [{ en: 'Rules checked', de: 'Geprüfte Regeln' }, same('9')],
   ],
@@ -49,6 +65,21 @@ export const qlifeArticle: Article = {
           de: 'Aufgaben ergeben sich aus dem Zweck eines Raums, ein neuer oder verschobener Raum macht also von selbst mit. Die Menschen werden hungrig und müde und suchen Gesellschaft. Von Gefahr erfahren sie durch das, was sie sehen und hören, sagen es weiter und entscheiden je nach Rolle und Nerven, was sie tun.',
         },
       ],
+    },
+    {
+      id: 'zone',
+      title: { en: 'In the Exclusion Zone', de: 'In der Sperrzone' },
+      paragraphs: [
+        {
+          en: 'The same system carries a whole landscape of 40 by 40 kilometres. In the zone, people, animals and mutants travel, search buildings, trade, fight, get hurt, die or leave; factions hold ground and take it from each other, and civilians live in the ring outside the fences. Modules add what a world needs, such as factions, trade, fights, trains or anomalies.',
+          de: 'Dasselbe System trägt eine ganze Landschaft von 40 mal 40 Kilometern. In der Zone sind Menschen, Tiere und Mutanten unterwegs, durchsuchen Häuser, handeln, kämpfen, werden verletzt, sterben oder gehen; Fraktionen halten Gebiete und nehmen sie einander ab, und im Ring außerhalb der Zäune leben Zivilisten. Module ergänzen, was eine Welt braucht, etwa Fraktionen, Handel, Kämpfe, Züge oder Anomalien.',
+        },
+        {
+          en: 'The zone’s life runs today as a rule simulation on the 2D map, without bodies.',
+          de: 'Das Leben der Zone läuft heute als Regelsimulation auf der 2D-Karte, ohne Körper.',
+        },
+      ],
+      links: [{ label: { en: 'The map: Exclusion Zone', de: 'Die Karte: Sperrzone' }, href: ZONE_PATH }],
     },
     {
       id: 'goal',
@@ -89,7 +120,7 @@ export const qlifeArticle: Article = {
         columns: row(['Role', 'Rolle'], ['Ordinary day', 'Gewöhnlicher Tag'], ['When there is danger', 'Bei Gefahr']),
         rows: [
           row(['Scientist', 'Forscher'], ['Bench work, tests, observation, paperwork', 'Laborarbeit, Tests, Beobachtung, Papierkram'], ['Flees, raises the alarm, warns others', 'Flieht, schlägt Alarm, warnt andere']),
-          row(['Class D', 'Class D'], ['Cleaning and tests under guard, locked up at night', 'Reinigen und Tests unter Bewachung, nachts eingesperrt'], ['Flees, hides, tries to escape', 'Flieht, versteckt sich, versucht zu entkommen']),
+          row(['Class D (NADIR only)', 'Class D (nur NADIR)'], ['Cleaning and tests under guard, locked up at night', 'Reinigen und Tests unter Bewachung, nachts eingesperrt'], ['Flees, hides, tries to escape', 'Flieht, versteckt sich, versucht zu entkommen']),
           row(['Soldier', 'Soldat'], ['Guard posts and patrol rounds in pairs', 'Wachposten und Streifen zu zweit'], ['Armed: holds the danger in, raises the alarm, rescues', 'Bewaffnet: dämmt die Gefahr ein, schlägt Alarm, rettet']),
           row(['Technician', 'Techniker'], ['Maintenance and cleaning', 'Wartung und Reinigung'], ['Flees, warns, raises the alarm', 'Flieht, warnt, schlägt Alarm']),
           row(['Medic', 'Sanitäter'], ['Treating patients, paperwork', 'Patienten behandeln, Papierkram'], ['Rescues the fallen first', 'Rettet zuerst die Gefallenen']),
@@ -127,6 +158,7 @@ export const qlifeArticle: Article = {
         caption: { en: 'People per map', de: 'Menschen je Karte' },
         columns: row(['Map', 'Karte'], ['Who lives there', 'Wer dort lebt']),
         rows: [
+          row(['Exclusion Zone (2D map)', 'Sperrzone (2D-Karte)'], ['Factions, settlers, civilians, animals and mutants: several hundred alive at once', 'Fraktionen, Siedler, Zivilisten, Tiere und Mutanten: mehrere Hundert gleichzeitig']),
           row(['Station NADIR (underground lab)', 'Station NADIR (unterirdisches Labor)'], ['43: 14 scientists, 12 Class D, 10 soldiers, 5 technicians, 2 medics', '43: 14 Forscher, 12 Class D, 10 Soldaten, 5 Techniker, 2 Sanitäter']),
           row(['Airfield', 'Flugplatz'], ['6 workers, 4 soldiers', '6 Arbeiter, 4 Soldaten']),
           row(['Biomes', 'Biomes'], ['4 workers, 2 civilians', '4 Arbeiter, 2 Zivilisten']),
@@ -158,6 +190,7 @@ export const qlifeArticle: Article = {
           row(['Night watch', 'Nachtwache'], ['02:00', '02:00'], ['Most sleep, the watch walks its round', 'Die meisten schlafen, die Wache geht ihre Runde']),
         ],
       },
+      figure: trails,
       links: [{ label: { en: 'The map: Station NADIR', de: 'Die Karte: Station NADIR' }, href: NADIR_PATH }],
     },
     {
