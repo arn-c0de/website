@@ -1622,6 +1622,18 @@ const timeline: TimelineEntry[] = [
     tags: ['qlink', 'gamedev', 'simulation'],
     project: 'QLink-preview',
   },
+  // From the social manager: 2026-12-20-brief-280c517491be4a8ebaa03e641ea8bd7f.md
+  {
+    id: 'qlink-first-stress-test-with-thousands-of-houses',
+    status: 'done',
+    date: '2026-12-20T19:51',
+    title: { en: 'QLink: first stress test with thousands of houses in the Zone', de: 'QLink: erster Härtetest mit tausenden Häusern in der Zone' },
+    text: { en: 'QLink\'s Zone map is in first stress tests with thousands of streamed houses, each enterable with a full interior and items. It runs at about 45 FPS and improving; the goal is a constant 60+ in the complete world. The 2 copy-pasted building variants are for testing only, and houses will vary widely in the game. Frame spikes are not solved yet.', de: 'Die Zone-Map in QLink durchläuft erste Härtetests mit tausenden gestreamten Häusern. Jedes Haus ist begehbar und hat ein volles Interieur mit Items. Aktuell sind es etwa 45 FPS, Tendenz steigend; Ziel sind konstant 60+ in der kompletten Welt. Die 2 kopierten Gebäudevarianten dienen nur zum Testen, im Spiel sollen sich die Häuser stark unterscheiden. Ruckler sind noch nicht gelöst.' },
+    layout: 'gallery',
+    media: [{ src: '/timeline/qlink-first-stress-test-with-thousands-of-houses.webp', alt: { en: 'building performance tests', de: 'building performance tests' } }, { src: '/timeline/qlink-first-stress-test-with-thousands-of-houses-2.webp', alt: { en: 'building performance tests', de: 'building performance tests' } }],
+    tags: ['qlink', 'gamedev', 'performance'],
+    project: 'QLink-preview',
+  },
 ]
 
 export default timeline
