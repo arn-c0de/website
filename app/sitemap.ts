@@ -6,7 +6,7 @@ import { localePath } from '@/lib/localePath'
 import { pageProjects, projectSlug } from '@/lib/projectPages'
 import { allTimelineEntries, entriesWithTag, entryHasPage, entryPath, latestEntries, seriesPages, seriesPath, tagPages, tagPath } from '@/lib/timeline'
 import { MEDICAL_PATH } from '@/lib/qlinkMedicalLink'
-import { NADIR_PATH, PACKS_PATH, QLIFE_PATH, SCP_PACK_PATH } from '@/lib/qlinkArticle'
+import { NADIR_PATH, PACKS_PATH, QLIFE_PATH, SCP_PACK_PATH, ZONE_PATH } from '@/lib/qlinkArticle'
 import { reviewPath, reviewYears } from '@/lib/review'
 import { sitemapMedia } from '@/lib/sitemapMedia'
 import type { TimelineEntry } from '@/timeline.config'
@@ -43,6 +43,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: MEDICAL_PATH, changeFrequency: 'monthly', priority: 0.8 },
     { path: NADIR_PATH, changeFrequency: 'weekly', priority: 0.8 },
     { path: QLIFE_PATH, changeFrequency: 'monthly', priority: 0.8 },
+    { path: ZONE_PATH, changeFrequency: 'weekly', priority: 0.8 },
     { path: PACKS_PATH, changeFrequency: 'monthly', priority: 0.7 },
     { path: SCP_PACK_PATH, changeFrequency: 'monthly', priority: 0.7 },
     { path: '/deepvision/', changeFrequency: 'monthly', priority: 0.8 },

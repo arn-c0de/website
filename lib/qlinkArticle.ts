@@ -43,6 +43,9 @@ export const NADIR_TITLE = 'Station NADIR'
 export const QLIFE_PATH = '/projects/qlink/qlife/'
 export const QLIFE_TITLE = 'QLife'
 
+export const ZONE_PATH = '/projects/qlink/zone/'
+export const ZONE_TITLE = 'Exclusion Zone'
+
 export const PACKS_PATH = '/projects/qlink/packs/'
 export const PACKS_TITLE = 'Content Packs'
 export const SCP_PACK_PATH = '/projects/qlink/packs/scp/'
