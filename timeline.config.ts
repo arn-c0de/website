@@ -1610,6 +1610,18 @@ const timeline: TimelineEntry[] = [
     tags: ['qlink', 'gamedev', 'simulation'],
     project: 'QLink-preview',
   },
+  // From the social manager: 2026-12-20-brief-1d22ce171ed54f82a7a15e450b6e8f93.md
+  {
+    id: 'qlink-destructible-buildings-and-first-ruins-in-the',
+    status: 'done',
+    date: '2026-12-20T16:51',
+    title: { en: 'QLink: destructible buildings and first ruins in the Zone map', de: 'QLink: zerstörbare Gebäude und erste Ruinen in der Zone-Map' },
+    text: { en: 'The new Zone map in QLink is getting its own building kits with village houses and panel blocks, all fully destructible. Work on ruins has started: roofs come off, sag and break, and the hospital can lose part of its facade. This is still early and rough.', de: 'Die neue Zone-Map in QLink bekommt eigene Gebäude-Kits mit Dorfhäusern und Plattenbauten, alle voll zerstörbar. Die Arbeit an Ruinen hat begonnen: Dächer lösen sich, hängen durch und brechen, und das Krankenhaus kann einen Teil seiner Fassade verlieren. Das ist noch früh und unfertig.' },
+    layout: 'gallery',
+    media: [{ src: '/timeline/qlink-destructible-buildings-and-first-ruins-in-the.webp', alt: { en: '.', de: '.' } }, { src: '/timeline/qlink-destructible-buildings-and-first-ruins-in-the-2.webp', alt: { en: '.', de: '.' } }],
+    tags: ['qlink', 'gamedev', 'simulation'],
+    project: 'QLink-preview',
+  },
 ]
 
 export default timeline
