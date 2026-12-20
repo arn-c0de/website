@@ -11,8 +11,8 @@ const pic = (file: string, width: number, height: number, alt: Text, caption: Te
   alt,
   caption,
 })
-const shot = (file: string, en: string, de: string) => pic(file, 2560, 1440, { en, de }, { en, de })
-const map = (file: string, en: string, de: string) => pic(file, 1920, 1008, { en, de }, { en, de })
+const shot = (file: string, en: string, de: string) => pic(file, 1600, 900, { en, de }, { en, de })
+const map = (file: string, en: string, de: string) => pic(file, 1600, 840, { en, de }, { en, de })
 
 export const zoneArticle: Article = {
   path: ZONE_PATH,
@@ -61,7 +61,7 @@ export const zoneArticle: Article = {
       ],
       gallery: [
         shot('duga-far', 'The array above the tree line.', 'Die Anlage über den Baumwipfeln.'),
-        pic('duga-ladder', 1920, 1440, { en: 'A player on a tower ladder.', de: 'Ein Spieler auf einer Turmleiter.' }, { en: 'Climbing a tower: the player holds the real rungs.', de: 'Am Turm klettern: Der Spieler greift die echten Sprossen.' }),
+        pic('duga-ladder', 1600, 1200, { en: 'A player on a tower ladder.', de: 'Ein Spieler auf einer Turmleiter.' }, { en: 'Climbing a tower: the player holds the real rungs.', de: 'Am Turm klettern: Der Spieler greift die echten Sprossen.' }),
       ],
     },
     {
