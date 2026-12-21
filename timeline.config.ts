@@ -1634,6 +1634,18 @@ const timeline: TimelineEntry[] = [
     tags: ['qlink', 'gamedev', 'performance'],
     project: 'QLink-preview',
   },
+  // From the social manager: 2026-12-20-brief-8a03999b06e0455ea8dd69d66fd2241d.md
+  {
+    id: 'qlink-first-version-of-new-road-textures-in',
+    status: 'done',
+    date: '2026-12-21T18:34',
+    title: { en: 'QLink: first version of new road textures in the Zone', de: 'QLink: erste Version neuer Straßentexturen in der Zone' },
+    text: { en: 'Roads in QLink\'s Zone have a first version of new CC0 photographic textures: old patched asphalt on sidewalks, mud with tyre tracks on dirt roads and new gravel edges. They will continue to be improved. Frame rates have not been measured yet.', de: 'Die Straßen in der Zone von QLink haben eine erste Version neuer fotografischer CC0-Texturen: alter geflickter Asphalt auf Gehwegen, Schlamm mit Reifenspuren auf Feldwegen und ein neuer Kiesrand. Sie werden weiter verbessert. Die Bildrate wurde noch nicht gemessen.' },
+    layout: 'gallery',
+    media: [{ src: '/timeline/qlink-first-version-of-new-road-textures-in.webp', alt: { en: 'new qlink zone 3d roads and textures', de: 'new qlink zone 3d roads and textures' } }, { src: '/timeline/qlink-first-version-of-new-road-textures-in-2.webp', alt: { en: 'new qlink zone 3d roads and textures', de: 'new qlink zone 3d roads and textures' } }, { src: '/timeline/qlink-first-version-of-new-road-textures-in-3.webp', alt: { en: 'new qlink zone 3d roads and textures', de: 'new qlink zone 3d roads and textures' } }, { src: '/timeline/qlink-first-version-of-new-road-textures-in-4.webp', alt: { en: 'new qlink zone 3d roads and textures', de: 'new qlink zone 3d roads and textures' } }],
+    tags: ['qlink', 'gamedev', 'textures'],
+    project: 'QLink-preview',
+  },
 ]
 
 export default timeline
