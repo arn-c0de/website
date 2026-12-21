@@ -1646,6 +1646,18 @@ const timeline: TimelineEntry[] = [
     tags: ['qlink', 'gamedev', 'textures'],
     project: 'QLink-preview',
   },
+  // From the social manager: 2026-12-19-brief-c1c7238769244963961b9eb0a03477f5.md
+  {
+    id: 'new-usable-furniture-in-qlink',
+    status: 'done',
+    date: '2026-12-21T21:19',
+    title: { en: 'New usable furniture in QLink', de: 'Neue benutzbare Möbel in QLink' },
+    text: { en: 'QLink has new furniture assets: a dresser, a twelve-drawer apothecary cabinet, a sideboard with swing doors, a hutch with a shelf top and a rustic wooden shelf. Every drawer and door can be used, with the mouse on a monitor and with your hands in VR.', de: 'QLink hat neue Möbel: eine Kommode, einen Apothekerschrank mit zwölf Schubladen, ein Sideboard mit Flügeltüren, einen Schrank mit Regalaufsatz und ein rustikales Holzregal. Jede Schublade und Tür lässt sich benutzen, am Monitor mit der Maus und in VR mit den Händen.' },
+    layout: 'gallery',
+    media: [{ src: '/timeline/new-usable-furniture-in-qlink.webp', alt: { en: '.', de: '.' } }, { src: '/timeline/new-usable-furniture-in-qlink-2.webp', alt: { en: '.', de: '.' } }],
+    tags: ['qlink', 'gamedev', 'vr'],
+    project: 'QLink-preview',
+  },
 ]
 
 export default timeline
