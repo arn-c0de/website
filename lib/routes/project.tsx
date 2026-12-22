@@ -1,3 +1,4 @@
+import { projectEntries } from '@/lib/pageData'
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import type { Metadata } from 'next'
@@ -58,6 +59,7 @@ export function ProjectRoute({ slug, locale }: { slug: string; locale: Locale })
         docs={bakedDocs(project.name)}
         history={projectHistory(project.name)}
         historyUntil={today()}
+        entries={projectEntries(project.name)}
         locale={locale}
       />
     </ProjectFrame>

@@ -5,62 +5,41 @@ import { POST_SIZES } from '@/lib/images'
 import { snapshotProjects } from '@/lib/github'
 import { I18nProvider, useI18n, type Locale } from '@/lib/i18n'
 import { hasLinkablePage, projectHref } from '@/lib/projectPages'
-import {
-  allTimelineEntries,
-  entryHasPage,
-  entryPath,
-  formatTimelineDate,
-  hasVideo,
-  latestEntries,
-  paragraphs,
-  pick,
-  relatedEntries,
-  seriesOf,
-  seriesPath,
-} from '@/lib/timeline'
+import { entryPath, formatTimelineDate, hasVideo, paragraphs, pick, seriesPath } from '@/lib/timelineEntry'
+import type { PostData } from '@/lib/pageData'
 import type { TimelineImage, TimelineMedia } from '@/timeline.config'
 import { LinkIcon } from './Icons'
 import CompareFigure from './CompareFigure'
 import DataTable from './DataTable'
 import PageChrome, { CopyPageLink } from './PageChrome'
 import SiteLink from './SiteLink'
-import { Figure, HelpWanted, Lightbox, VideoFigure, YouTubeFigure } from './TimelinePane'
+import { Figure, Lightbox, VideoFigure, YouTubeFigure } from './TimelineFigures'
+import HelpWanted from './HelpWanted'
 import PostCard from './PostCard'
 import ProjectIcon from './ProjectIcon'
-import TagRow from './TagRow'
+import TagRow, { LinkedTagsProvider } from './TagRow'
 
 /**
  * A timeline entry as a post of its own: the short text, every picture and
  * video at full width, the longer write-up from `body`, and the way to the
  * older and newer posts.
  */
-export default function TimelinePost({ id, locale }: { id: string; locale: Locale }) {
+export default function TimelinePost({ data, locale }: { data: PostData; locale: Locale }) {
   return (
     <I18nProvider locale={locale}>
-      <Content id={id} />
+      <LinkedTagsProvider tags={data.linkedTags}>
+        <Content data={data} />
+      </LinkedTagsProvider>
     </I18nProvider>
   )
 }
 
-function Content({ id }: { id: string }) {
+/** The post, the posts beside it and its series come from the build (lib/pageData.ts). */
+function Content({ data }: { data: PostData }) {
   const { t, locale, labels, href } = useI18n()
   const [zoomed, setZoomed] = useState<TimelineImage | null>(null)
   const projects = useMemo(() => snapshotProjects(), [])
-  // Newest first, as the feed and the overview order them.
-  const posts = useMemo(
-    () => latestEntries(allTimelineEntries(projects), Infinity).filter(entryHasPage),
-    [projects],
-  )
-  const index = posts.findIndex((e) => e.id === id)
-  const entry = posts[index]
-  const newer = index > 0 ? posts[index - 1] : null
-  const older = index < posts.length - 1 ? posts[index + 1] : null
-  // Older and newer are linked below already; related posts skip them.
-  const related = useMemo(
-    () => relatedEntries(posts.filter((e) => e !== older && e !== newer), entry),
-    [posts, entry, older, newer],
-  )
-  const partOf = useMemo(() => seriesOf(posts, entry), [posts, entry])
+  const { entry, newer, older, related, series: partOf } = data
   const project = entry.project ? projects.find((p) => p.name === entry.project) : undefined
   const media: TimelineMedia[] = entry.media ?? entry.images ?? []
   const pictures = media.filter((m): m is TimelineImage => 'src' in m)

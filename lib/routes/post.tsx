@@ -6,6 +6,7 @@ import TimelinePost from '@/components/TimelinePost'
 import { OG_IMAGE, SITE_URL } from '@/lib/basePath'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import { feedDate } from '@/lib/feed'
+import { postData } from '@/lib/pageData'
 import { snapshotProjects } from '@/lib/github'
 import type { Locale } from '@/lib/i18n'
 import { localePath, pageAlternates } from '@/lib/localeRoutes'
@@ -90,7 +91,7 @@ export function PostRoute({ id, locale }: { id: string; locale: Locale }) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
       <Breadcrumbs section="timeline" name={pick(entry.title, locale)} path={entryPath(entry.id)} locale={locale} />
-      <TimelinePost id={entry.id} locale={locale} />
+      <TimelinePost data={postData(entry.id)!} locale={locale} />
     </>
   )
 }

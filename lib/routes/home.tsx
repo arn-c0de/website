@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import AppShell from '@/components/AppShell'
 import { OG_IMAGE } from '@/lib/basePath'
 import type { Locale } from '@/lib/i18n'
+import { overviewTimeline } from '@/lib/overviewTimeline'
 import { pageAlternates, localePath } from '@/lib/localeRoutes'
 import { SITE_URL } from '@/lib/basePath'
 
@@ -43,5 +44,5 @@ export function homeMetadata(locale: Locale): Metadata {
 }
 
 export function HomeRoute({ locale }: { locale: Locale }) {
-  return <AppShell locale={locale} />
+  return <AppShell locale={locale} timeline={overviewTimeline()} />
 }

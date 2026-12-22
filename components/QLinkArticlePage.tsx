@@ -2,6 +2,7 @@
 
 import { QLINK_PATH } from '@/lib/qlinkPath'
 import { asset } from '@/lib/basePath'
+import { ARTICLE_SIZES, responsive } from '@/lib/images'
 import { I18nProvider, useI18n, type Locale } from '@/lib/i18n'
 import type { Article, ArticleFigure } from '@/lib/qlinkArticle'
 import DataTable from './DataTable'
@@ -19,7 +20,7 @@ function Figure({ figure, eager = false }: { figure: ArticleFigure; eager?: bool
   const { locale } = useI18n()
   const image = (
     <img
-      src={asset(figure.src)}
+      {...responsive(figure.src, ARTICLE_SIZES)}
       alt={figure.alt[locale]}
       width={figure.width}
       height={figure.height}

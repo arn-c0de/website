@@ -6,7 +6,8 @@ export type ImageVariants = Record<string, { w: number; h: number; v: number[]; 
 
 /** Site-relative path of a picture's smaller copy, as scripts/generate-image-variants.mjs writes it. */
 export function variantPath(src: string, width: number): string {
-  return src.replace(/^\/timeline\//, `/timeline/w/${width}/`).replace(/\.[^.]+$/, '.webp')
+  const copy = src.startsWith('/timeline/') ? src.replace(/^\/timeline\//, `/timeline/w/${width}/`) : `/timeline/w/${width}/x${src}`
+  return copy.replace(/\.[^.]+$/, '.webp')
 }
 
 /**
@@ -55,5 +56,7 @@ export const CARD_SIZES = '(max-width: 860px) 132px, 360px'
 export const FIGURE_SIZES = '(max-width: 760px) 100vw, 560px'
 /** A picture on a post's own page. */
 export const POST_SIZES = '(max-width: 760px) 100vw, 1100px'
+/** A picture in the text column of a QLink article. */
+export const ARTICLE_SIZES = '(max-width: 760px) 100vw, 720px'
 /** The small still beside an entry in a list. */
 export const THUMB_SIZES = '96px'

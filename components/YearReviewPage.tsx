@@ -1,12 +1,10 @@
 'use client'
 
-import { useMemo } from 'react'
-import { commitWeeks } from '@/lib/commits'
-import { snapshotProjects } from '@/lib/github'
 import { I18nProvider, useI18n, type Locale } from '@/lib/i18n'
 import { hasLinkablePage, hasPage, projectHref } from '@/lib/projectPages'
-import { reviewPath, reviewYears, yearReview } from '@/lib/review'
-import { allTimelineEntries, entryPath, formatTimelineDate, hasVideo, pick, tagPath } from '@/lib/timeline'
+import { reviewPath } from '@/lib/review'
+import type { ReviewData } from '@/lib/pageData'
+import { entryPath, formatTimelineDate, hasVideo, pick, tagPath } from '@/lib/timelineEntry'
 import PageChrome, { CopyPageLink } from './PageChrome'
 import { PlayIcon } from './Icons'
 
@@ -16,20 +14,17 @@ import { PlayIcon } from './Icons'
  * in the order it happened. Nothing here is written by hand — it is counted
  * from the timeline, the repository list and the commit activity at build.
  */
-export default function YearReviewPage({ year, locale }: { year: string; locale: Locale }) {
+export default function YearReviewPage({ year, review, locale }: { year: string; review: ReviewData; locale: Locale }) {
   return (
     <I18nProvider locale={locale}>
-      <Content year={year} />
+      <Content year={year} review={review} />
     </I18nProvider>
   )
 }
 
-function Content({ year }: { year: string }) {
+function Content({ year, review }: { year: string; review: ReviewData }) {
   const { t, locale, labels, href } = useI18n()
-  const projects = useMemo(() => snapshotProjects(), [])
-  const entries = useMemo(() => allTimelineEntries(projects), [projects])
-  const review = useMemo(() => yearReview(entries, projects, commitWeeks(), year), [entries, projects, year])
-  const others = useMemo(() => reviewYears(entries).filter((y) => y !== year), [entries, year])
+  const { others } = review
 
   const peak = Math.max(1, ...review.months)
   const monthName = (m: number, style: 'short' | 'long') =>

@@ -5,12 +5,12 @@ import { CARD_SIZES } from '@/lib/images'
 import { useI18n } from '@/lib/i18n'
 import { isNewSince } from '@/lib/lastVisit'
 import { useLastVisit } from '@/lib/useLastVisit'
-import { ageRestriction, entryPath, entryVisual, formatTimelineDate, hasVideo, pick } from '@/lib/timeline'
-import type { TimelineEntry } from '@/timeline.config'
+import { ageRestriction, entryPath, entryVisual, formatTimelineDate, hasVideo, pick } from '@/lib/timelineEntry'
+import type { CardEntry } from '@/lib/pageData'
 import { PlayIcon } from './Icons'
 
 /** A post as a card with its picture, date and title, linking to its page. Goes in a `.latest` grid. */
-export default function PostCard({ entry }: { entry: TimelineEntry }) {
+export default function PostCard({ entry }: { entry: CardEntry }) {
   const { t, locale, href } = useI18n()
   const lastVisit = useLastVisit()
   const visual = entryVisual(entry)

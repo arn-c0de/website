@@ -13,6 +13,7 @@ import OverviewPane from './OverviewPane'
 import ThemeToggle from './ThemeToggle'
 import LanguageToggle from './LanguageToggle'
 import { I18nProvider, useI18n, type Locale } from '@/lib/i18n'
+import type { OverviewTimeline } from '@/lib/overviewTimeline'
 import TopSearch from './TopSearch'
 import SocialLinks from './SocialLinks'
 import {
@@ -100,15 +101,15 @@ function tick() {
   }
 }
 
-export default function AppShell({ locale }: { locale: Locale }) {
+export default function AppShell({ locale, timeline }: { locale: Locale; timeline: OverviewTimeline }) {
   return (
     <I18nProvider locale={locale}>
-      <AppShellContent />
+      <AppShellContent timeline={timeline} />
     </I18nProvider>
   )
 }
 
-function AppShellContent() {
+function AppShellContent({ timeline }: { timeline: OverviewTimeline }) {
   const { labels, t } = useI18n()
   const [{ tab, project: openProject, request, requestFor }, navigate] = useAppState()
   // Start from the committed snapshot so the first paint already has content,
@@ -468,6 +469,7 @@ function AppShellContent() {
             onOpenProject={openDetail}
             onStartRequest={() => startRequest()}
             onOpenTimeline={openTimeline}
+            timeline={timeline}
           />
         )}
         {tab === 'projects' && (

@@ -1,3 +1,4 @@
+import { qlinkData } from '@/lib/pageData'
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import type { Metadata } from 'next'
@@ -46,6 +47,7 @@ export function QLinkRoute({ locale }: { locale: Locale }) {
         docs={bakedDocs(QLINK_REPO)}
         history={projectHistory(QLINK_REPO)}
         historyUntil={today()}
+        timeline={qlinkData(QLINK_REPO)}
         locale={locale}
       />
     </ProjectFrame>

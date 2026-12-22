@@ -59,9 +59,10 @@
   columns: 3 200px;
 }
 
-/* Placeholder while a tab's code arrives (normally preloaded already). */
+/* Placeholder while a tab's code arrives (normally preloaded already). As
+   tall as the window, so the footer does not jump into view and out again. */
 .pane--loading {
-  min-height: 60vh;
+  min-height: 100dvh;
 }
 
 .dvp .qlp__note {

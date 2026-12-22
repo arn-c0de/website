@@ -47,9 +47,15 @@ app/                     routes; English under app/(en)/, German under app/(de)/
   sitemap.ts             every page in both languages, with hreflang alternates
 lib/routes/*.tsx         metadata + page builders shared by the en and de route files
 components/              UI; *Pane.tsx are the tabs, *Page.tsx the standalone pages
-lib/i18n.tsx, i18n-de.ts translation: t('English text'), LONG keys for paragraphs
+lib/i18n.tsx, i18n-de.ts translation: t('English text'); LONG keys for paragraphs in i18n-long.ts.
+                         i18n-de.ts is loaded by German pages only (i18n-german.tsx)
 lib/localePath.ts        '/x/' → '/de/x/' and back; useI18n().href() makes locale-aware links
-lib/timeline.ts          sorting, dates, visuals, 18+ handling of timeline entries
+lib/timeline.ts          every timeline entry (config + channel videos), series; imports the whole config
+lib/timelineEntry.ts     sorting, dates, visuals, 18+ of entries; no config, safe for any component
+lib/pageData.ts,         what a prerendered page shows of the timeline, built at build time and
+  overviewTimeline.ts    passed as props. Components of the start, post, project, tag, series and
+                         review pages must not import lib/timeline.ts or timeline.config.ts (values):
+                         either pulls all entries, ~110 KB, into that page's script
 lib/github.ts            repos from the API with data/repos.json as the offline snapshot
 data/                    snapshots the build reads (repos, videos, readmes, releases, activity, history)
                          commit-activity.json also feeds the overview's commit heatmap (daily counts)

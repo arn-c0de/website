@@ -1,7 +1,7 @@
 'use client'
 
 import { QLINK_PATH } from '@/lib/qlinkPath'
-import { asset } from '@/lib/basePath'
+import { ARTICLE_SIZES, responsive } from '@/lib/images'
 import { I18nProvider, useI18n, type Locale } from '@/lib/i18n'
 import {
   hospitalFigure,
@@ -29,7 +29,7 @@ function Capture({ figure, eager = false }: { figure: MedicalFigure; eager?: boo
   return (
     <figure className="medical__capture">
       <img
-        src={asset('/medical/' + figure.image + '.webp')}
+        {...responsive('/medical/' + figure.image + '.webp', ARTICLE_SIZES)}
         alt={figure.alt[locale]}
         width={medicalCaptures[figure.image].width}
         height={medicalCaptures[figure.image].height}

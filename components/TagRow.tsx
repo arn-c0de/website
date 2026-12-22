@@ -1,16 +1,19 @@
 'use client'
 
-import { useMemo } from 'react'
-import { snapshotProjects } from '@/lib/github'
+import { createContext, useContext, useMemo } from 'react'
 import { useI18n } from '@/lib/i18n'
-import { allTimelineEntries, tagPages, tagPath, tagSlug } from '@/lib/timeline'
+import { tagPath, tagSlug } from '@/lib/timelineEntry'
 
-let linked: Set<string> | null = null
+/**
+ * The tags that have a page of their own, as slugs. Each page says which of
+ * the tags it shows do (worked out at build time, lib/pageData.ts) — the
+ * timeline tab from the entries it has anyway — so a tag row does not need
+ * the whole timeline to decide what to link.
+ */
+const LinkedTags = createContext<readonly string[]>([])
 
-/** Tags that have a page of their own, worked out once per page load. */
-function linkedTags(): Set<string> {
-  linked ??= new Set(tagPages(allTimelineEntries(snapshotProjects())).map((t) => t.tag))
-  return linked
+export function LinkedTagsProvider({ tags, children }: { tags: readonly string[]; children: React.ReactNode }) {
+  return <LinkedTags.Provider value={tags}>{children}</LinkedTags.Provider>
 }
 
 /**
@@ -19,7 +22,8 @@ function linkedTags(): Set<string> {
  */
 export default function TagRow({ tags }: { tags: readonly string[] }) {
   const { href, t } = useI18n()
-  const pages = useMemo(linkedTags, [])
+  const linked = useContext(LinkedTags)
+  const pages = useMemo(() => new Set(linked), [linked])
   return (
     <span className="tagrow">
       {tags.map((tag) =>

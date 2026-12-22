@@ -1,11 +1,10 @@
 'use client'
 
-import { useMemo } from 'react'
 import { asset } from '@/lib/basePath'
 import { tagFeed } from '@/lib/feed'
-import { snapshotProjects } from '@/lib/github'
 import { I18nProvider, useI18n, type Locale } from '@/lib/i18n'
-import { allTimelineEntries, entriesWithTag, tagPages, tagPath } from '@/lib/timeline'
+import type { TagData } from '@/lib/pageData'
+import { tagPath } from '@/lib/timelineEntry'
 import { FeedIcon } from './Icons'
 import PageChrome, { CopyPageLink } from './PageChrome'
 import PostCard from './PostCard'
@@ -14,19 +13,16 @@ import PostCard from './PostCard'
  * Every post with one tag, newest first, and the other tags to move on to.
  * Built at deploy from the timeline config like the post pages.
  */
-export default function TimelineTagPage({ tag, locale }: { tag: string; locale: Locale }) {
+export default function TimelineTagPage({ tag, data, locale }: { tag: string; data: TagData; locale: Locale }) {
   return (
     <I18nProvider locale={locale}>
-      <Content tag={tag} />
+      <Content tag={tag} data={data} />
     </I18nProvider>
   )
 }
 
-function Content({ tag }: { tag: string }) {
+function Content({ tag, data: { posts, others } }: { tag: string; data: TagData }) {
   const { t, locale, labels, href } = useI18n()
-  const all = useMemo(() => allTimelineEntries(snapshotProjects()), [])
-  const posts = useMemo(() => entriesWithTag(all, tag), [all, tag])
-  const others = useMemo(() => tagPages(all).filter((p) => p.tag !== tag), [all, tag])
 
   return (
     <PageChrome back={{ href: `${href('/')}?tab=timeline`, label: labels.timeline }}>

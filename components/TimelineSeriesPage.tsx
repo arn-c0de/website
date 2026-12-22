@@ -1,11 +1,10 @@
 'use client'
 
-import { useMemo } from 'react'
 import { asset } from '@/lib/basePath'
 import { seriesFeed } from '@/lib/feed'
-import { snapshotProjects } from '@/lib/github'
 import { I18nProvider, useI18n, type Locale } from '@/lib/i18n'
-import { allTimelineEntries, pick, seriesPages, seriesPath } from '@/lib/timeline'
+import type { SeriesData } from '@/lib/pageData'
+import { pick, seriesPath } from '@/lib/timelineEntry'
 import { FeedIcon } from './Icons'
 import PageChrome, { CopyPageLink } from './PageChrome'
 import PostCard from './PostCard'
@@ -15,19 +14,17 @@ import PostCard from './PostCard'
  * first, and the other series to move on to. Built at deploy from the
  * timeline config like the post and tag pages.
  */
-export default function TimelineSeriesPage({ seriesKey, locale }: { seriesKey: string; locale: Locale }) {
+export default function TimelineSeriesPage({ seriesKey, data, locale }: { seriesKey: string; data: SeriesData; locale: Locale }) {
   return (
     <I18nProvider locale={locale}>
-      <Content seriesKey={seriesKey} />
+      <Content seriesKey={seriesKey} current={data} />
     </I18nProvider>
   )
 }
 
-function Content({ seriesKey }: { seriesKey: string }) {
+function Content({ seriesKey, current }: { seriesKey: string; current: SeriesData }) {
   const { t, locale, labels, href } = useI18n()
-  const all = useMemo(() => seriesPages(allTimelineEntries(snapshotProjects())), [])
-  const current = all.find((s) => s.key === seriesKey)!
-  const others = all.filter((s) => s.key !== seriesKey)
+  const { others } = current
   const feed = seriesFeed(seriesKey, { en: pick(current.title, 'en'), de: pick(current.title, 'de') })
 
   return (
@@ -63,7 +60,7 @@ function Content({ seriesKey }: { seriesKey: string }) {
                 <li key={o.key}>
                   <a className="tagp__chip" href={href(seriesPath(o.key))}>
                     {pick(o.title, locale)}
-                    <span className="tagp__n">{o.parts.length}</span>
+                    <span className="tagp__n">{o.parts}</span>
                   </a>
                 </li>
               ))}

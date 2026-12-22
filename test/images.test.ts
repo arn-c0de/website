@@ -11,6 +11,8 @@ const variants: ImageVariants = {
 test('a smaller copy sits under /timeline/w/<width>/ and is always WebP', () => {
   assert.equal(variantPath('/timeline/a.webp', 480), '/timeline/w/480/a.webp')
   assert.equal(variantPath('/timeline/youtube/b.jpg', 480), '/timeline/w/480/youtube/b.webp')
+  // Pictures of other pages keep their own path, under x/.
+  assert.equal(variantPath('/medical/hospital.webp', 800), '/timeline/w/800/x/medical/hospital.webp')
 })
 
 test('a picture with copies lists them smallest first, the original last', () => {

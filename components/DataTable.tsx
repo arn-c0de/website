@@ -1,4 +1,4 @@
-import { pick } from '@/lib/timeline'
+import { pick } from '@/lib/timelineEntry'
 import type { Locale } from '@/lib/i18n'
 import type { TimelineTable } from '@/timeline.config'
 

@@ -4,6 +4,7 @@ import TimelineTagPage from '@/components/TimelineTagPage'
 import { OG_IMAGE, SITE_URL } from '@/lib/basePath'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import { snapshotProjects } from '@/lib/github'
+import { tagData } from '@/lib/pageData'
 import { tagFeed } from '@/lib/feed'
 import type { Locale } from '@/lib/i18n'
 import { localePath, pageAlternates } from '@/lib/localeRoutes'
@@ -85,7 +86,7 @@ export function TagRoute({ tag, locale }: { tag: string; locale: Locale }) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
       <Breadcrumbs section="timeline" name={`#${tag}`} path={tagPath(tag)} locale={locale} />
-      <TimelineTagPage tag={tag} locale={locale} />
+      <TimelineTagPage tag={tag} data={tagData(tag)} locale={locale} />
     </>
   )
 }

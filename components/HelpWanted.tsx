@@ -1,7 +1,7 @@
 'use client'
 
 import { useI18n, type Locale } from '@/lib/i18n'
-import { pick } from '@/lib/timeline'
+import { pick } from '@/lib/timelineEntry'
 import type { TimelineEntry } from '@/timeline.config'
 import { ArrowIcon, HandIcon } from './Icons'
 import SiteLink from './SiteLink'

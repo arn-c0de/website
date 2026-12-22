@@ -7,6 +7,7 @@ import { OG_IMAGE, SITE_URL } from '@/lib/basePath'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import { commitWeeks } from '@/lib/commits'
 import { snapshotProjects } from '@/lib/github'
+import { reviewData } from '@/lib/pageData'
 import type { Locale } from '@/lib/i18n'
 import { localePath, pageAlternates } from '@/lib/localeRoutes'
 import { reviewPath, reviewYears, yearReview } from '@/lib/review'
@@ -96,7 +97,7 @@ export function ReviewRoute({ year, locale }: { year: string; locale: Locale }) 
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
       <Breadcrumbs section="timeline" name={year} path={reviewPath(year)} locale={locale} />
-      <YearReviewPage year={year} locale={locale} />
+      <YearReviewPage year={year} review={reviewData(year, commitWeeks())} locale={locale} />
     </>
   )
 }

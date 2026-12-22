@@ -3,9 +3,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { asset } from '@/lib/basePath'
 import { searchProjects } from '@/lib/github'
-import { allTimelineEntries, entryHasPage, entryPath, formatTimelineDate, latestEntries, pick, seriesPath, tagPages, tagPath } from '@/lib/timeline'
-import { reviewPath, reviewYears } from '@/lib/review'
-import { series } from '@/timeline.config'
+import { entryPath, formatTimelineDate, pick, seriesPath, tagPath } from '@/lib/timelineEntry'
+// Type only: the module itself pulls in the whole timeline and is fetched on demand.
+import type { SearchIndex } from '@/lib/searchIndex'
+import { reviewPath } from '@/lib/review'
 import type { Project } from '@/lib/types'
 import { useI18n } from '@/lib/i18n'
 import type { Tab } from '@/lib/useAppState'
@@ -25,6 +26,8 @@ interface Command {
  * to the left, with results in a dropdown anchored underneath — no modal.
  * ⌘K / Ctrl-K toggles it, "/" opens it, Escape and clicking outside close it.
  */
+const EMPTY_INDEX: SearchIndex = { posts: [], tags: [], series: [], years: [] }
+
 export default function TopSearch({
   projects,
   onNavigate,
@@ -91,12 +94,22 @@ export default function TopSearch({
   }, [open, close])
 
   const { t: tr, labels, locale, href } = useI18n()
-  // Timeline posts, newest first; searched in both languages.
-  const posts = useMemo(
-    () => latestEntries(allTimelineEntries(projects), Infinity).filter(entryHasPage),
-    [projects],
-  )
-  const tags = useMemo(() => tagPages(allTimelineEntries(projects)), [projects])
+  // Posts, tags, series and year reviews come from the whole timeline; it
+  // is fetched the first time the search opens (or is pointed at).
+  const [index, setIndex] = useState<SearchIndex>(EMPTY_INDEX)
+  const wanted = useRef(false)
+  const loadIndex = useCallback(() => {
+    if (wanted.current) return
+    wanted.current = true
+    import('@/lib/searchIndex').then(
+      (m) => setIndex(m.buildSearchIndex(projects)),
+      () => (wanted.current = false),
+    )
+  }, [projects])
+  useEffect(() => {
+    if (open) loadIndex()
+  }, [open, loadIndex])
+  const { posts, tags } = index
   const commands = useMemo<Command[]>(() => {
     const tabs: { tab: Tab; label: string; hint: string }[] = [
       { tab: 'overview', label: labels.overview, hint: tr('A bit of everything on one page') },
@@ -122,13 +135,12 @@ export default function TopSearch({
       : []
     // Series and year reviews, found by their name.
     const matchedSeries = q
-      ? Object.entries(series)
-          .map(([key, { title }]) => ({ key, title, parts: posts.filter((e) => e.series === key) }))
-          .filter(({ title, parts }) => parts.length > 1 && `${pick(title, 'en')} ${pick(title, 'de')}`.toLowerCase().includes(q))
+      ? index.series
+          .filter(({ title }) => `${pick(title, 'en')} ${pick(title, 'de')}`.toLowerCase().includes(q))
           .slice(0, 3)
       : []
     const matchedYears = q
-      ? reviewYears(posts).filter((year) => q.length >= 3 && [`${year} in review`, `rückblick ${year}`, 'year in review', 'jahresrückblick'].some((n) => n.includes(q)))
+      ? index.years.filter((year) => q.length >= 3 && [`${year} in review`, `rückblick ${year}`, 'year in review', 'jahresrückblick'].some((n) => n.includes(q)))
       : []
     // Tags with a page, matched by name: a way into everything on one topic.
     const matchedTags = q ? tags.filter(({ tag }) => tag.includes(q)).slice(0, 4) : []
@@ -169,7 +181,7 @@ export default function TopSearch({
         id: `series:${key}`,
         group: 'Tags',
         name: pick(title, locale),
-        hint: `${tr('Series')} · ${tr('{n} posts', { n: parts.length })}`,
+        hint: `${tr('Series')} · ${tr('{n} posts', { n: parts })}`,
         run: () => {
           close()
           location.href = href(seriesPath(key))
@@ -217,7 +229,7 @@ export default function TopSearch({
         },
       },
     ]
-  }, [projects, posts, tags, query, locale, onNavigate, onOpenProject, onStartRequest, close, tr, labels])
+  }, [projects, index, posts, tags, query, locale, onNavigate, onOpenProject, onStartRequest, close, tr, labels])
 
   // Tab entries are filtered by name, project entries are pre-filtered above.
   const results = useMemo(() => {
@@ -291,6 +303,8 @@ export default function TopSearch({
         type="button"
         className="iconbtn tsearch__toggle"
         onClick={() => (open ? close() : openSearch())}
+        onPointerEnter={loadIndex}
+        onFocus={loadIndex}
         aria-label={open ? tr('Close search') : `${tr('Open search')} ${shortcut}`}
         aria-keyshortcuts="Meta+K Control+K"
         aria-expanded={open}

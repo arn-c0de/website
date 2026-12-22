@@ -2,7 +2,7 @@
 
 import { asset } from '@/lib/basePath'
 import { useI18n } from '@/lib/i18n'
-import { pick } from '@/lib/timeline'
+import { pick } from '@/lib/timelineEntry'
 import { now } from '@/now.config'
 import type { Project } from '@/lib/types'
 import { GitHubIcon, LanguageIcon, RequestIcon } from './Icons'

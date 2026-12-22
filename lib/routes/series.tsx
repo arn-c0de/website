@@ -5,6 +5,7 @@ import TimelineSeriesPage from '@/components/TimelineSeriesPage'
 import { OG_IMAGE, SITE_URL } from '@/lib/basePath'
 import { seriesFeed } from '@/lib/feed'
 import { snapshotProjects } from '@/lib/github'
+import { seriesData } from '@/lib/pageData'
 import type { Locale } from '@/lib/i18n'
 import { localePath, pageAlternates } from '@/lib/localeRoutes'
 import { allTimelineEntries, entryPath, pick, seriesPages, seriesPath } from '@/lib/timeline'
@@ -90,7 +91,7 @@ export function SeriesRoute({ seriesKey, locale }: { seriesKey: string; locale: 
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
       <Breadcrumbs section="timeline" name={name} path={seriesPath(seriesKey)} locale={locale} />
-      <TimelineSeriesPage seriesKey={seriesKey} locale={locale} />
+      <TimelineSeriesPage seriesKey={seriesKey} data={seriesData(seriesKey)!} locale={locale} />
     </>
   )
 }

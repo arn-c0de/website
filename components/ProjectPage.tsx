@@ -12,7 +12,8 @@ import { unparkImages, type PreparedReadme } from '@/lib/readmeHtml'
 import type { DocKind, RepoDoc } from '@/lib/repoDocs'
 import type { HistoryPoint } from '@/lib/history'
 import { formatBytes, latestRelease } from '@/lib/releases'
-import { allTimelineEntries, entryVisual, formatTimelineDate, hasVideo, pick, sortTimeline } from '@/lib/timeline'
+import { entryVisual, formatTimelineDate, hasVideo, pick } from '@/lib/timelineEntry'
+import type { CardEntry } from '@/lib/pageData'
 import type { Project } from '@/lib/types'
 import {
   ArrowIcon,
@@ -39,9 +40,12 @@ export default function ProjectPage({
   docs = [],
   history = [],
   historyUntil = null,
+  entries = [],
   locale,
 }: {
   name: string
+  /** The project's timeline entries, from the build (lib/pageData.ts). */
+  entries?: CardEntry[]
   readme: PreparedReadme | null
   docs?: RepoDoc[]
   /** The repository's numbers over time, from data/repo-history.json. */
@@ -52,7 +56,7 @@ export default function ProjectPage({
 }) {
   return (
     <I18nProvider locale={locale}>
-      <Content name={name} readme={readme} docs={docs} history={history} historyUntil={historyUntil} />
+      <Content name={name} readme={readme} docs={docs} history={history} historyUntil={historyUntil} entries={entries} />
     </I18nProvider>
   )
 }
@@ -63,12 +67,14 @@ function Content({
   docs,
   history,
   historyUntil,
+  entries,
 }: {
   name: string
   readme: PreparedReadme | null
   docs: RepoDoc[]
   history: HistoryPoint[]
   historyUntil: string | null
+  entries: CardEntry[]
 }) {
   const { t, locale, href } = useI18n()
   const [projects, setProjects] = useState<Project[]>(() => snapshotProjects())
@@ -86,10 +92,6 @@ function Content({
   const project =
     projects.find((p) => p.name === name) ?? snapshotProjects().find((p) => p.name === name)!
 
-  const entries = useMemo(
-    () => sortTimeline(allTimelineEntries(projects)).filter((e) => e.project === name),
-    [projects, name],
-  )
   const related = useMemo(() => relatedProjects(project, projects), [project, projects])
   const release = latestRelease(project.name)
   const home = href('/')

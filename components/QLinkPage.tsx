@@ -17,18 +17,8 @@ import type { RepoDoc } from '@/lib/repoDocs'
 import type { HistoryPoint } from '@/lib/history'
 import { YOUTUBE } from '@/lib/socials'
 import type { Project } from '@/lib/types'
-import {
-  ageRestriction,
-  allTimelineEntries,
-  entryHasPage,
-  entryPath,
-  entryVisual,
-  formatTimelineDate,
-  hasVideo,
-  latestEntries,
-  pick,
-} from '@/lib/timeline'
-import { plannedNote, type TimelineEntry, type TimelineYouTube } from '@/timeline.config'
+import { ageRestriction, entryHasPage, entryPath, entryVisual, formatTimelineDate, pick } from '@/lib/timelineEntry'
+import type { CardEntry, QLinkData } from '@/lib/pageData'
 import {
   ArrowIcon,
   CheckIcon,
@@ -41,7 +31,7 @@ import {
   IndieDbIcon,
 } from './Icons'
 import PageChrome, { CopyPageLink } from './PageChrome'
-import { YouTubeFigure } from './TimelinePane'
+import { YouTubeFigure } from './TimelineFigures'
 
 const loadRequest = () => import('./RequestModal')
 const RequestModal = dynamic(loadRequest)
@@ -54,7 +44,7 @@ const QLinkRepository = dynamic(() => import('./QLinkRepository'), { ssr: false 
  * roadmap, every video so far, and how to help. Everything comes from the
  * timeline config, so a new entry there shows up here without touching this.
  */
-export default function QLinkPage({ locale, ...repo }: { locale: Locale } & RepoData) {
+export default function QLinkPage({ locale, ...repo }: { locale: Locale } & RepoData & { timeline: QLinkData }) {
   return (
     <I18nProvider locale={locale}>
       <Content {...repo} />
@@ -70,44 +60,18 @@ export interface RepoData {
   historyUntil: string | null
 }
 
-function Content({ readme, docs, history, historyUntil }: RepoData) {
+/** `timeline` is what the page shows of QLink's entries, from the build (lib/pageData.ts). */
+function Content({ readme, docs, history, historyUntil, timeline }: RepoData & { timeline: QLinkData }) {
   const { t, locale, labels, href } = useI18n()
   const projects = useMemo(() => snapshotProjects(), [])
   const project = projects.find((p) => p.name === QLINK_REPO)
   const home = href('/')
 
-  const entries = useMemo(
-    () => allTimelineEntries(projects).filter((e) => e.project === QLINK_REPO),
-    [projects],
-  )
-  // Newest first for what happened; soonest first for what is planned.
-  const done = useMemo(() => latestEntries(entries, Infinity).filter((e) => e.status === 'done'), [entries])
-  const now = entries.filter((e) => e.status === 'now')
-  const planned = entries
-    .filter((e) => e.status === 'planned')
-    .sort((a, b) => (a.date ?? '9999').localeCompare(b.date ?? '9999'))
-  const videos = done.filter(hasVideo)
-  const newest = videos[0]
-  const newestVideo = newest?.media?.find((m): m is TimelineYouTube => 'youtube' in m)
+  const { now, planned, done, videos, highlights, systemTests } = timeline
+  const newest = timeline.newest?.entry
+  const newestVideo = timeline.newest?.video
 
-  const highlights = [
-    { id: 'qlink-a-new-river-fluid-system-for-the', imageIndex: 0 },
-    { id: 'qlink-buildings-break-apart-in-explosions', imageIndex: 1 },
-    { id: 'qlink-infirmary-medical-care', imageIndex: 0 },
-  ].flatMap(({ id, imageIndex }) => {
-    const entry = entries.find((e) => e.id === id)
-    return entry ? [{ entry, imageIndex }] : []
-  })
-  const systemTests = [
-    'brief-e0fe61fcf0b04af3bbc227500443ccd4',
-    'brief-6e7e1060a4a24cd3a220fde0680b7f67',
-    'qlink-rain-puddle-reflections',
-  ].flatMap((id) => {
-    const entry = entries.find((e) => e.id === id)
-    return entry ? [entry] : []
-  })
-
-  const when = (e: TimelineEntry) => (e.when ? pick(e.when, locale) : e.date ? formatTimelineDate(e.date, locale) : '')
+  const when = (e: CardEntry) => (e.when ? pick(e.when, locale) : e.date ? formatTimelineDate(e.date, locale) : '')
 
   return (
     <PageChrome back={{ href: home, label: labels.overview }}>
@@ -201,8 +165,7 @@ function Content({ readme, docs, history, historyUntil }: RepoData) {
             <h2 className="pp-label" id="development-title">{t('Recent development')}</h2>
             <p className="qlp__help-text">{t('Early tests of water, building destruction and patient care. Each post describes what the current preview shows.')}</p>
             <div className="qlp__highlights">
-              {highlights.map(({ entry, imageIndex }) => {
-                const image = entry.media?.[imageIndex]
+              {highlights.map(({ entry, image }) => {
                 return (
                   <article className="qlp__highlight" key={entry.id}>
                     {image && 'src' in image && (
@@ -312,7 +275,7 @@ function Content({ readme, docs, history, historyUntil }: RepoData) {
 
         <section className="qlp__section" id="roadmap">
           <h2 className="pp-label">{t('Roadmap')}</h2>
-          <p className="qlp__help-text">{pick(plannedNote, locale)}</p>
+          <p className="qlp__help-text">{pick(timeline.plannedNote, locale)}</p>
           <div className="qlp__road">
             <RoadColumn title={t('In progress')} status="now" entries={now} when={when} />
             <RoadColumn title={t('Planned')} status="planned" entries={planned} when={when} />
@@ -513,9 +476,9 @@ function RoadColumn({
   when,
 }: {
   title: string
-  status: TimelineEntry['status']
-  entries: TimelineEntry[]
-  when: (e: TimelineEntry) => string
+  status: CardEntry['status']
+  entries: CardEntry[]
+  when: (e: CardEntry) => string
 }) {
   const { locale, href } = useI18n()
   if (entries.length === 0) return null

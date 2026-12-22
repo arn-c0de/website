@@ -71,6 +71,11 @@ export interface TimelineYouTube {
    * `youtube.ageRestricted` below can mark videos without this flag.
    */
   ageRestricted?: boolean
+  /**
+   * Not written by hand: lib/timeline.ts fills in why the video is 18+
+   * (from `youtube.ageRestricted` below) when it resolves the flag above.
+   */
+  ageNote?: Localized
   caption?: Localized
 }
 

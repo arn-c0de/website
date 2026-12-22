@@ -1,7 +1,7 @@
 import type { TimelineEntry } from '@/timeline.config'
 import type { Locale } from './i18n'
 import { localePath } from './localePath'
-import { entryPath, entryVisual, paragraphs, pick } from './timeline'
+import { entryPath, entryVisual, paragraphs, pick } from './timelineEntry'
 
 /**
  * The timeline as an Atom feed, so the "what is new" half of it can be

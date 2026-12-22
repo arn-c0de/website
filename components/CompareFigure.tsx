@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { POST_SIZES, responsive } from '@/lib/images'
 import { useI18n, type Locale } from '@/lib/i18n'
-import { pick } from '@/lib/timeline'
+import { pick } from '@/lib/timelineEntry'
 import type { TimelineImage } from '@/timeline.config'
 
 /**

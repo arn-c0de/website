@@ -13,13 +13,13 @@ import { useI18n } from '@/lib/i18n'
 import type { Project } from '@/lib/types'
 import { isNewSince } from '@/lib/lastVisit'
 import { useLastVisit } from '@/lib/useLastVisit'
-import { ageRestriction, allTimelineEntries, entryPath, entryVisual, formatTimelineDate, hasVideo, latestEntries, pick } from '@/lib/timeline'
+import { entryPath, formatTimelineDate, pick } from '@/lib/timelineEntry'
+import type { OverviewTimeline } from '@/lib/overviewTimeline'
 import type { Tab } from '@/lib/useAppState'
 import CommitHeatmap from './CommitHeatmap'
 import Metric from './Metric'
 import ProjectCard from './ProjectCard'
 import HelpWanted from './HelpWanted'
-import { qlinkHelp } from '@/timeline.config'
 import { now } from '@/now.config'
 import SocialLinks from './SocialLinks'
 import { YOUTUBE } from '@/lib/socials'
@@ -55,8 +55,11 @@ export default function OverviewPane({
   onOpenProject,
   onStartRequest,
   onOpenTimeline,
+  timeline,
 }: {
   projects: Project[]
+  /** The newest posts and the counts, worked out at build time (lib/overviewTimeline.ts). */
+  timeline: OverviewTimeline
   onNavigate: (tab: Tab) => void
   onOpenProject: (name: string) => void
   onStartRequest: () => void
@@ -64,8 +67,7 @@ export default function OverviewPane({
   onOpenTimeline: (id?: string) => void
 }) {
   const { t, locale, labels, href } = useI18n()
-  const timelineEntries = useMemo(() => allTimelineEntries(projects), [projects])
-  const latest = useMemo(() => latestEntries(timelineEntries, 3), [timelineEntries])
+  const { latest } = timeline
   const lastVisit = useLastVisit()
   const hasHeat = useMemo(() => commitDays(commitWeeks()).length > 0, [])
   const qlink = projects.find((p) => p.name === QLINK_REPO) ?? null
@@ -181,7 +183,7 @@ export default function OverviewPane({
               {t('Videos, roadmap and more')}
             </a>
           </p>
-          <HelpWanted help={qlinkHelp} locale={locale} />
+          <HelpWanted help={timeline.help} locale={locale} />
           {NOW_ROWS.map(([row, label]) => (
             <div key={row} className="now__also">
               <span className="now__also-label">{t(label)}</span>
@@ -251,8 +253,7 @@ export default function OverviewPane({
 
           <div className="latest">
             {latest.map((entry, i) => {
-              const visual = entryVisual(entry)
-              const video = hasVideo(entry)
+              const { visual, video } = entry
               return (
                 <a
                   key={entry.id}
@@ -262,9 +263,7 @@ export default function OverviewPane({
                   href={href(entryPath(entry.id))}
                 >
                   <span className="latest__media" data-empty={!visual}>
-                    {entry.media?.some((m) => 'youtube' in m && ageRestriction(m)) && (
-                      <span className="tl-video__age">18+</span>
-                    )}
+                    {entry.restricted && <span className="tl-video__age">18+</span>}
                     {visual && <SmoothImg src={visual.src} sizes={CARD_SIZES} alt="" sensitive={visual.sensitive} />}
                     <span className="latest__badge" data-video={video}>
                       {video ? <PlayIcon /> : <TimelineIcon />}
@@ -316,7 +315,7 @@ export default function OverviewPane({
             onAction={() => onOpenTimeline()}
           >
             {(['planned', 'now', 'done'] as const).map((status) => {
-              const n = timelineEntries.filter((e) => e.status === status).length
+              const n = timeline.counts[status]
               if (!n) return null
               const label = { planned: 'Planned', now: 'In progress', done: 'Done' }[status]
               return (

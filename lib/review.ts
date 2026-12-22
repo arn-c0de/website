@@ -1,6 +1,6 @@
 import type { TimelineEntry } from '@/timeline.config'
 import type { CommitWeek } from './commits'
-import { entryHasPage, hasVideo, latestEntries, tagPages } from './timeline'
+import { entryHasPage, hasVideo, latestEntries, tagPages } from './timelineEntry'
 import type { Project } from './types'
 
 /** A year gets a review once it has this many posts. */
