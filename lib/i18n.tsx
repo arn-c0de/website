@@ -3,7 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo } from 'react'
 import { BASE_PATH, asset } from './basePath'
 import { counterpartPath, localePath } from './localePath'
-import { DE, LONG } from './i18n-de'
+import { LONG } from './i18n-long'
 
 export type Locale = 'en' | 'de'
 
@@ -19,14 +19,23 @@ type Vars = Record<string, string | number>
  * missing German entry falls back to the original instead of showing a key,
  * and `{name}` placeholders are filled in either language.
  */
-function translate(locale: Locale, text: string, vars?: Vars): string {
+function translate(locale: Locale, dictionary: Dictionary | null, text: string, vars?: Vars): string {
   const long = LONG[text]
-  const template = long ? long[locale] : locale === 'de' ? (DE[text] ?? text) : text
+  const template = long ? long[locale] : (dictionary?.[text] ?? text)
   if (!vars) return template
   return template.replace(/\{(\w+)\}/g, (match, key: string) =>
     key in vars ? String(vars[key]) : match,
   )
 }
+
+type Dictionary = Record<string, string>
+
+/**
+ * The page language's strings, keyed by the English text; null on English
+ * pages. Filled by lib/i18n-german.tsx from the German root layout, so the
+ * German dictionary is only downloaded where it is read.
+ */
+export const DictionaryContext = createContext<Dictionary | null>(null)
 
 const I18nContext = createContext<{ locale: Locale; setLocale: (locale: Locale) => void } | null>(null)
 
@@ -62,15 +71,16 @@ export function I18nProvider({ locale, children }: { locale: Locale; children: R
 
 export function useI18n() {
   const value = useContext(I18nContext)
+  const dictionary = useContext(DictionaryContext)
   if (!value) throw new Error('useI18n must be used inside I18nProvider')
   return useMemo(
     () => ({
       ...value,
       labels: labels[value.locale],
-      t: (text: string, vars?: Vars) => translate(value.locale, text, vars),
+      t: (text: string, vars?: Vars) => translate(value.locale, dictionary, text, vars),
       /** A page of this site in the current language, base path included. */
       href: (path: string) => asset(localePath(path, value.locale)),
     }),
-    [value],
+    [value, dictionary],
   )
 }

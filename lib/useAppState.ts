@@ -92,12 +92,19 @@ export function useAppState(): [AppState, Navigate] {
       setState(next)
     }
     read()
-    // The head script held the prerendered overview back for a ?tab= link
-    // (lib/rootLayout.tsx); with the right tab rendered, it shows.
-    requestAnimationFrame(() => delete document.documentElement.dataset.tabPending)
+    setRead(true)
     window.addEventListener('popstate', read)
     return () => window.removeEventListener('popstate', read)
   }, [])
+
+  // The head script held the prerendered overview back for a ?tab= link
+  // (lib/rootLayout.tsx). This runs once the tab from the address has been
+  // rendered — an effect, not an animation frame, which a tab in the
+  // background never gets.
+  const [read, setRead] = useState(false)
+  useEffect(() => {
+    if (read) delete document.documentElement.dataset.tabPending
+  }, [read])
 
   const navigate = useCallback<Navigate>((next, options) => {
     const previous = latest.current
