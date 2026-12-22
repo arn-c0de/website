@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation'
 import TimelinePost from '@/components/TimelinePost'
 import { OG_IMAGE, SITE_URL } from '@/lib/basePath'
 import Breadcrumbs from '@/components/Breadcrumbs'
+import { feedDate } from '@/lib/feed'
 import { snapshotProjects } from '@/lib/github'
 import type { Locale } from '@/lib/i18n'
 import { localePath, pageAlternates } from '@/lib/localeRoutes'
@@ -57,7 +58,7 @@ export function postMetadata(id: string, locale: Locale): Metadata {
       url,
       siteName: 'arn-c0de',
       type: 'article',
-      publishedTime: entry.date,
+      publishedTime: feedDate(entry.date!),
       locale: locale === 'de' ? 'de_DE' : 'en_GB',
       images: [image],
     },
@@ -74,7 +75,7 @@ export function PostRoute({ id, locale }: { id: string; locale: Locale }) {
     '@type': 'BlogPosting',
     headline: pick(entry.title, locale),
     description: pick(entry.text, locale) || undefined,
-    datePublished: entry.date,
+    datePublished: feedDate(entry.date!),
     inLanguage: locale,
     url: `${SITE_URL}${localePath(entryPath(entry.id), locale)}`,
     keywords: entry.tags?.length ? entry.tags.join(', ') : undefined,

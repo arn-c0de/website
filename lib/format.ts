@@ -3,7 +3,9 @@ export function formatMonth(iso: string, locale: 'en' | 'de' = 'en'): string {
   if (!iso) return '—'
   const date = new Date(iso)
   if (!Number.isFinite(date.getTime())) return '—'
+  // UTC, so the prerendered page and the visitor's browser name the same month.
   return date.toLocaleDateString(locale === 'de' ? 'de-DE' : 'en-GB', {
+    timeZone: 'UTC',
     month: 'short',
     year: 'numeric',
   })

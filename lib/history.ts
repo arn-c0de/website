@@ -118,14 +118,20 @@ export function seriesOf(points: readonly HistoryPoint[], metric: HistoryMetric)
     .map((p) => ({ date: p.date, value: p[metric] as number }))
 }
 
-/** Change of a series over the `days` before its last point's day, or of all of it. */
-export function changeOver(series: readonly { date: string; value: number }[], days?: number): number {
+/**
+ * Change of a series over the `days` up to `until` (the day of the last
+ * snapshot; the last point's day without it), or of all of it. A series that
+ * begins inside that window is measured from its first point: the number was
+ * not zero before the record started, it was just not recorded.
+ */
+export function changeOver(series: readonly { date: string; value: number }[], days?: number, until?: string | null): number {
   if (series.length === 0) return 0
   const last = series.at(-1)!
   if (days === undefined) return last.value - series[0].value
-  const since = new Date(Date.parse(`${last.date}T00:00:00Z`) - days * 86_400_000).toISOString().slice(0, 10)
-  const before = [...series].reverse().find((p) => p.date <= since)
-  return last.value - (before?.value ?? 0)
+  const end = until && until > last.date ? until : last.date
+  const since = new Date(Date.parse(`${end}T00:00:00Z`) - days * 86_400_000).toISOString().slice(0, 10)
+  const before = series.findLast((p) => p.date <= since) ?? series[0]
+  return last.value - before.value
 }
 
 /** One repository's history, newest data last; empty when none was recorded. */

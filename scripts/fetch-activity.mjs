@@ -11,7 +11,7 @@
  * runs this with its GITHUB_TOKEN. It never fails the build: without the
  * API, the committed file (empty) is used and the chart stays hidden.
  */
-import { writeFileSync } from 'node:fs'
+import { readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import config from '../projects.config.ts'
@@ -27,13 +27,16 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms))
 
 /** The repository's 52 weeks, or null when GitHub has no numbers for it. */
 async function weeksOf(repo) {
-  for (let attempt = 0; attempt < 4; attempt++) {
+  // About a minute in all: a repository pushed since GitHub last counted it
+  // is exactly the one whose numbers take longest, and matter most.
+  const ATTEMPTS = 8
+  for (let attempt = 0; attempt < ATTEMPTS; attempt++) {
     const res = await fetch(`https://api.github.com/repos/${config.username}/${repo}/stats/commit_activity`, {
       headers,
       signal: AbortSignal.timeout(15_000),
     })
     if (res.status === 202) {
-      await wait(2_000 * (attempt + 1))
+      if (attempt < ATTEMPTS - 1) await wait(Math.min(2_000 * (attempt + 1), 12_000))
       continue
     }
     if (!res.ok) throw new Error(String(res.status))
@@ -56,7 +59,10 @@ async function main() {
       console.warn(`  ${repos[i]}: ${result.reason.message}`)
       return
     }
-    if (!result.value) return
+    if (!result.value) {
+      console.warn(`  ${repos[i]}: still being counted by GitHub, left out`)
+      return
+    }
     counted += 1
     for (const { week, total, days } of result.value) {
       totals.set(week, (totals.get(week) ?? 0) + total)
@@ -69,6 +75,16 @@ async function main() {
   if (counted === 0) {
     console.warn('activity: no repository answered — keeping the stored file')
     return
+  }
+  // A stored file that covers more repositories is the better picture.
+  try {
+    const stored = JSON.parse(readFileSync(file, 'utf8'))
+    if (stored.weeks?.length && !stored.sample && stored.repos > counted && Date.now() - Date.parse(stored.fetchedAt) < 3 * 86_400_000) {
+      console.warn(`activity: only ${counted} of ${repos.length} answered, the stored file has ${stored.repos} — keeping it`)
+      return
+    }
+  } catch {
+    /* no stored file to compare with */
   }
   // GitHub serves a quiet repository's year as it last counted it, which can
   // end months ago. Only the year up to the newest week is kept, so stale

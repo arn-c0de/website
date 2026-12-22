@@ -65,6 +65,8 @@ export default function TopSearch({
       const typing =
         e.target instanceof HTMLElement &&
         ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)
+      // Under an open dialog the search is out of reach; so are its keys.
+      if (document.querySelector('dialog[open]')) return
       if ((e.key === 'k' || e.key === 'K') && (e.metaKey || e.ctrlKey)) {
         e.preventDefault()
         if (open) close()
@@ -126,7 +128,7 @@ export default function TopSearch({
           .slice(0, 3)
       : []
     const matchedYears = q
-      ? reviewYears(posts).filter((year) => [`${year} in review`, `rückblick ${year}`, 'year in review', 'jahresrückblick'].some((n) => n.includes(q)))
+      ? reviewYears(posts).filter((year) => q.length >= 3 && [`${year} in review`, `rückblick ${year}`, 'year in review', 'jahresrückblick'].some((n) => n.includes(q)))
       : []
     // Tags with a page, matched by name: a way into everything on one topic.
     const matchedTags = q ? tags.filter(({ tag }) => tag.includes(q)).slice(0, 4) : []
@@ -230,7 +232,8 @@ export default function TopSearch({
     )
   }, [commands, query])
 
-  useEffect(() => setActive(0), [query])
+  // Also when the list itself changes: the highlighted row must exist.
+  useEffect(() => setActive(0), [query, results.length])
 
   // Keep the highlighted row inside the scroll viewport.
   useEffect(() => {
@@ -242,6 +245,8 @@ export default function TopSearch({
   function onInputKey(e: React.KeyboardEvent) {
     if (e.key === 'Escape') {
       e.preventDefault()
+      // Only the search closes, not whatever else listens for Escape.
+      e.stopPropagation()
       close()
     } else if (e.key === 'ArrowDown') {
       e.preventDefault()
@@ -256,6 +261,11 @@ export default function TopSearch({
   }
 
   let lastGroup = ''
+  // The key the platform uses; decided after mount so the prerendered page and the browser agree.
+  const [shortcut, setShortcut] = useState('Ctrl K')
+  useEffect(() => {
+    if (/Mac|iPhone|iPad/.test(navigator.platform)) setShortcut('⌘K')
+  }, [])
 
   return (
     <div className={`tsearch${open ? ' tsearch--open' : ''}`} ref={rootRef}>
@@ -269,7 +279,11 @@ export default function TopSearch({
         aria-label={tr('Search projects and sections')}
         role="combobox"
         aria-expanded={open}
-        aria-controls="tsearch-list"
+        aria-controls={open && results.length > 0 ? 'tsearch-list' : undefined}
+        aria-activedescendant={open && results[active] ? `tsearch-opt-${active}` : undefined}
+        aria-autocomplete="list"
+        // Collapsed, the field has no width: out of the accessibility tree too.
+        aria-hidden={!open}
         tabIndex={open ? 0 : -1}
       />
 
@@ -277,7 +291,7 @@ export default function TopSearch({
         type="button"
         className="iconbtn tsearch__toggle"
         onClick={() => (open ? close() : openSearch())}
-        aria-label={open ? tr('Close search') : `${tr('Open search')} ⌘K`}
+        aria-label={open ? tr('Close search') : `${tr('Open search')} ${shortcut}`}
         aria-keyshortcuts="Meta+K Control+K"
         aria-expanded={open}
       >
@@ -287,7 +301,7 @@ export default function TopSearch({
             className="kbd tsearch__hint"
             style={{ border: 0, background: 'none', padding: 0 }}
           >
-            ⌘K
+            {shortcut}
           </span>
         )}
       </button>
@@ -302,11 +316,16 @@ export default function TopSearch({
                 const showGroup = cmd.group !== lastGroup
                 lastGroup = cmd.group
                 return (
-                  <li key={cmd.id}>
-                    {showGroup && <div className="palette__group">{tr(cmd.group)}</div>}
+                  <li key={cmd.id} role="presentation">
+                    {showGroup && (
+                      <div className="palette__group" role="presentation">
+                        {tr(cmd.group)}
+                      </div>
+                    )}
                     <button
                       type="button"
                       className="palette__item"
+                      id={`tsearch-opt-${i}`}
                       data-active={i === active}
                       role="option"
                       aria-selected={i === active}

@@ -41,26 +41,10 @@ function currentPath(): string {
  * The language is the page's: English at the root, German under /de/, both
  * prerendered. Choosing the other language goes to the other address and is
  * remembered; a visitor who chose German before, or whose browser is German
- * and who has not chosen, is sent to the German page on arrival.
+ * and who has not chosen, is sent to the German page on arrival — by a
+ * script in the head (lib/rootLayout.tsx), before this code is even loaded.
  */
 export function I18nProvider({ locale, children }: { locale: Locale; children: React.ReactNode }) {
-  useEffect(() => {
-    try {
-      const stored = localStorage.getItem('locale')
-      const wanted: Locale | null =
-        stored === 'de' || stored === 'en'
-          ? stored
-          : navigator.language?.toLowerCase().startsWith('de')
-            ? 'de'
-            : null
-      if (wanted && wanted !== locale) {
-        location.replace(asset(counterpartPath(currentPath(), wanted)) + location.search + location.hash)
-      }
-    } catch {
-      /* Storage blocked — the page's own language it is. */
-    }
-  }, [locale])
-
   const choose = useCallback((next: Locale) => {
     try {
       localStorage.setItem('locale', next)

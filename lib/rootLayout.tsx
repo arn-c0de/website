@@ -3,8 +3,8 @@
  * security policy and the document itself.
  */
 import type { Metadata, Viewport } from 'next'
-import { OG_IMAGE, SITE_URL, asset } from '@/lib/basePath'
-import { FEED_PATH } from '@/lib/feed'
+import { BASE_PATH, OG_IMAGE, SITE_URL, asset } from '@/lib/basePath'
+import { FEED_PATH, feedDate } from '@/lib/feed'
 import { fraunces, manrope } from '@/lib/fonts'
 import { pageProjects, projectHref } from '@/lib/projectPages'
 import videoData from '@/data/videos.json'
@@ -107,6 +107,13 @@ try {
   var t = localStorage.getItem('theme');
   if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
 } catch (e) {}
+// A link to another tab (?tab=…) arrives on the prerendered overview. It is
+// held back until the app has read the address (lib/useAppState.ts), so the
+// wrong tab does not flash by first.
+try {
+  var tab = new URLSearchParams(location.search).get('tab');
+  if (tab && tab !== 'overview') document.documentElement.dataset.tabPending = '';
+} catch (e) {}
 `
 
 const personJsonLd = {
@@ -138,7 +145,7 @@ const videoJsonLd = (videoData as VideoData).videos.map((v) => ({
   '@type': 'VideoObject',
   name: v.title,
   description: v.summary || v.title,
-  uploadDate: v.date,
+  uploadDate: feedDate(v.date),
   ...(v.poster ? { thumbnailUrl: `${SITE_URL}${v.poster}` } : {}),
   contentUrl: `https://www.youtube.com/watch?v=${v.id}`,
   embedUrl: `https://www.youtube-nocookie.com/embed/${v.id}`,
@@ -152,13 +159,35 @@ const videoJsonLd = (videoData as VideoData).videos.map((v) => ({
  * relabelled by a script: crawlers and readers without JavaScript see the
  * right language. Everything the two share lives here.
  */
+/**
+ * A visitor who chose the other language before, or whose browser is German
+ * and who has not chosen, is sent to that page's counterpart. In the head,
+ * so it happens before the wrong page is rendered and hydrated. Mirrors
+ * `counterpartPath` in lib/localePath.ts.
+ */
+const followLanguageScript = (lang: 'en' | 'de') => `
+try {
+  var l = localStorage.getItem('locale');
+  var w = l === 'de' || l === 'en' ? l : (navigator.language || '').toLowerCase().indexOf('de') === 0 ? 'de' : null;
+  if (w && w !== ${JSON.stringify(lang)}) {
+    var base = ${JSON.stringify(BASE_PATH)};
+    var p = location.pathname.indexOf(base) === 0 ? location.pathname.slice(base.length) || '/' : location.pathname;
+    var bare = p === '/de' || p === '/de/' ? '/' : p.indexOf('/de/') === 0 ? p.slice(3) : p;
+    location.replace(base + (w === 'de' ? (bare === '/' ? '/de/' : '/de' + bare) : bare) + location.search + location.hash);
+  }
+} catch (e) {}
+`
+
 export function RootDocument({
   lang,
   children,
   headScript,
+  followLanguage = false,
 }: {
   lang: 'en' | 'de'
   children: React.ReactNode
+  /** Send a visitor who prefers the other language to its page. Not for the 404 page, which has no counterpart. */
+  followLanguage?: boolean
   /** Runs before anything is painted; the 404 page uses it to forward /en/… addresses. */
   headScript?: string
 }) {
@@ -167,6 +196,7 @@ export function RootDocument({
       <head>
         <meta httpEquiv="Content-Security-Policy" content={CSP} />
         <script dangerouslySetInnerHTML={{ __html: themeBootstrap }} />
+        {followLanguage && <script dangerouslySetInnerHTML={{ __html: followLanguageScript(lang) }} />}
         {headScript && <script dangerouslySetInnerHTML={{ __html: headScript }} />}
         <script
           type="application/ld+json"

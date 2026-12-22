@@ -54,7 +54,7 @@
 }
 
 .tagp__n {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-faint);
 }
 
@@ -68,7 +68,7 @@
   background: var(--accent);
   color: var(--accent-text);
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.04em;
   line-height: 1.6;

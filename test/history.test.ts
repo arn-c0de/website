@@ -80,6 +80,13 @@ test('series and metrics: watchers and issues only once snapshots carry them', (
   assert.equal(changeOver(seriesOf(points, 'stars'), 30), 3)
   assert.equal(changeOver(seriesOf(points, 'stars'), 10), 3)
   assert.equal(changeOver([{ date: '2026-01-01', value: 4 }, { date: '2026-03-01', value: 4 }], 10), 0)
+  // A record that starts inside the window did not start at zero.
+  assert.equal(changeOver([{ date: '2026-12-06', value: 108 }, { date: '2026-12-16', value: 107 }], 30), -1)
+  assert.equal(changeOver([{ date: '2026-12-06', value: 8 }], 30), 0)
+  // The window ends at the last snapshot, not at the last change.
+  const old = [{ date: '2024-01-01', value: 0 }, { date: '2024-02-01', value: 5 }]
+  assert.equal(changeOver(old, 30), 5)
+  assert.equal(changeOver(old, 30, '2026-12-22'), 0)
 })
 
 test('serialized file is valid JSON with one point per line', () => {

@@ -10,28 +10,19 @@
   position: sticky;
   top: 0;
   z-index: 40;
-  background: color-mix(in srgb, var(--bg) 82%, transparent);
-  backdrop-filter: blur(14px) saturate(1.5);
-  -webkit-backdrop-filter: blur(14px) saturate(1.5);
   border-bottom: 1px solid var(--border);
 }
 
 .topbar__row {
   max-width: var(--shell-max);
   margin: 0 auto;
-  padding: 0 20px;
   display: flex;
   align-items: center;
-  gap: 14px;
-  height: 52px;
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
   color: var(--text);
   background: none;
   border: 0;
@@ -44,15 +35,12 @@
 }
 
 .brand__mark {
-  width: 26px;
-  height: 26px;
   border-radius: 50%;
   object-fit: cover;
   display: block;
   flex-shrink: 0;
   border: 1px solid var(--border);
   background: var(--bg-inset);
-  transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
 }
 
 .brand:hover .brand__mark {
@@ -65,8 +53,6 @@
 }
 
 .iconbtn {
-  height: 32px;
-  min-width: 32px;
   padding: 0 8px;
   display: inline-flex;
   align-items: center;
@@ -74,7 +60,6 @@
   gap: 6px;
   background: var(--bg-panel);
   border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
   color: var(--text-muted);
   cursor: pointer;
   transition: background 0.15s, color 0.15s, border-color 0.15s, transform 0.22s var(--spring);
@@ -84,7 +69,6 @@
   background: var(--bg-hover);
   color: var(--text);
   border-color: var(--border-strong);
-  transform: translateY(-1px);
 }
 
 .iconbtn:active {
@@ -93,7 +77,6 @@
 
 .kbd {
   font-family: var(--font-mono);
-  font-size: 11px;
   padding: 1px 5px;
   border: 1px solid var(--border-strong);
   border-bottom-width: 2px;
@@ -109,11 +92,7 @@
 
 .tabs {
   position: relative;
-  max-width: var(--shell-max);
-  margin: 0 auto;
-  padding: 5px 12px 7px;
   display: flex;
-  gap: 2px;
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -128,13 +107,9 @@
   appearance: none;
   background: none;
   border: 0;
-  padding: 6px 12px;
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  border-radius: 999px;
-  font-size: 13.5px;
-  font-weight: 600;
   color: var(--text-muted);
   cursor: pointer;
   white-space: nowrap;
@@ -165,32 +140,20 @@
   color: var(--text-muted);
 }
 
-.tab[aria-selected='true'] .tab__icon {
-  color: var(--accent);
-  transform: scale(1.08);
-}
-
 /* The pill the active tab sits on; position and width come from JS. Tinted
    glass rather than a solid chip — during a tab change it travels as its own
    layer over the bar, and a label has to stay readable underneath it. */
 .tabs__pill {
   position: absolute;
-  top: 5px;
-  bottom: 7px;
   left: 0;
   z-index: 0;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--accent) 13%, transparent);
-  border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
   pointer-events: none;
   transition: left 0.42s var(--spring), width 0.42s var(--spring);
 }
 
 .tab__count {
   font-family: var(--font-mono);
-  font-size: 11px;
   font-weight: 500;
-  color: var(--text-faint);
 }
 
 /* Narrow: only the tab you are on says what it is, the rest are marks. The
@@ -211,15 +174,10 @@
 
   .tab {
     gap: 0;
-    padding: 6px 10px;
   }
 
   .tab[aria-selected='true'] {
     gap: 7px;
-  }
-
-  .tab:not([aria-selected='true']) .tab__count {
-    display: none;
   }
 }
 
@@ -230,7 +188,6 @@
   max-width: var(--shell-max);
   width: 100%;
   margin: 0 auto;
-  padding: 20px 20px 48px;
 }
 
 .pane {
@@ -271,14 +228,23 @@
 
 .pane__title {
   margin: 0 0 5px;
-  font-size: 21px;
-  font-weight: 750;
-  letter-spacing: -0.02em;
 }
 
 .pane__lede {
   margin: 0;
-  font-size: 14px;
   color: var(--text-muted);
-  max-width: 62ch;
+}
+
+/* A ?tab=… link lands on the prerendered overview; the head script marks the
+   page until the app has switched to the tab asked for. Should the app never
+   start, the page shows by itself after a moment. */
+:root[data-tab-pending] .pane {
+  visibility: hidden;
+  animation: tab-pending 0s linear 4s forwards;
+}
+
+@keyframes tab-pending {
+  to {
+    visibility: visible;
+  }
 }

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { formatMonth, languageHue } from '@/lib/format'
 import RelativeTime from '@/components/RelativeTime'
 import { useI18n } from '@/lib/i18n'
+import { useModalDialog } from '@/lib/useModalDialog'
 import type { Project } from '@/lib/types'
 import {
   CheckIcon,
@@ -44,7 +45,7 @@ function CopyLinkButton({ project }: { project: Project }) {
       type="button"
       className={`btn${copied ? ' btn--copied' : ''}`}
       onClick={copy}
-      title={`Copy a link that opens ${project.title}`}
+      title={t('Copy a link that opens {title}', { title: project.title })}
     >
       {/* Keyed so the tick mounts fresh and pops rather than swapping in flat. */}
       <span className="btn__icon" key={copied ? 'done' : 'idle'}>
@@ -81,8 +82,12 @@ export default function ProjectPanel({
   const [dragging, setDragging] = useState(false)
 
   useEffect(() => {
-    const stored = Number(localStorage.getItem('panel-width'))
-    if (stored) setWidth(clampWidth(stored))
+    try {
+      const stored = Number(localStorage.getItem('panel-width'))
+      if (stored) setWidth(clampWidth(stored))
+    } catch {
+      /* storage blocked — the default width it is */
+    }
   }, [])
 
   const clampWidth = (w: number) =>
@@ -91,7 +96,11 @@ export default function ProjectPanel({
   const applyWidth = useCallback((w: number) => {
     const clamped = clampWidth(w)
     setWidth(clamped)
-    localStorage.setItem('panel-width', String(clamped))
+    try {
+      localStorage.setItem('panel-width', String(clamped))
+    } catch {
+      /* storage blocked — the width lasts for this visit */
+    }
     return clamped
   }, [])
 
@@ -126,39 +135,21 @@ export default function ProjectPanel({
     closeRef.current?.focus()
   }, [project.name])
 
-  // The page behind the panel holds still for as long as it is open.
-  useEffect(() => {
-    const previousOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    return () => {
-      document.body.style.overflow = previousOverflow
+  // Escape, the inert page behind and the focus going back are the
+  // <dialog>'s own doing; [ and ] step through the list — the arrow keys are
+  // left alone because the readme scrolls under them, and so does the grip.
+  const dialog = useModalDialog(onClose)
+  function onKeyDown(e: React.KeyboardEvent) {
+    const typing = e.target instanceof HTMLElement && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)
+    if (typing) return
+    if (e.key === '[' && previous) {
+      e.preventDefault()
+      onOpen(previous.name)
+    } else if (e.key === ']' && next) {
+      e.preventDefault()
+      onOpen(next.name)
     }
-  }, [])
-
-  // Escape closes; [ and ] step through the list — the arrow keys are left
-  // alone because the readme scrolls under them, and so does the resize grip.
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      // A bracket typed into the topbar search is a search term, not a step.
-      const typing =
-        e.target instanceof HTMLElement &&
-        ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)
-      if (e.key === 'Escape') {
-        e.stopPropagation()
-        onClose()
-      } else if (typing) {
-        return
-      } else if (e.key === '[' && previous) {
-        e.preventDefault()
-        onOpen(previous.name)
-      } else if (e.key === ']' && next) {
-        e.preventDefault()
-        onOpen(next.name)
-      }
-    }
-    document.addEventListener('keydown', onKey)
-    return () => document.removeEventListener('keydown', onKey)
-  }, [onClose, onOpen, previous, next])
+  }
 
   const links = [
     ...(project.html_url ? [{ label: t('Repository'), href: project.html_url, icon: <GitHubIcon size={14} /> }] : []),
@@ -169,20 +160,21 @@ export default function ProjectPanel({
   ]
 
   return (
-    <>
-      <div className="scrim" onClick={onClose} />
-      <aside
-        className={`panel${dragging ? ' panel--dragging' : ''}`}
-        style={width ? { width: `min(${width}px, 100vw)` } : undefined}
-        role="dialog"
-        aria-modal="true"
-        aria-label={t('{name} details', { name: project.title })}
-      >
+    <dialog
+      {...dialog}
+      className={`panel${dragging ? ' panel--dragging' : ''}`}
+      style={width ? { width: `min(${width}px, 100vw)` } : undefined}
+      aria-label={t('{name} details', { name: project.title })}
+      onKeyDown={onKeyDown}
+    >
         <div
           className="panel__grip"
           role="separator"
           aria-orientation="vertical"
           aria-label={t('Resize panel')}
+          aria-valuemin={400}
+          aria-valuemax={920}
+          aria-valuenow={width ?? 560}
           tabIndex={0}
           data-dragging={dragging}
           onPointerDown={onGripPointerDown}
@@ -338,7 +330,6 @@ export default function ProjectPanel({
             <Readme key={project.name} project={project} />
           </section>
         </div>
-      </aside>
-    </>
+    </dialog>
   )
 }

@@ -37,7 +37,6 @@
   margin: 0;
   font-size: 24px;
   font-weight: 760;
-  letter-spacing: -0.025em;
   line-height: 1.2;
 }
 
@@ -307,7 +306,6 @@ a.qlp__row:hover .qlp__name {
 .now__more {
   color: var(--accent);
   font-weight: 600;
-  text-decoration: none;
 }
 
 .now__more:hover {
@@ -377,7 +375,6 @@ a.qlp__row:hover .qlp__name {
 .mainproj {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
   gap: 6px 18px;
   padding: 14px 18px;
   margin-bottom: 16px;

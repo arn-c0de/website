@@ -505,7 +505,7 @@
   margin-left: 4px;
   padding: 1px 5px;
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 600;
   line-height: 1.4;
   border: 1px solid color-mix(in srgb, currentColor 35%, transparent);

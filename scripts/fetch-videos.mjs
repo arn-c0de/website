@@ -8,7 +8,8 @@
  * The deploy workflow runs this before every build. It uses the channel's
  * public Atom feed, so there is no API key to manage. It never fails the
  * build: when YouTube cannot be reached, whatever data/videos.json already
- * holds is used as it is.
+ * holds is used as it is. The history workflow runs it too and commits the
+ * list, so that fallback is the last good list and not an empty one.
  *
  * Imports the TypeScript config and helpers directly — Node 22.18+ strips the
  * types itself.
@@ -91,36 +92,53 @@ async function main() {
     return
   }
 
-  let feed
+  let feed = []
   try {
     feed = parseFeed(await get(`https://www.youtube.com/feeds/videos.xml?channel_id=${channelId}`))
+    // A consent or error page answers 200 without a single entry.
+    if (feed.length === 0) console.warn('videos: the feed came back empty — keeping the stored videos')
   } catch (error) {
     console.warn(`videos: feed unavailable (${error.message}) — keeping ${existing.videos.length} stored video(s)`)
-    return
   }
 
-  mkdirSync(thumbDir, { recursive: true })
-  const videos = []
+  // The feed only holds the latest 15 uploads. What it has is taken fresh;
+  // what it no longer lists stays as stored, so a post's page does not
+  // vanish when newer videos push it out of the feed or YouTube is down.
+  // (`hidden` in timeline.config.ts takes a deleted video off the site.)
+  const byId = new Map(existing.videos.map((v) => [v.id, v]))
   for (const v of feed) {
     // The id names a thumbnail file.
     if (!/^[\w-]{11}$/.test(v.id)) continue
-    videos.push({
+    byId.set(v.id, {
       id: v.id,
       title: v.title,
       // Minute precision: two uploads on one day still come out in order.
       date: v.published.slice(0, 16),
       summary: summarize(v.description),
-      poster: await saveThumbnail(v.id),
+      poster: null,
       short: v.short,
     })
   }
-  videos.sort((a, b) => (a.date < b.date ? 1 : -1))
 
+  // Thumbnails are not in the repository, so every run makes sure each one
+  // is there — also for the stored videos of a fresh checkout.
+  mkdirSync(thumbDir, { recursive: true })
+  const videos = []
+  for (const v of byId.values()) videos.push({ ...v, poster: await saveThumbnail(v.id) })
+  videos.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.id < b.id ? -1 : 1))
+
+  // The time moves only with the list, so a run that found nothing new
+  // leaves the file as it is and the history workflow commits nothing.
+  const same = existing.channelId === channelId && JSON.stringify(existing.videos) === JSON.stringify(videos)
+  if (same) {
+    console.log(`videos: ${videos.length} from ${youtube.handle}, nothing new`)
+    return
+  }
   writeFileSync(
     dataFile,
     `${JSON.stringify({ channelId, fetchedAt: new Date().toISOString(), videos }, null, 2)}\n`,
   )
-  console.log(`videos: ${videos.length} from ${youtube.handle} (${channelId})`)
+  console.log(`videos: ${videos.length} from ${youtube.handle} (${channelId}), ${feed.length} in the feed`)
 }
 
 main().catch((error) => {

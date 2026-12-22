@@ -38,15 +38,16 @@ export interface VideoData {
 const ENTITIES: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" }
 
 export function decodeXml(text: string): string {
-  return text
-    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
-    .replace(/&(#x[0-9a-f]+|#\d+|\w+);/gi, (match, code: string) => {
-      if (code[0] === '#') {
-        const n = code[1].toLowerCase() === 'x' ? parseInt(code.slice(2), 16) : parseInt(code.slice(1), 10)
-        return Number.isFinite(n) ? String.fromCodePoint(n) : match
-      }
-      return ENTITIES[code] ?? match
-    })
+  // One pass: CDATA is literal text and must not be decoded a second time,
+  // and a numeric reference beyond U+10FFFF would make fromCodePoint throw.
+  return text.replace(/<!\[CDATA\[([\s\S]*?)\]\]>|&(#x[0-9a-f]+|#\d+|\w+);/gi, (match, cdata: string | undefined, code: string | undefined) => {
+    if (cdata !== undefined) return cdata
+    if (code![0] === '#') {
+      const n = code![1].toLowerCase() === 'x' ? parseInt(code!.slice(2), 16) : parseInt(code!.slice(1), 10)
+      return Number.isInteger(n) && n >= 0 && n <= 0x10ffff ? String.fromCodePoint(n) : match
+    }
+    return ENTITIES[code!] ?? match
+  })
 }
 
 function tag(xml: string, name: string): string | null {

@@ -13,23 +13,10 @@
 
   /* Type scale — nothing that is meant to be read goes below 12px. */
   --fs-xs: 12px;
-  --fs-sm: 13.5px;
   --fs-base: 15px;
-  --fs-md: 16.5px;
-  --fs-lg: 19px;
   --fs-xl: 24px;
   --fs-2xl: clamp(26px, 2.6vw, 32px);
   --fs-display: clamp(30px, 4.2vw, 44px);
-
-  /* Spacing steps; layouts pick from these rather than inventing values. */
-  --sp-1: 4px;
-  --sp-2: 8px;
-  --sp-3: 12px;
-  --sp-4: 16px;
-  --sp-5: 24px;
-  --sp-6: 32px;
-  --sp-7: 48px;
-  --sp-8: 64px;
 
   --radius-lg: 12px;
   --radius: 10px;
@@ -52,6 +39,9 @@
   --bg-hover: light-dark(#e9e6df, #222428);
   --border: light-dark(#e2dfd7, #26282d);
   --border-strong: light-dark(#cbc6bb, #383b42);
+  /* The edge of something to type into or tick: at least 3:1 against the
+     panel, since the edge is all that marks the field (WCAG 1.4.11). */
+  --border-field: light-dark(#8a867c, #6d7078);
   --text: light-dark(#17181c, #ececec);
   --text-muted: light-dark(#4c4f57, #a5a8af);
   --text-faint: light-dark(#66696f, #878a91);
@@ -102,9 +92,15 @@ html,
 body {
   margin: 0;
   padding: 0;
-  /* Nothing on this page is meant to scroll sideways — this is a backstop so a
-     stray overflow never turns into a horizontally pannable page. */
-  overflow-x: hidden;
+}
+
+/* Nothing on this page is meant to scroll sideways — this is a backstop so a
+   stray overflow never turns into a horizontally pannable page. On the root
+   only, and `clip`: `hidden` on <html> and <body> both made <body> a scroll
+   container of its own, and the sticky header and the sticky bar on the QLink
+   page then stuck to it — that is, not at all. */
+html {
+  overflow-x: clip;
 }
 
 html {
@@ -114,8 +110,6 @@ html {
 body {
   color: var(--text);
   font-family: var(--font-sans);
-  font-size: 15px;
-  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -129,22 +123,17 @@ body::before {
   inset: 0;
   z-index: -2;
   pointer-events: none;
-  background:
-    radial-gradient(1100px 520px at 16% -12%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 62%),
-    radial-gradient(900px 460px at 86% -14%, color-mix(in srgb, var(--accent-2) 7%, transparent), transparent 62%);
 }
 
 body::after {
   content: '';
   position: fixed;
   inset: 0 0 auto;
-  height: 440px;
   z-index: -1;
   pointer-events: none;
   background-image: linear-gradient(var(--grid-line) 1px, transparent 1px),
     linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
   background-size: 44px 44px;
-  mask-image: linear-gradient(to bottom, #000 20%, transparent);
 }
 
 button,
@@ -197,7 +186,10 @@ a:hover {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    /* A delayed entrance with `both` fill would hold its element at opacity 0 until the delay ran out. */
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
   }
 }

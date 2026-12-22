@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 
 /**
  * Motion helpers shared by the panes. Everything here degrades to "no motion,
@@ -10,17 +10,15 @@ import { useEffect, useRef, useState } from 'react'
 
 /** Follows the OS setting live, so switching it does not need a reload. */
 export function usePrefersReducedMotion(): boolean {
-  const [reduced, setReduced] = useState(false)
+  return useSyncExternalStore(subscribeReduced, () => matchMedia(REDUCED).matches, () => false)
+}
 
-  useEffect(() => {
-    const query = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const sync = () => setReduced(query.matches)
-    sync()
-    query.addEventListener('change', sync)
-    return () => query.removeEventListener('change', sync)
-  }, [])
+const REDUCED = '(prefers-reduced-motion: reduce)'
 
-  return reduced
+function subscribeReduced(onChange: () => void) {
+  const query = matchMedia(REDUCED)
+  query.addEventListener('change', onChange)
+  return () => query.removeEventListener('change', onChange)
 }
 
 /**
@@ -114,9 +112,11 @@ export function useCountUp(value: number, duration = 750): number {
       const t = Math.min(1, (now - began) / duration)
       // Decelerating, so the last digits settle instead of snapping.
       const eased = 1 - Math.pow(1 - t, 3)
-      setShown(Math.round(start + (value - start) * eased))
+      const current = Math.round(start + (value - start) * eased)
+      // Where the count stands, so a new value mid-run carries on from here.
+      from.current = t < 1 ? current : value
+      setShown(current)
       if (t < 1) frame = requestAnimationFrame(step)
-      else from.current = value
     }
 
     frame = requestAnimationFrame(step)

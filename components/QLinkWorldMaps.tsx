@@ -12,7 +12,10 @@ export default function QLinkWorldMaps() {
   const [loading, setLoading] = useState(true)
   const [failed, setFailed] = useState(false)
   const [query, setQuery] = useState('')
+  // Nothing is asked of GitHub until the visitor opens the section.
+  const [opened, setOpened] = useState(false)
   useEffect(() => {
+    if (!opened) return
     const controller = new AbortController()
     let running = false
     async function refresh() {
@@ -34,12 +37,12 @@ export default function QLinkWorldMaps() {
     window.addEventListener('focus', focus)
     document.addEventListener('visibilitychange', focus)
     return () => { controller.abort(); window.clearInterval(interval); window.removeEventListener('focus', focus); document.removeEventListener('visibilitychange', focus) }
-  }, [])
+  }, [opened])
   const shown = useMemo(() => maps.filter((map) => `${map.name} ${map.slug} ${map.category} ${map.summary}`.toLowerCase().includes(query.trim().toLowerCase())), [maps, query])
   const date = (capture: MapCapture) => new Date(capture.rendered).toLocaleString(locale === 'de' ? 'de-DE' : 'en-GB', { dateStyle: 'medium', timeStyle: 'medium', timeZone: 'UTC' }) + ' UTC'
   return (
     <section className="qlp__section qwm" id="world-maps" aria-labelledby="world-maps-title">
-      <details className="qwm__fold">
+      <details className="qwm__fold" onToggle={(e) => setOpened(e.currentTarget.open)}>
         <summary><h2 className="pp-label" id="world-maps-title">{t('2D world maps')}</h2></summary>
         <p className="qlp__help-text">{t('QLINK_WORLD_MAPS')}</p>
         <a className="tl-link" href={MAP_GALLERY} target="_blank" rel="noopener noreferrer">{t('Full map atlas on GitHub')}</a>

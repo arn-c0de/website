@@ -89,14 +89,13 @@
   padding: 0 13px;
   font-size: 14.5px;
   background: var(--bg-panel);
-  border-color: var(--border);
+  border-color: var(--border-field);
   border-radius: 10px;
-  box-shadow: var(--shadow-sm);
   transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
 }
 
 .modal .input:hover {
-  border-color: var(--border-strong);
+  border-color: color-mix(in srgb, var(--border-field) 55%, var(--text));
 }
 
 .modal .input:focus {
@@ -149,14 +148,12 @@
   background: var(--bg-panel);
   border: 1px solid var(--border);
   border-radius: 11px;
-  box-shadow: var(--shadow-sm);
   cursor: pointer;
   transition: border-color 0.15s, background 0.15s, box-shadow 0.15s, transform 0.2s var(--spring);
 }
 
 .rq-type:hover {
   border-color: var(--border-strong);
-  transform: translateY(-1px);
 }
 
 .rq-type input,
@@ -240,7 +237,6 @@
 .modal .request-more {
   border-radius: 11px;
   background: var(--bg-panel);
-  box-shadow: var(--shadow-sm);
 }
 
 .modal .request-more summary {
@@ -558,17 +554,12 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  background: var(--bg-panel);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-sm);
 }
 
 .worklist li {
   display: grid;
   grid-template-columns: minmax(150px, 220px) minmax(0, 1fr);
   gap: 4px 20px;
-  padding: 14px 20px;
   font-size: 14.5px;
 }
 
@@ -587,7 +578,6 @@
 @media (max-width: 560px) {
   .worklist li {
     grid-template-columns: minmax(0, 1fr);
-    padding: 12px 16px;
   }
 }
 

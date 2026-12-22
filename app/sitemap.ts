@@ -1,8 +1,10 @@
 import type { MetadataRoute } from 'next'
 import { QLINK_PATH } from '@/lib/qlinkPath'
 import { SITE_URL } from '@/lib/basePath'
+import { feedDate } from '@/lib/feed'
 import { snapshotProjects } from '@/lib/github'
 import { localePath } from '@/lib/localePath'
+import { PRIVATE_PROJECTS } from '@/lib/privateProjects'
 import { pageProjects, projectSlug } from '@/lib/projectPages'
 import { allTimelineEntries, entriesWithTag, entryHasPage, entryPath, latestEntries, seriesPages, seriesPath, tagPages, tagPath } from '@/lib/timeline'
 import { MEDICAL_PATH } from '@/lib/qlinkMedicalLink'
@@ -46,8 +48,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: ZONE_PATH, changeFrequency: 'weekly', priority: 0.8 },
     { path: PACKS_PATH, changeFrequency: 'monthly', priority: 0.7 },
     { path: SCP_PACK_PATH, changeFrequency: 'monthly', priority: 0.7 },
-    { path: '/deepvision/', changeFrequency: 'monthly', priority: 0.8 },
-    { path: '/agent-office/', changeFrequency: 'monthly', priority: 0.8 },
+    // Private projects with a page of their own (lib/privateProjects.ts):
+    // a new one is listed, and so opened by the smoke test, without a line here.
+    ...PRIVATE_PROJECTS.filter((p) => p.page).map((p): Page => ({ path: p.page!, changeFrequency: 'monthly', priority: 0.8 })),
     { path: '/privacy/', changeFrequency: 'monthly', priority: 0.3 },
     ...pageProjects()
       .filter((p) => `/projects/${projectSlug(p)}/` !== QLINK_PATH)
@@ -61,7 +64,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ),
     ...entries
       .filter(entryHasPage)
-      .map((e): Page => ({ path: entryPath(e.id), lastModified: e.date, changeFrequency: 'monthly', priority: 0.5, entry: e })),
+      .map((e): Page => ({ path: entryPath(e.id), lastModified: feedDate(e.date!), changeFrequency: 'monthly', priority: 0.5, entry: e })),
     ...tagPages(entries).map(
       ({ tag }): Page => ({
         path: tagPath(tag),

@@ -50,7 +50,7 @@ export default function AboutPane({
           </p>
           <p className="profile__lede">{t('ABOUT_LEDE')}</p>
           <div className="profile__meta">
-            <span className="tag">{t('{n} public repositories', { n: projects.length })}</span>
+            <span className="tag">{t('{n} public repositories', { n: projects.filter((p) => !p.isPrivate).length })}</span>
             <span className="tag">{t('German · English')}</span>
           </div>
         </div>

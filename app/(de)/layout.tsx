@@ -5,5 +5,5 @@ export const viewport = rootViewport
 
 /** Root layout of the German pages; see lib/rootLayout.tsx. */
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return <RootDocument lang="de">{children}</RootDocument>
+  return <RootDocument lang="de" followLanguage>{children}</RootDocument>
 }

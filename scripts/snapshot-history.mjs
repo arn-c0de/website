@@ -28,16 +28,31 @@ const API = 'https://api.github.com'
 const MAX_COMMIT_PAGES = 100
 
 const headers = { Accept: 'application/vnd.github+json', 'User-Agent': 'arn-c0de-site' }
-const token = process.env.HISTORY_TOKEN || process.env.GITHUB_TOKEN
+let token = process.env.HISTORY_TOKEN || process.env.GITHUB_TOKEN
 if (token) headers.Authorization = `Bearer ${token}`
 
 const today = new Date().toISOString().slice(0, 10)
 
 async function get(path, accept) {
-  const res = await fetch(`${API}${path}`, {
-    headers: accept ? { ...headers, Accept: accept } : headers,
-    signal: AbortSignal.timeout(20_000),
-  })
+  const ask = () =>
+    fetch(`${API}${path}`, {
+      headers: accept ? { ...headers, Accept: accept } : headers,
+      signal: AbortSignal.timeout(20_000),
+    })
+  let res = await ask()
+  // An expired HISTORY_TOKEN answers 401 to everything; the workflow's own
+  // token still reads all but the stargazer lists.
+  if (res.status === 401 && token === process.env.HISTORY_TOKEN && process.env.GITHUB_TOKEN && token !== process.env.GITHUB_TOKEN) {
+    console.warn('history: HISTORY_TOKEN was refused (expired?) — going on with GITHUB_TOKEN')
+    token = process.env.GITHUB_TOKEN
+    headers.Authorization = `Bearer ${token}`
+    process.exitCode = 1 // the snapshot is still taken, but the run shows red
+    res = await ask()
+  }
+  // A rate limit also answers 403 (or 429), and is not GitHub refusing the list.
+  if ((res.status === 403 || res.status === 429) && (res.headers.get('x-ratelimit-remaining') === '0' || res.headers.has('retry-after'))) {
+    throw new Error(`${path}: rate limited`)
+  }
   return res
 }
 
@@ -141,6 +156,7 @@ async function main() {
   }
   if (answered === 0) {
     console.warn('history: no repository answered — keeping the stored file')
+    process.exitCode = 1
     return
   }
   // The day moves only with the numbers, so a quiet day leaves the file as
@@ -155,4 +171,7 @@ async function main() {
   console.log(`history: ${answered} of ${repos.length} repositories recorded for ${today}`)
 }
 
-main().catch((error) => console.warn(`history: skipped — ${error.message}`))
+main().catch((error) => {
+  console.warn(`history: skipped — ${error.message}`)
+  process.exitCode = 1
+})

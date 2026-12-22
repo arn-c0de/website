@@ -71,6 +71,11 @@ test('entities and CDATA are decoded', () => {
   assert.equal(decodeXml('<![CDATA[a < b]]>'), 'a < b')
 })
 
+test('a reference past U+10FFFF stays as written instead of throwing, and CDATA is not decoded twice', () => {
+  assert.equal(decodeXml('x &#99999999; y'), 'x &#99999999; y')
+  assert.equal(decodeXml('<![CDATA[&amp;]]>'), '&amp;')
+})
+
 test('the channel id is found on the channel page', () => {
   const id = 'UC' + 'x'.repeat(22)
   assert.equal(channelIdFromPage(`<link rel="alternate" href="https://www.youtube.com/feeds/videos.xml?channel_id=${id}">`), id)

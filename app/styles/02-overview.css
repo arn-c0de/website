@@ -5,72 +5,26 @@
 .over {
   display: flex;
   flex-direction: column;
-  gap: 26px;
-}
-
-.hero {
-  display: flex;
-  align-items: flex-start;
-  gap: 16px;
-  padding: 20px;
-  background: linear-gradient(
-      135deg,
-      color-mix(in srgb, var(--accent) 7%, transparent),
-      transparent 55%
-    ),
-    var(--bg-panel);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-sm);
 }
 
 .hero__avatar {
-  width: 60px;
-  height: 60px;
   flex-shrink: 0;
   border-radius: 50%;
   object-fit: cover;
-  border: 1px solid var(--border);
   background: var(--bg-inset);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 12%, transparent);
 }
 
 .hero__text {
   min-width: 0;
 }
 
-.hero__name {
-  margin: 0;
-  font-size: 26px;
-  font-weight: 780;
-  letter-spacing: -0.03em;
-  line-height: 1.15;
-}
-
 .hero__lede {
-  margin: 12px 0 16px;
-  max-width: 60ch;
-  font-size: 14.5px;
   color: var(--text-muted);
 }
 
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-}
-
-/* The metric strip is the stack tab's, reused so the numbers read the same in
-   both places; here it sits in a gapped column and brings its own spacing. */
-.over .metrics {
-  margin-bottom: 0;
-}
-
-.metric__v--text {
-  font-family: var(--font-sans);
-  font-size: 14px;
-  font-weight: 650;
-  letter-spacing: -0.01em;
 }
 
 /* Band heading: title and hint on the left, controls on the right. */
@@ -80,19 +34,14 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 14px;
-  margin-bottom: 11px;
 }
 
 .band__title {
   margin: 0;
-  font-size: 15px;
-  font-weight: 720;
-  letter-spacing: -0.01em;
 }
 
 .band__hint {
   margin: 1px 0 0;
-  font-size: 12.5px;
   color: var(--text-faint);
 }
 
@@ -120,7 +69,6 @@
 
 .gallery__track {
   display: flex;
-  gap: 10px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
@@ -158,28 +106,12 @@
   width: 100%;
 }
 
-.gallery__slide .card__icon {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-}
-
-.gallery__slide .card__icon--language .language-logo {
-  width: 24px;
-  height: 24px;
-}
-
 /* Section rows: description on the left, the way in on the right third. */
 
 .slab {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   gap: 18px;
-  padding: 15px 18px;
-  background: var(--bg-panel);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-sm);
   transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
 }
 
@@ -207,11 +139,6 @@
 @media (max-width: 700px) {
   .hero {
     flex-direction: column;
-    padding: 16px;
-  }
-
-  .hero__name {
-    font-size: 22px;
   }
 
   .slab {
@@ -229,9 +156,5 @@
     flex-direction: column;
     align-items: stretch;
     gap: 10px;
-  }
-
-  .gallery__slide {
-    flex-basis: min(280px, 82%);
   }
 }

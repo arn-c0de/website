@@ -13,6 +13,19 @@ type Theme = 'light' | 'dark' | 'system'
  * attribute overrides the media query in globals.css; removing it hands
  * control back to the OS.
  */
+/**
+ * The browser's own chrome is coloured by the theme-color metas, which only
+ * know the system's scheme. A theme chosen here overrules them; "system"
+ * puts their own colours back.
+ */
+const CHROME = { light: '#f6f5f1', dark: '#0e0f11' }
+function paintChrome(theme: Theme) {
+  for (const meta of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')) {
+    meta.dataset.auto ??= meta.content
+    meta.content = theme === 'system' ? meta.dataset.auto : CHROME[theme]
+  }
+}
+
 export default function ThemeToggle() {
   const [theme, setTheme] = useState<Theme>('system')
   const buttonRef = useRef<HTMLButtonElement>(null)
@@ -20,8 +33,15 @@ export default function ThemeToggle() {
   const { t } = useI18n()
 
   useEffect(() => {
-    const stored = localStorage.getItem('theme')
-    if (stored === 'light' || stored === 'dark') setTheme(stored)
+    try {
+      const stored = localStorage.getItem('theme')
+      if (stored === 'light' || stored === 'dark') {
+        setTheme(stored)
+        paintChrome(stored)
+      }
+    } catch {
+      /* storage blocked — the system theme it is */
+    }
   }, [])
 
   function cycle() {
@@ -31,12 +51,14 @@ export default function ThemeToggle() {
       // flushSync so the icon swaps inside the same view transition as the
       // colours — otherwise React commits it after the snapshot is taken.
       flushSync(() => setTheme(next))
-      if (next === 'system') {
-        delete document.documentElement.dataset.theme
-        localStorage.removeItem('theme')
-      } else {
-        document.documentElement.dataset.theme = next
-        localStorage.setItem('theme', next)
+      paintChrome(next)
+      if (next === 'system') delete document.documentElement.dataset.theme
+      else document.documentElement.dataset.theme = next
+      try {
+        if (next === 'system') localStorage.removeItem('theme')
+        else localStorage.setItem('theme', next)
+      } catch {
+        /* storage blocked — the choice lasts for this visit */
       }
     }
 

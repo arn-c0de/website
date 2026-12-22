@@ -9,7 +9,7 @@
  * build: without the API the committed file (empty) is used and the pages
  * simply show no downloads section.
  */
-import { writeFileSync } from 'node:fs'
+import { readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import config from '../projects.config.ts'
@@ -50,6 +50,12 @@ async function latest(repo) {
 
 async function main() {
   const releases = {}
+  let stored = {}
+  try {
+    stored = JSON.parse(readFileSync(file, 'utf8'))
+  } catch {
+    /* no stored file */
+  }
   let failed = 0
   for (const project of pageProjects()) {
     try {
@@ -58,6 +64,8 @@ async function main() {
     } catch (error) {
       failed += 1
       console.warn(`  ${project.name}: ${error.message}`)
+      // Not answered is not "has none": what was stored for it stays.
+      if (stored[project.name]) releases[project.name] = stored[project.name]
     }
   }
   if (failed === pageProjects().length) {

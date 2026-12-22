@@ -128,7 +128,8 @@ function pad(label: string): string {
 
 /** A label plus continuation lines aligned under it. */
 function block(label: string, values: string[]): string[] {
-  return values.map((v, i) => (i === 0 ? pad(label) : ' '.repeat(11)) + v)
+  const head = pad(label)
+  return values.map((v, i) => (i === 0 ? head : ' '.repeat(head.length)) + v)
 }
 
 export function buildSubject(draft: RequestDraft, t: Translate = english): string {

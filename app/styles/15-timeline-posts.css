@@ -23,7 +23,6 @@
   margin: 0;
   font-size: clamp(30px, 4vw, 44px);
   font-weight: 780;
-  letter-spacing: -0.035em;
   line-height: 1.08;
   text-wrap: balance;
 }

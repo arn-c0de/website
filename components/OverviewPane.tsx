@@ -205,7 +205,7 @@ export default function OverviewPane({
       </section>
 
       <div className="metrics metrics--hero" data-reveal>
-        <Metric value={projects.length} label={t('Public projects')} />
+        <Metric value={projects.filter((p) => !p.isPrivate).length} label={t('Public projects')} />
         <Metric value={stats.stars} label={t('GitHub stars')} />
         <Metric value={stats.languages.length} label={t('Languages')} />
         <Metric value={<RelativeTime iso={stats.lastPush} locale={locale} />} label={t('Last push')} />
@@ -466,7 +466,9 @@ function Gallery({
     reset()
     const frame = requestAnimationFrame(reset)
     return () => cancelAnimationFrame(frame)
-  }, [projects, sync])
+    // On mount only: the live list arriving later must not throw a visitor
+    // who has already scrolled back to the start.
+  }, [sync])
 
   useEffect(() => {
     const el = trackRef.current

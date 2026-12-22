@@ -1,49 +1,14 @@
 /* ── Responsive ─────────────────────────────────────────────────────────── */
 
 @media (max-width: 1080px) {
-  .tab__count {
-    display: none;
-  }
-
   .tab {
     padding: 6px 10px;
   }
 }
 
-/* Below this the tabs get a row of their own. */
+/* (The tabs get a row of their own from 1240px down: 11-timeline.css.) */
 @media (max-width: 860px) {
-  .topbar__row,
-  .topbar[data-scrolled='true'] .topbar__row {
-    height: auto;
-    min-height: 56px;
-    flex-wrap: wrap;
-    row-gap: 0;
-    padding-top: 10px;
-  }
-
-  .tabs {
-    order: 10;
-    flex: 1 0 100%;
-    margin: 10px 0 10px;
-    justify-content: space-between;
-  }
-
-  .tab {
-    flex: 1 1 auto;
-    justify-content: center;
-  }
-
-  .tab__count {
-    display: inline;
-  }
-
   .hero {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 28px;
-    padding: 32px;
-  }
-
-  .tiles {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -57,12 +22,7 @@
     border-top: 1px solid var(--border);
   }
 
-  .facts {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .fact--focus {
-    grid-row: auto;
     grid-column: 1 / -1;
   }
 }
@@ -76,15 +36,6 @@
     padding: 24px var(--gutter) 56px;
   }
 
-  .over {
-    gap: 36px;
-  }
-
-  .hero {
-    padding: 24px 20px;
-    border-radius: var(--radius);
-  }
-
   .hero__name {
     margin-top: 20px;
   }
@@ -92,14 +43,6 @@
   .hero__actions .btn--lg {
     height: 42px;
     padding: 0 16px;
-  }
-
-  .now {
-    padding: 20px;
-  }
-
-  .metric {
-    padding: 14px 16px;
   }
 
   .metric__v,
@@ -111,11 +54,6 @@
   .checklist,
   .facts {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .reasons,
-  .slab--prose {
-    padding: 22px 20px;
   }
 
   .role,
@@ -189,17 +127,13 @@
 .panel__icon--mono {
   display: grid;
   place-items: center;
-  background: var(--accent-soft);
-  border-color: color-mix(in srgb, var(--accent) 18%, transparent);
   font-size: 18px;
   font-weight: 780;
-  color: var(--accent);
 }
 
 .panel__title {
   font-size: 21px;
   font-weight: 760;
-  letter-spacing: -0.025em;
   line-height: 1.2;
 }
 
@@ -217,11 +151,6 @@
   font-size: var(--fs-base);
   line-height: 1.6;
   color: var(--text-muted);
-}
-
-.panel__label {
-  font-size: var(--fs-xs);
-  letter-spacing: 0.09em;
 }
 
 .stats {
@@ -264,7 +193,8 @@
   color: var(--text-muted);
 }
 
-@media (max-width: 520px) {
+/* The panel is dragged between 400 and 920px wide, whatever the window. */
+@container panel (width <= 520px) {
   .stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

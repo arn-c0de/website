@@ -28,19 +28,16 @@
   background: var(--bg-panel);
   border: 1px solid var(--border);
   border-radius: 999px;
-  box-shadow: var(--shadow-sm);
   font-size: 13.5px;
   font-weight: 650;
 }
 
 .socials--pills .socials__link:hover {
   border-color: var(--border-strong);
-  transform: translateY(-1px);
 }
 
 .socials__handle {
   font-family: var(--font-mono);
-  font-size: 12px;
   font-weight: 500;
   color: var(--text-faint);
 }
@@ -118,36 +115,20 @@
   align-items: center;
   gap: 8px 12px;
   margin-top: 4px;
-  padding: 12px 14px;
-  border: 1px solid color-mix(in srgb, var(--warn) 40%, var(--border));
-  border-radius: var(--radius-sm);
-  background: color-mix(in srgb, var(--warn) 8%, var(--bg-panel));
 }
 
 .help__label {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 12px;
-  font-weight: 750;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--warn);
 }
 
 .help__areas {
   display: inline-flex;
   flex-wrap: wrap;
-  gap: 6px;
 }
 
 .help__area {
-  padding: 3px 10px;
-  border-radius: 999px;
-  background: var(--bg-panel);
-  border: 1px solid color-mix(in srgb, var(--warn) 30%, var(--border));
-  font-size: 12.5px;
-  font-weight: 650;
   color: var(--text);
 }
 
@@ -161,7 +142,6 @@
   background: var(--ink);
   color: var(--ink-text);
   font-size: 13px;
-  font-weight: 650;
   text-decoration: none;
   transition: background 0.15s, transform 0.2s var(--spring);
 }
@@ -169,7 +149,6 @@
 .help__cta:hover {
   background: var(--ink-hover);
   text-decoration: none;
-  transform: translateY(-1px);
 }
 
 .now .help {
@@ -226,7 +205,6 @@ body::after {
 /* Tabs: a quiet segmented control; the selected tab is set in ink, not blue. */
 .tabs {
   background: transparent;
-  border-color: var(--border);
 }
 
 .tabs__pill {
@@ -252,16 +230,11 @@ body::after {
 
 .hero__name {
   font-weight: 720;
-  letter-spacing: -0.035em;
 }
 
 .hero__avatar {
   box-shadow: none;
   border: 1px solid var(--border);
-}
-
-.now {
-  background: var(--bg-panel);
 }
 
 .now__label,
@@ -330,7 +303,6 @@ body::after {
 /* Icons sit plain, not in tinted squares. */
 .tile__icon {
   background: none;
-  border: 1px solid var(--border);
   color: var(--text-muted);
 }
 
@@ -459,7 +431,6 @@ body::after {
   padding: 0;
   border-radius: 0;
   background: none;
-  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0;
   text-transform: none;
@@ -512,7 +483,6 @@ body::after {
 
 .tile {
   display: grid;
-  grid-template-columns: 30px minmax(0, 1fr);
   column-gap: 14px;
   row-gap: 6px;
   align-items: start;
@@ -521,10 +491,6 @@ body::after {
   border: 0;
   border-bottom: 1px solid var(--border);
   border-radius: 0;
-}
-
-.tile > :not(.tile__icon) {
-  grid-column: 2;
 }
 
 .tile__icon {

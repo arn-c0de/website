@@ -2,17 +2,12 @@
 
 .footer {
   border-top: 1px solid var(--border);
-  padding: 14px 20px 20px;
 }
 
 .footer__row {
-  max-width: var(--shell-max);
-  margin: 0 auto;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 18px;
   align-items: center;
-  font-size: 12.5px;
   color: var(--text-faint);
 }
 
@@ -30,7 +25,6 @@
 }
 
 .dot--live {
-  background: #2ea043;
   animation: ping 2.4s var(--ease) infinite;
 }
 
@@ -48,15 +42,8 @@
   background: var(--star);
 }
 
-.privacy {
-  max-width: var(--shell-max);
-  margin: 12px auto 0;
-  font-size: 12.5px;
-}
-
 .privacy summary {
   cursor: pointer;
-  color: var(--text-muted);
   font-weight: 600;
   width: fit-content;
 }
@@ -71,7 +58,6 @@
   background: var(--bg-inset);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  color: var(--text-faint);
   max-width: 76ch;
 }
 
@@ -106,18 +92,6 @@
 }
 
 @media (max-width: 560px) {
-  .main {
-    padding: 18px 14px 48px;
-  }
-
-  .topbar__row {
-    padding: 0 14px;
-    gap: 8px;
-  }
-
-  .pane__title {
-    font-size: 21px;
-  }
 
   /* The brand, search, Request, GitHub and theme controls all live in one
      row with no wrap — past this width their text labels no longer fit, so
@@ -132,13 +106,6 @@
   .btn--request {
     padding: 0 10px;
   }
-}
-
-/* Compact primary action for the top bar. */
-.btn--sm {
-  height: 32px;
-  padding: 0 11px;
-  font-size: 13.5px;
 }
 
 /* ── Motion ─────────────────────────────────────────────────────────────── */
@@ -401,10 +368,8 @@
   top: 0;
   left: 0;
   width: 100%;
-  height: 2px;
   transform: scaleX(var(--scroll-progress, 0));
   transform-origin: left center;
-  background: linear-gradient(90deg, var(--accent), var(--accent-2));
   pointer-events: none;
 }
 
@@ -416,10 +381,6 @@
 
 .topbar[data-scrolled='true'] {
   box-shadow: var(--shadow-sm);
-}
-
-.topbar[data-scrolled='true'] .topbar__row {
-  height: 46px;
 }
 
 .brand__mark {
@@ -442,7 +403,7 @@
 }
 
 .themeicon__auto {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.04em;
 }
@@ -514,26 +475,13 @@
 
 /* Request dialog: form choices are grouped by intent, and contact details
    share one compact grid instead of repeating the same labelled row. */
-.modal__cols {
-  grid-template-columns: minmax(0, 1.2fr) minmax(310px, 0.8fr);
-}
-
-.modal__form {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
 
 .modal__form .frow {
-  grid-template-columns: 88px minmax(0, 1fr);
   padding: 6px 0;
 }
 
 .modal__form .frow__label {
   padding-top: 9px;
-  font-size: 11px;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
 }
 
 .modal__form .picker:not(.picker--searching) .arealist {
@@ -596,22 +544,7 @@
   border-top: 0;
 }
 
-.modal__preview {
-  gap: 7px;
-}
-
-.modal__foot {
-  padding: 10px 14px;
-}
-
 @media (max-width: 800px) {
-  .modal__form {
-    gap: 6px;
-  }
-
-  .modal__cols {
-    grid-template-columns: 1fr;
-  }
 
   .modal__preview {
     min-height: 220px;
@@ -620,7 +553,6 @@
 
 @media (max-width: 480px) {
   .modal__form .frow {
-    grid-template-columns: 1fr;
     gap: 4px;
   }
 

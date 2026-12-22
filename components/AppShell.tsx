@@ -212,7 +212,8 @@ function AppShellContent() {
   const closeDetail = useCallback(() => navigate({ project: null }), [navigate])
   const closeRequest = useCallback(() => navigate({ request: false }), [navigate])
   const setRequestFor = useCallback(
-    (names: string[]) => navigate({ requestFor: names }),
+    // Ticking projects in the dialog is not a step for the back button.
+    (names: string[]) => navigate({ requestFor: names }, { replace: true }),
     [navigate],
   )
 
@@ -314,18 +315,12 @@ function AppShellContent() {
   const openTimeline = useCallback(
     (id?: string) => {
       selectTab('timeline')
-      // Older entries are folded away; this tells the tab which one is wanted.
+      // Older entries are folded away; this tells the tab which one is
+      // wanted, and the tab scrolls to it once it has rendered — its code
+      // may still be on the way.
       setTimelineTarget(id ?? null)
-      if (!id) return
-      let tries = 0
-      const seek = () => {
-        const el = document.getElementById(`tl-${id}`)
-        if (el) el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' })
-        else if (++tries < 60) requestAnimationFrame(seek)
-      }
-      requestAnimationFrame(seek)
     },
-    [selectTab, reduced],
+    [selectTab],
   )
 
   // Project pages link to an entry as ?tab=timeline#tl-<id>.

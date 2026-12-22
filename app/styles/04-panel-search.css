@@ -1,13 +1,52 @@
 /* ── Detail panel ───────────────────────────────────────────────────────── */
 
-.scrim {
-  position: fixed;
-  inset: 0;
-  z-index: 50;
+/* The panel, the request dialog and the enlarged picture are <dialog>s
+   opened as modals (lib/useModalDialog.ts): the browser puts them in the top
+   layer, so none of them needs a z-index, and makes the page behind inert.
+   The browser's own dialog box is taken off here at zero specificity, so
+   each component's rules below read as they would for a plain element. */
+:where(dialog.panel, dialog.modal, dialog.lightbox) {
+  inset: auto;
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  color: inherit;
+  background: none;
+}
+
+/* The components set a display of their own, which would show a dialog
+   before it is opened. */
+dialog:not([open]) {
+  display: none;
+}
+
+dialog.panel::backdrop,
+dialog.modal::backdrop {
   background: var(--scrim);
   backdrop-filter: blur(5px);
   -webkit-backdrop-filter: blur(5px);
   animation: fade 0.25s ease-out;
+}
+
+/* The enlarged picture fills the window and brings its own dark ground. */
+dialog.lightbox::backdrop {
+  background: none;
+}
+
+/* The page behind an open dialog holds still. On the root, which is what
+   scrolls; the gutter stays, so the page does not jump sideways when the
+   scrollbar goes. */
+html {
+  scrollbar-gutter: stable;
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
 }
 
 @keyframes fade {
@@ -17,8 +56,8 @@
 }
 
 .panel {
+  container: panel / inline-size;
   position: fixed;
-  z-index: 51;
   top: 0;
   right: 0;
   bottom: 0;
@@ -121,33 +160,22 @@
 }
 
 .panel__head {
-  padding: 14px 16px 12px;
   border-bottom: 1px solid var(--border);
   display: flex;
-  align-items: flex-start;
-  gap: 12px;
 }
 
 .panel__icon {
-  width: 36px;
-  height: 36px;
   flex: 0 0 auto;
-  border-radius: 9px;
   object-fit: contain;
   background: var(--bg-inset);
 }
 
 .panel__title {
   margin: 0 0 3px;
-  font-size: 19px;
-  font-weight: 750;
-  letter-spacing: -0.02em;
 }
 
 .panel__sub {
   margin: 0;
-  font-size: 13px;
-  color: var(--text-muted);
 }
 
 /* Step to the project before or after this one without going back first. */
@@ -166,20 +194,10 @@
   flex: 1;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 14px 16px 26px;
-}
-
-.panel__section {
-  margin-bottom: 16px;
 }
 
 .panel__label {
   margin: 0 0 8px;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-faint);
 }
 
 .panel__actions {
@@ -190,28 +208,6 @@
 
 .stats {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
-  gap: 8px;
-}
-
-.stat {
-  padding: 8px 11px;
-  background: var(--bg-inset);
-  border-radius: var(--radius-sm);
-}
-
-.stat__v {
-  font-family: var(--font-mono);
-  font-size: 17px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-
-.stat__k {
-  font-size: 11px;
-  color: var(--text-faint);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
 }
 
 /* GitHub-rendered README, scoped so it cannot leak app styles. */
@@ -345,7 +341,8 @@
 }
 
 .tsearch__input:focus {
-  outline: none;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
   border-color: var(--accent);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
 }
@@ -394,7 +391,7 @@
 
 .palette__group {
   padding: 8px 10px 4px;
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -446,7 +443,7 @@
   margin-left: auto;
   flex-shrink: 0;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-faint);
 }
 

@@ -16,6 +16,15 @@ export interface CommitDay {
   commits: number
 }
 
+/**
+ * The last day the counts cover: the day they were fetched. The heatmap ends
+ * there rather than at the visitor's clock, so the page reads the same in
+ * the build and in every browser. Undefined for a file without a fetch time.
+ */
+export function commitsUntil(): string | undefined {
+  return (data as { fetchedAt?: string | null }).fetchedAt?.slice(0, 10)
+}
+
 /** Written by scripts/fetch-activity.mjs at build time; empty without it. */
 export function commitWeeks(): CommitWeek[] {
   return (data as { weeks: CommitWeek[] }).weeks
@@ -37,10 +46,10 @@ export function commitSummary(weeks: readonly CommitWeek[]): { total: number; pe
 
 /**
  * The weeks as columns of seven days, Sunday first, for the heatmap. Days
- * after `today` are left out, so the current week is not padded with zeros
+ * after `today` (the day the counts were fetched) are left out, so the current week is not padded with zeros
  * that have not happened yet. Empty when the file has no daily counts.
  */
-export function commitDays(weeks: readonly CommitWeek[], today = new Date().toISOString().slice(0, 10)): CommitDay[][] {
+export function commitDays(weeks: readonly CommitWeek[], today = '9999-12-31'): CommitDay[][] {
   if (!weeks.some((w) => w.days?.length === 7)) return []
   return weeks.map((w) => {
     const start = Date.parse(w.week)

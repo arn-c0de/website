@@ -26,12 +26,11 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      # No `npm ci`: the scripts below use Node alone, so no package's install
+      # script ever runs next to this job's right to push.
       - uses: actions/setup-node@v7
         with:
-          node-version: 24
-          cache: npm
-
-      - run: npm ci
+          node-version-file: .node-version
 
       - run: node --import ./scripts/test-setup.mjs scripts/snapshot-history.mjs
         env:
@@ -43,18 +42,29 @@ jobs:
 
       # A broken file would break every project page; the test checks it parses
       # and every series runs forward in time.
-      - run: node --import ./scripts/test-setup.mjs --test test/history.test.ts
+      # Also after a snapshot that ended red (a refused token): what it did
+      # record is still worth keeping.
+      - id: check
+        if: ${{ !cancelled() }}
+        run: node --import ./scripts/test-setup.mjs --test test/history.test.ts
+
+      # The channel's videos, kept in the repository: the feed only lists the
+      # latest 15, and the deploy falls back on this file when YouTube does
+      # not answer. Never fails the run.
+      - if: ${{ !cancelled() }}
+        run: node scripts/fetch-videos.mjs
 
       - name: Commit if it changed
+        if: ${{ !cancelled() && steps.check.outcome == 'success' }}
         run: |
-          if git diff --quiet -- data/repo-history.json; then
+          if git diff --quiet -- data/repo-history.json data/videos.json; then
             echo "history unchanged"
             exit 0
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Snapshot project history' -- data/repo-history.json
-          # A push to main since the checkout would reject ours; the file is
+          git commit -m 'Snapshot project history' -- data/repo-history.json data/videos.json
+          # A push to main since the checkout would reject ours; the files are
           # only ever written here, so rebasing onto it cannot conflict.
           git pull --rebase --quiet origin main
           git push

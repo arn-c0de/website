@@ -33,15 +33,27 @@ function parse(search: string): AppState {
   }
 }
 
+/** Parameters other code keeps next to these: the timeline tab's filters (lib/timelineFilters.ts). */
+const TIMELINE_ONLY = ['project', 'year', 'status', 'series']
+
+/**
+ * The address for a state. Parameters this hook does not own are kept —
+ * the timeline's filters are written by the tab itself — except that they
+ * leave with their tab.
+ */
 function serialise(state: AppState): string {
-  const params = new URLSearchParams()
+  const params = new URLSearchParams(location.search)
+  for (const key of ['tab', 'p', 'request', 'for']) params.delete(key)
+  if (state.tab !== 'timeline') for (const key of TIMELINE_ONLY) params.delete(key)
   if (state.tab !== DEFAULT_TAB) params.set('tab', state.tab)
   if (state.project) params.set('p', state.project)
   if (state.request) params.set('request', '1')
   if (state.requestFor.length) params.set('for', state.requestFor.join(','))
   const query = params.toString()
-  return query ? `?${query}` : location.pathname
+  return query ? `${location.pathname}?${query}` : location.pathname
 }
+
+const overlayOpen = (s: AppState) => s.project !== null || s.request
 
 /**
  * Tab, panel and modal state kept in the URL query string, so every view is
@@ -49,7 +61,9 @@ function serialise(state: AppState): string {
  * Query params rather than routes — a static host has no server to resolve
  * deep paths on a hard refresh.
  */
-export function useAppState(): [AppState, (next: Partial<AppState>) => void] {
+export type Navigate = (next: Partial<AppState>, options?: { replace?: boolean }) => void
+
+export function useAppState(): [AppState, Navigate] {
   const [state, setState] = useState<AppState>({
     tab: DEFAULT_TAB,
     project: null,
@@ -64,20 +78,47 @@ export function useAppState(): [AppState, (next: Partial<AppState>) => void] {
   const latest = useRef(state)
   latest.current = state
 
+  // True while the newest history entry is the one that opened the panel
+  // or the dialog from a page without either. Closing then goes back to
+  // that page instead of adding a step that Back would reopen it from.
+  const openedHere = useRef(false)
+
   // Read the URL after mount; the server-rendered HTML has no query string.
   useEffect(() => {
-    setState(parse(location.search))
-    const onPop = () => setState(parse(location.search))
-    window.addEventListener('popstate', onPop)
-    return () => window.removeEventListener('popstate', onPop)
+    const read = () => {
+      openedHere.current = false
+      const next = parse(location.search)
+      latest.current = next
+      setState(next)
+    }
+    read()
+    // The head script held the prerendered overview back for a ?tab= link
+    // (lib/rootLayout.tsx); with the right tab rendered, it shows.
+    requestAnimationFrame(() => delete document.documentElement.dataset.tabPending)
+    window.addEventListener('popstate', read)
+    return () => window.removeEventListener('popstate', read)
   }, [])
 
-  const navigate = useCallback((next: Partial<AppState>) => {
-    const merged = { ...latest.current, ...next }
+  const navigate = useCallback<Navigate>((next, options) => {
+    const previous = latest.current
+    const merged = { ...previous, ...next }
     // Written straight away so two calls in one event build on each other.
     latest.current = merged
-    history.pushState(null, '', serialise(merged))
     setState(merged)
+
+    const url = serialise(merged)
+    // Nothing to record: the address already says this (and keeps its #hash).
+    if (url === `${location.pathname}${location.search}`) return
+    const closes = overlayOpen(previous) && !overlayOpen(merged) && merged.tab === previous.tab
+    if (closes && openedHere.current) {
+      openedHere.current = false
+      history.back()
+    } else if (options?.replace) {
+      history.replaceState(history.state, '', url)
+    } else {
+      history.pushState(null, '', url)
+      openedHere.current = !overlayOpen(previous) && overlayOpen(merged) && merged.tab === previous.tab
+    }
   }, [])
 
   return [state, navigate]

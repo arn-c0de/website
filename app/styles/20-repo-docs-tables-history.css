@@ -78,7 +78,7 @@
   border: 1px solid color-mix(in srgb, var(--request) 35%, transparent);
   background: var(--request-soft);
   color: var(--request);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.06em;
   line-height: 1.4;

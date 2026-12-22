@@ -101,7 +101,8 @@
 
 .chart__plot {
   position: relative;
-  outline: none;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
 }
 
 .chart__plot:focus-visible {
@@ -289,7 +290,7 @@
 }
 
 .lane__name {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
 }
 

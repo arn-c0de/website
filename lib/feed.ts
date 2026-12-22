@@ -117,7 +117,7 @@ export function buildAtomFeed(
   const items = feedEntries(entries).slice(0, max)
   const home = `${siteUrl}/`
   const self = `${siteUrl}${spec ? spec.path[locale] : FEED_PATH[locale]}`
-  const html = spec ? `${siteUrl}${localePath(spec.page, locale)}` : `${home}?tab=timeline`
+  const html = spec ? `${siteUrl}${localePath(spec.page, locale)}` : `${siteUrl}${localePath('/', locale)}?tab=timeline`
   const updated = items[0] ? feedDate(items[0].date!) : '1970-01-01T00:00:00Z'
   const lang = locale === 'de' ? 'de' : 'en'
 

@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
   "description": "Project console for github.com/arn-c0de",
   "scripts": {
     "dev": "next dev",
@@ -28,6 +31,7 @@
     "@types/react-dom": "^19.3.0",
     "axe-core": "^4.14.1",
     "playwright-core": "1.65.1",
+    "sharp": "0.35.5",
     "typescript": "^5.9.3"
   }
 }

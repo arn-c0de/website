@@ -18,7 +18,8 @@ import { asset } from '@/lib/basePath'
 import { FIGURE_SIZES, intrinsicSize, largestVariant, responsive } from '@/lib/images'
 import { usePlaceholder } from '@/lib/usePlaceholder'
 import { reviewPath, reviewYears } from '@/lib/review'
-import { useTimelineTarget } from '@/lib/timelineTarget'
+import { setTimelineTarget, useTimelineTarget } from '@/lib/timelineTarget'
+import { useModalDialog } from '@/lib/useModalDialog'
 import { FEED_PATH } from '@/lib/feed'
 import { useI18n, type Locale } from '@/lib/i18n'
 import type { Project } from '@/lib/types'
@@ -173,6 +174,28 @@ export default function TimelinePane({
     return entries.slice(0, DONE_FIRST)
   }
 
+  // A link to one entry (#tl-…, an overview card): scroll to it once it is
+  // on the page. Done here and not by whoever set the target, because this
+  // tab's code may arrive well after the click. The older entries stay
+  // unfolded afterwards, so the entry does not vanish from under the reader.
+  const reduced = usePrefersReducedMotion()
+  useEffect(() => {
+    if (!target || !restored) return
+    const el = document.getElementById(`tl-${target}`)
+    if (!el) return
+    if (sorted.filter((e) => e.status === 'done').findIndex((e) => e.id === target) >= DONE_FIRST) setOlder(true)
+    setTimelineTarget(null)
+    // Not cancelled on cleanup: clearing the target re-runs this effect at once.
+    requestAnimationFrame(() => el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' }))
+  }, [target, restored, reduced, sorted])
+
+  // A status that no longer has entries (another project was picked) would
+  // leave an empty list and no pressed chip to undo it with.
+  useEffect(() => {
+    if (!restored) return
+    if ((filter === 'video' && videoCount === 0) || (filter !== 'all' && filter !== 'video' && counts[filter] === 0)) setFilter('all')
+  }, [restored, filter, counts, videoCount])
+
   return (
     <div className="pane timeline">
       <div className="pane__head">
@@ -256,6 +279,7 @@ export default function TimelinePane({
                 setProject('all')
                 setYear('all')
                 setSeries('all')
+                setFilter('all')
               }}
             >
               <CloseIcon />
@@ -359,6 +383,7 @@ export default function TimelinePane({
                   icon={entry.project ? (icons.get(entry.project)?.icon ?? null) : null}
                   iconDark={entry.project ? icons.get(entry.project)?.iconDark : undefined}
                   part={parts.get(entry.id)}
+                  isNew={entry.status !== 'planned' && isNewSince(entry.date, lastVisit)}
                   onSeries={setSeries}
                   onOpenProject={onOpenProject}
                   onZoom={(image, set) => setZoomed({ image, set })}
@@ -395,6 +420,7 @@ function Entry({
   icon,
   iconDark,
   part,
+  isNew,
   onSeries,
   onOpenProject,
   onZoom,
@@ -408,15 +434,14 @@ function Entry({
   iconDark?: string
   /** The series the entry is a part of, and which part. */
   part?: { key: string; title: Localized; n: number; total: number }
+  /** Posted since the visitor's last visit. Plans carry future dates; only what happened can be new. */
+  isNew: boolean
   /** Narrows the timeline to one series. */
   onSeries: (key: string) => void
   onOpenProject: (name: string) => void
   onZoom: (image: TimelineImage, set: TimelineImage[]) => void
 }) {
   const { t, href } = useI18n()
-  // Plans carry future dates; only what happened can be new.
-  const lastVisit = useLastVisit()
-  const isNew = entry.status !== 'planned' && isNewSince(entry.date, lastVisit)
   const images: TimelineMedia[] = entry.media ?? entry.images ?? []
   const pictures = images.filter((m): m is TimelineImage => 'src' in m)
   // A layout that needs pictures falls back to plain text without them.
@@ -649,6 +674,8 @@ export function YouTubeFigure({ video, locale, slot }: { video: TimelineYouTube;
       <div className="tl-video__frame">
         {playing ? (
           <iframe
+            // The button that was pressed is gone; focus goes on into the player.
+            ref={(frame) => frame?.focus()}
             src={youtubeEmbedUrl(id, start)}
             title={title}
             allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
@@ -760,25 +787,8 @@ export function Lightbox({
   latest.current = { onClose, step }
   const touchX = useRef<number | null>(null)
 
-  useEffect(() => {
-    const previousFocus = document.activeElement as HTMLElement | null
-    closeRef.current?.focus()
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        e.stopPropagation()
-        latest.current.onClose()
-      } else if (e.key === 'ArrowRight') latest.current.step(1)
-      else if (e.key === 'ArrowLeft') latest.current.step(-1)
-    }
-    document.addEventListener('keydown', onKey)
-    const overflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    return () => {
-      document.removeEventListener('keydown', onKey)
-      document.body.style.overflow = overflow
-      previousFocus?.focus()
-    }
-  }, [])
+  const dialog = useModalDialog(() => latest.current.onClose())
+  useEffect(() => closeRef.current?.focus(), [])
 
   // The pictures either side are fetched ahead, so paging shows them at once.
   useEffect(() => {
@@ -798,12 +808,16 @@ export function Lightbox({
   // Portalled to <body>: the pane is animated, and a transformed ancestor
   // would pin a position: fixed overlay to the pane instead of the window.
   return createPortal(
-    <div
+    <dialog
+      {...dialog}
       className="lightbox"
-      role="dialog"
-      aria-modal="true"
       aria-label={alt}
+      // Anywhere beside the picture closes: the dialog fills the window.
       onClick={onClose}
+      onKeyDown={(e) => {
+        if (e.key === 'ArrowRight') step(1)
+        else if (e.key === 'ArrowLeft') step(-1)
+      }}
       onTouchStart={(e) => {
         touchX.current = e.touches[0].clientX
       }}
@@ -870,7 +884,7 @@ export function Lightbox({
           </figcaption>
         )}
       </figure>
-    </div>,
+    </dialog>,
     document.body,
   )
 }

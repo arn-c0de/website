@@ -64,7 +64,7 @@
 
   .topbar,
   .footer,
-  .scrim,
+  dialog::backdrop,
   .lightbox,
   .pp-actions,
   .post__actions,
@@ -138,5 +138,46 @@
     font-size: 0.85em;
     color: var(--text-faint);
     word-break: break-all;
+  }
+}
+
+/* ── Forced colours ─────────────────────────────────────────────────────── */
+
+/* A contrast theme replaces every background with the system's, so whatever
+   was said by a fill alone has to be said by an edge or a system colour. */
+@media (forced-colors: active) {
+  /* Bars whose length is the information. */
+  .lbar__fill,
+  .rv__month-bar,
+  .topbar__progress {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+
+  /* The selected one of a set. */
+  .tabs__pill {
+    border: 2px solid Highlight;
+    background: none;
+  }
+
+  .viewtoggle button[aria-pressed='true'],
+  .chip[aria-pressed='true'],
+  .areaitem[aria-pressed='true'],
+  .qlp__area[aria-pressed='true'] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  /* Fields keep their ring, which is a shadow elsewhere. */
+  .search input:focus,
+  .tsearch__input:focus,
+  .input:focus,
+  .chart__plot:focus-visible {
+    outline-color: Highlight;
+  }
+
+  dialog.panel,
+  dialog.modal {
+    border: 1px solid CanvasText;
   }
 }

@@ -7,7 +7,6 @@
   margin-left: 6px;
   padding: 6px 10px;
   border-radius: var(--radius-sm);
-  font-size: 13.5px;
   font-weight: 600;
   color: var(--text-muted);
   text-decoration: none;
@@ -78,14 +77,12 @@
   margin: 0;
   font-size: clamp(30px, 4vw, 42px);
   font-weight: 780;
-  letter-spacing: -0.035em;
   line-height: 1.08;
 }
 
 .pp-head__lede {
   max-width: 68ch;
   margin: 12px 0 0;
-  font-size: 16.5px;
   line-height: 1.6;
   color: var(--text-muted);
 }
@@ -110,11 +107,6 @@
 
 .pp-label {
   margin: 0 0 14px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--text-faint);
 }
 
 .pp-side {
@@ -174,13 +166,10 @@
   align-items: center;
   gap: 6px;
   font-family: var(--font-mono);
-  font-size: 11.5px;
   color: var(--text-faint);
 }
 
 .pp-entry__title {
-  font-size: 14px;
-  font-weight: 650;
   line-height: 1.35;
 }
 
@@ -197,11 +186,6 @@
   padding: 12px 0;
   color: inherit;
   text-decoration: none;
-}
-
-.pp-related__title {
-  font-size: 14px;
-  font-weight: 650;
 }
 
 .pp-related__desc {
@@ -282,7 +266,6 @@
 .tab__count {
   background: none;
   padding: 0;
-  color: var(--text-faint);
 }
 
 /* Section labels in sentence case instead of spaced capitals. */
@@ -311,7 +294,6 @@
   border: 0;
   border-radius: 0;
   background: none;
-  font-size: 12.5px;
   font-weight: 600;
   letter-spacing: 0;
   text-transform: none;
@@ -339,7 +321,6 @@
   border: 0;
   border-radius: 0;
   background: none;
-  font-weight: 600;
 }
 
 /* Boxes become sections: a rule above, no frame around. */
@@ -590,7 +571,6 @@
   border-radius: 5px;
   background: none;
   font: inherit;
-  font-size: 13.5px;
   font-weight: 600;
   color: var(--text-muted);
   cursor: pointer;
@@ -663,14 +643,10 @@
   display: flex;
   align-items: baseline;
   gap: 10px;
-  font-size: 15px;
-  font-weight: 680;
-  letter-spacing: -0.01em;
 }
 
 .prow__desc {
   overflow: hidden;
-  font-size: 13.5px;
   color: var(--text-muted);
   text-overflow: ellipsis;
   white-space: nowrap;

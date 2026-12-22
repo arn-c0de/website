@@ -76,7 +76,7 @@ export default function HistoryChart({ points, until }: { points: HistoryPoint[]
   const area = `${line} V${base} H${x(start)} Z`
 
   const last = series.at(-1)!
-  const recent = changeOver(series, 30)
+  const recent = changeOver(series, 30, until)
   const shown = hover !== null ? series[hover] : null
 
   function nearest(clientX: number) {
@@ -144,8 +144,10 @@ export default function HistoryChart({ points, until }: { points: HistoryPoint[]
             aria-label={t('{metric} over time', { metric: t(LABEL[active]) })}
             onKeyDown={onKey}
             onBlur={() => setHover(null)}
+            onPointerDown={(e) => nearest(e.clientX)}
             onPointerMove={(e) => nearest(e.clientX)}
-            onPointerLeave={() => setHover(null)}
+            // A finger lifting is not the pointer leaving: the value stays until the next tap or blur.
+            onPointerLeave={(e) => e.pointerType === 'mouse' && setHover(null)}
           >
             <svg viewBox={`0 0 ${H.w} ${H.h}`} aria-hidden>
               {yTicks.map((value) => (

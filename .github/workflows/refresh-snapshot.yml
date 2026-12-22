@@ -35,8 +35,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api 'users/arn-c0de/repos?per_page=100&sort=updated' \
-            | jq '[.[] | {name, full_name, description, html_url, homepage, language,
+          gh api --paginate --slurp 'users/arn-c0de/repos?per_page=100&sort=updated' \
+            | jq '[.[][] | {name, full_name, description, html_url, homepage, language,
                           stargazers_count, forks_count, topics, fork, archived,
                           pushed_at, created_at, license: .license.spdx_id}]' \
             > data/repos.json
@@ -59,6 +59,8 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m 'Refresh the repository snapshot' -- data/repos.json
+          # The daily history snapshot may have pushed since the checkout.
+          git pull --rebase --quiet origin main
           git push
           echo 'changed=true' >> "$GITHUB_OUTPUT"
 

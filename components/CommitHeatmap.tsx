@@ -1,7 +1,7 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import { commitDays, commitWeeks, heatLevel, type CommitDay } from '@/lib/commits'
+import { commitDays, commitsUntil, commitWeeks, heatLevel, type CommitDay } from '@/lib/commits'
 import { useI18n } from '@/lib/i18n'
 
 const CELL = 11
@@ -16,7 +16,7 @@ const TOP = 16
  */
 export default function CommitHeatmap() {
   const { t, locale } = useI18n()
-  const columns = useMemo(() => commitDays(commitWeeks()), [])
+  const columns = useMemo(() => commitDays(commitWeeks(), commitsUntil()), [])
   const [hover, setHover] = useState<CommitDay | null>(null)
   if (columns.length === 0) return null
 

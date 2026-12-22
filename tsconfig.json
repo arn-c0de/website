@@ -18,6 +18,11 @@
     // written — so they name the .ts file they mean.
     "allowImportingTsExtensions": true,
     "isolatedModules": true,
+    // The deploy's scripts and the tests load these files through Node's own
+    // type stripping, which only removes types: no enums, no parameter
+    // properties, and a type import has to say so.
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
     "jsx": "react-jsx",
     "incremental": true,
     "plugins": [

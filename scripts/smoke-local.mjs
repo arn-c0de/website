@@ -38,6 +38,15 @@ function sampleActivity(today = new Date()) {
 const run = (command, args, env = {}) =>
   spawnSync(command, args, { cwd: root, stdio: 'inherit', env: { ...process.env, ...env } }).status ?? 1
 
+// `finally` does not run when the run is interrupted, and the sample must
+// never stay behind in a tracked file.
+for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP']) {
+  process.on(signal, () => {
+    writeFileSync(file, original)
+    process.exit(130)
+  })
+}
+
 let status = 1
 try {
   if (JSON.parse(original).weeks.length === 0) {

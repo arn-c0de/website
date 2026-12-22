@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { useModalDialog } from '@/lib/useModalDialog'
 import { createPortal } from 'react-dom'
 import {
   INQUIRY_EMAIL,
@@ -109,7 +110,11 @@ export default function RequestModal({
   const emailRef = useRef<HTMLInputElement>(null)
   const githubRef = useRef<HTMLInputElement>(null)
   const sendRef = useRef<HTMLAnchorElement>(null)
+  // Fields the visitor has left, and whether sending was tried: a field is
+  // only called out once it was its own turn, not when another one was left.
   const [touched, setTouched] = useState(false)
+  const [left, setLeft] = useState<Record<string, boolean>>({})
+  const leave = (key: string) => () => setLeft((current) => (current[key] ? current : { ...current, [key]: true }))
   const [copied, setCopied] = useState(false)
   const [showDetails, setShowDetails] = useState(
     selected.length > 0 || initial.areas.some((a) => !a.startsWith('qlink-')),
@@ -246,11 +251,9 @@ export default function RequestModal({
     const first = fields.find((f) => !f.done)
     if (first) jumpTo(first.key)
   }
-  const sendLatest = useRef(trySend)
-  sendLatest.current = trySend
 
-  // Opening the dialog: focus lands inside it, Escape closes it, Ctrl/Cmd +
-  // Enter sends, and the page behind holds still. All of it happens once.
+  // Opening the dialog: focus lands inside it. Escape, the inert page behind
+  // and the focus going back afterwards are the <dialog>'s own doing.
   useEffect(() => {
     // With a mouse and room, straight into the first empty field. On a phone
     // that would throw up the keyboard over the form, so the close button.
@@ -258,23 +261,8 @@ export default function RequestModal({
     const first = [messageRef, nameRef, emailRef, githubRef].find((r) => r.current && !r.current.value.trim())
     if (roomy) (first ?? messageRef).current?.focus()
     else closeRef.current?.focus()
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        e.stopPropagation()
-        closeLatest.current()
-      } else if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
-        e.preventDefault()
-        sendLatest.current()
-      }
-    }
-    document.addEventListener('keydown', onKey)
-    const previous = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    return () => {
-      document.removeEventListener('keydown', onKey)
-      document.body.style.overflow = previous
-    }
   }, [])
+  const dialog = useModalDialog(() => closeLatest.current())
 
   // Access and licensing requests are about a specific project: tag the
   // matching focus and open the details so the project can be picked.
@@ -321,6 +309,7 @@ export default function RequestModal({
     setTimeline(TIMELINES[0])
     setEncrypt(false)
     setTouched(false)
+    setLeft({})
     setTypeOpen(!initial.type)
     messageRef.current?.focus()
   }
@@ -368,9 +357,17 @@ export default function RequestModal({
   // transformed or clipped section still gets it over the whole viewport.
   if (typeof document === 'undefined') return null
   return createPortal(
-    <>
-      <div className="scrim" style={{ zIndex: 55 }} onClick={close} />
-      <div className="modal rq" role="dialog" aria-modal="true" aria-labelledby="request-title">
+    <dialog
+      {...dialog}
+      className="modal rq"
+      aria-labelledby="request-title"
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+          e.preventDefault()
+          trySend()
+        }
+      }}
+    >
         <header className="modal__head">
           <span className="modal__mark" aria-hidden>
             <RequestIcon />
@@ -480,10 +477,10 @@ export default function RequestModal({
                 className="input input--area rq-message"
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                onBlur={() => setTouched(true)}
+                onBlur={leave('message')}
                 rows={4}
                 placeholder={tr('Tell me what you need and any useful context.')}
-                aria-invalid={touched && !message.trim()}
+                aria-invalid={(touched || left.message) && !message.trim()}
               />
             </label>
 
@@ -499,10 +496,10 @@ export default function RequestModal({
                     className="input"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    onBlur={() => setTouched(true)}
+                    onBlur={leave('name')}
                     placeholder={tr('Jane Doe')}
                     autoComplete="name"
-                    aria-invalid={touched && !name.trim()}
+                    aria-invalid={(touched || left.name) && !name.trim()}
                   />
                 </label>
                 <label className="rq-field">
@@ -513,10 +510,10 @@ export default function RequestModal({
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    onBlur={() => setTouched(true)}
+                    onBlur={leave('email')}
                     placeholder={tr('jane@example.com')}
                     autoComplete="email"
-                    aria-invalid={emailInvalid || (touched && !looksLikeEmail(email))}
+                    aria-invalid={emailInvalid || ((touched || left.email) && !looksLikeEmail(email))}
                     aria-describedby={emailInvalid ? 'request-email-error' : undefined}
                   />
                 </label>
@@ -528,11 +525,11 @@ export default function RequestModal({
                       className="input"
                       value={github}
                       onChange={(e) => setGithub(e.target.value)}
-                      onBlur={() => setTouched(true)}
+                      onBlur={leave('github')}
                       placeholder="octocat"
                       autoComplete="username"
                       spellCheck={false}
-                      aria-invalid={githubInvalid || (touched && !looksLikeGitHubUser(github))}
+                      aria-invalid={githubInvalid || ((touched || left.github) && !looksLikeGitHubUser(github))}
                       aria-describedby="request-github-hint"
                     />
                   </label>
@@ -687,7 +684,7 @@ export default function RequestModal({
           ) : (
             <ul className="rq-checks" aria-label={tr('Required')}>
               {checks.map((check) => (
-                <li key={check.key} data-done={check.done} data-missing={touched && !check.done}>
+                <li key={check.key} data-done={check.done} data-missing={(touched || left[check.key]) && !check.done}>
                   <button type="button" onClick={() => jumpTo(check.key)}>
                     <span className="rq-checks__dot" aria-hidden>
                       {check.done && <CheckIcon />}
@@ -714,6 +711,15 @@ export default function RequestModal({
               ref={sendRef}
               className={`btn btn--request${ready ? '' : ' btn--disabled'}`}
               href={ready ? mailto : undefined}
+              // Without an address a link is not in the tab order; it stays
+              // reachable so pressing it can say what is still missing.
+              role={ready ? undefined : 'button'}
+              tabIndex={ready ? undefined : 0}
+              onKeyDown={(e) => {
+                if (ready || (e.key !== 'Enter' && e.key !== ' ')) return
+                e.preventDefault()
+                trySend()
+              }}
               aria-disabled={!ready}
               aria-keyshortcuts="Control+Enter Meta+Enter"
               title={`${tr('Open in email app')} (${shortcut})`}
@@ -737,8 +743,7 @@ export default function RequestModal({
             </a>
           </div>
         </footer>
-      </div>
-    </>,
+    </dialog>,
     document.body,
   )
 }

@@ -167,7 +167,10 @@ export const youtube = {
 ```
 
 The fetch never fails the build; without YouTube the committed `data/videos.json` is used as it
-is. A video also placed by hand in the timeline is not shown twice.
+is. That file is kept current by the daily history workflow, which runs the same script and
+commits the list. The feed only names the latest 15 uploads, so the script merges: what the feed
+has is taken fresh, older videos stay as stored. A video deleted on YouTube therefore stays until
+its id is put in `hidden`. A video also placed by hand in the timeline is not shown twice.
 
 ### Feed
 

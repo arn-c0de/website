@@ -109,7 +109,7 @@ export default function SearchPicker({
       </div>
       <div className="arealist">
         {visible.length === 0 ? (
-          <p className="arealist__empty">Nothing matches “{query}”.</p>
+          <p className="arealist__empty">{t('No matches for “{query}”', { query })}</p>
         ) : (
           visible.map((item) => {
             const on = selected.includes(item.id)

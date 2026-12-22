@@ -660,6 +660,7 @@ export const DE: Record<string, string> = {
   preferred: 'bevorzugt',
   'Open SimpleX invite': 'SimpleX-Einladung öffnen',
   'Copy link': 'Link kopieren',
+  'Copy a link that opens {title}': 'Link kopieren, der {title} öffnet',
   Email: 'E-Mail',
   'Write email': 'E-Mail schreiben',
   'Copy address': 'Adresse kopieren',
