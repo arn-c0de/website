@@ -1663,6 +1663,18 @@ const timeline: TimelineEntry[] = [
     tags: ['qlink', 'gamedev', 'vr'],
     project: 'QLink-preview',
   },
+  // From the social manager: 2026-12-23-brief-4d02af1fdcad4630bd2d49fe41c9522e.md
+  {
+    id: 'qlink-a-walkable-drivable-multi-crew-apc',
+    status: 'done',
+    date: '2026-12-24T14:09',
+    title: { en: 'QLink: a walkable, drivable multi-crew APC', de: 'QLink: begehbarer, fahrbarer APC für mehrere Besatzungsmitglieder' },
+    text: { en: 'QLink now has an armoured personnel carrier that can be walked through and driven by a multi-person crew, with simulated weapons and a turret. It transports both players and NPCs. This is early development work, and there is no public build.', de: 'QLink hat jetzt einen Mannschaftstransporter, den man begehen und mit mehreren Besatzungsmitgliedern fahren kann, mit simulierten Waffen und Geschützturm. Er transportiert sowohl Spieler als auch NPCs. Das ist eine frühe Entwicklungsarbeit, einen öffentlichen Build gibt es nicht.' },
+    layout: 'gallery',
+    media: [{ src: '/timeline/qlink-a-walkable-drivable-multi-crew-apc.webp', alt: { en: 'walkable, drivable multi-crew APC with weapons and a turret, carrying players and NPCs', de: 'walkable, drivable multi-crew APC with weapons and a turret, carrying players and NPCs' } }, { src: '/timeline/qlink-a-walkable-drivable-multi-crew-apc-2.webp', alt: { en: 'walkable, drivable multi-crew APC with weapons and a turret, carrying players and NPCs', de: 'walkable, drivable multi-crew APC with weapons and a turret, carrying players and NPCs' } }, { src: '/timeline/qlink-a-walkable-drivable-multi-crew-apc-3.webp', alt: { en: 'walkable, drivable multi-crew APC with weapons and a turret, carrying players and NPCs', de: 'walkable, drivable multi-crew APC with weapons and a turret, carrying players and NPCs' } }, { src: '/timeline/qlink-a-walkable-drivable-multi-crew-apc-4.webp', alt: { en: 'walkable, drivable multi-crew APC with weapons and a turret, carrying players and NPCs', de: 'walkable, drivable multi-crew APC with weapons and a turret, carrying players and NPCs' } }],
+    tags: ['qlink', 'vehicles', 'simulation'],
+    project: 'QLink-preview',
+  },
 ]
 
 export default timeline
