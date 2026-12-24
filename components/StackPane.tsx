@@ -1,7 +1,6 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import { commitSummary, commitWeeks, weeksSince } from '@/lib/commits'
 import { languageShare, monthlyActivity, projectSpans } from '@/lib/stats'
 import type { Project } from '@/lib/types'
 import { useI18n } from '@/lib/i18n'
@@ -9,7 +8,7 @@ import { QLINK_PATH, QLINK_REPO } from '@/lib/qlinkPath'
 import RelativeTime from './RelativeTime'
 import { ArrowIcon } from './Icons'
 import Metric from './Metric'
-import { ActivityChart, CommitChart, LanguageBars, SpanChart } from './Charts'
+import { ActivityChart, LanguageBars, SpanChart } from './Charts'
 
 /**
  * Everything here is aggregated from the live repo data — no hand-maintained
@@ -65,17 +64,13 @@ export default function StackPane({
   }, [projects])
 
   // The slice of the timeline the range picks: the last N months of
-  // activity, the lanes still running inside them, and the commit weeks.
+  // activity and the lanes still running inside them.
   const scoped = useMemo(() => {
     const months = range === 'all' ? stats.months : stats.months.slice(-range)
     const since = months[0]?.at ?? 0
-    // GitHub keeps a year of weekly commit counts; "everything" is that year.
-    const weeks = weeksSince(commitWeeks(), since)
     return {
       months,
       spans: stats.spans.filter((s) => s.to >= since),
-      weeks,
-      commits: commitSummary(weeks),
     }
   }, [stats, range])
 
@@ -166,19 +161,6 @@ export default function StackPane({
           ))}
         </div>
       </div>
-
-      {scoped.weeks.length > 0 && (
-        <section className="section">
-          <h2 className="section__title">{t('Commits per week')}</h2>
-          <p className="section__hint">
-            {t('COMMITS_HINT', {
-              total: scoped.commits.total,
-              perWeek: String(scoped.commits.perWeek).replace('.', locale === 'de' ? ',' : '.'),
-            })}
-          </p>
-          <CommitChart weeks={scoped.weeks} />
-        </section>
-      )}
 
       <section className="section">
         <h2 className="section__title">{t('Activity')}</h2>

@@ -14,7 +14,6 @@ import { QLINK_REPO } from '@/lib/qlinkPath'
 import { I18nProvider, useI18n, type Locale } from '@/lib/i18n'
 import type { PreparedReadme } from '@/lib/readmeHtml'
 import type { RepoDoc } from '@/lib/repoDocs'
-import type { HistoryPoint } from '@/lib/history'
 import { YOUTUBE } from '@/lib/socials'
 import type { Project } from '@/lib/types'
 import { ageRestriction, entryHasPage, entryPath, entryVisual, formatTimelineDate, pick } from '@/lib/timelineEntry'
@@ -56,12 +55,10 @@ export default function QLinkPage({ locale, ...repo }: { locale: Locale } & Repo
 export interface RepoData {
   readme: PreparedReadme | null
   docs: RepoDoc[]
-  history: HistoryPoint[]
-  historyUntil: string | null
 }
 
 /** `timeline` is what the page shows of QLink's entries, from the build (lib/pageData.ts). */
-function Content({ readme, docs, history, historyUntil, timeline }: RepoData & { timeline: QLinkData }) {
+function Content({ readme, docs, timeline }: RepoData & { timeline: QLinkData }) {
   const { t, locale, labels, href } = useI18n()
   const projects = useMemo(() => snapshotProjects(), [])
   const project = projects.find((p) => p.name === QLINK_REPO)
@@ -323,7 +320,7 @@ function Content({ readme, docs, history, historyUntil, timeline }: RepoData & {
 
         {project && (
           <NearView id="repository">
-            <QLinkRepository project={project} readme={readme} docs={docs} history={history} historyUntil={historyUntil} />
+            <QLinkRepository project={project} readme={readme} docs={docs} />
           </NearView>
         )}
       </article>

@@ -9,7 +9,7 @@ import type { Locale } from '@/lib/i18n'
 import { localePath, pageAlternates } from '@/lib/localeRoutes'
 import { QLINK_REPO } from '@/lib/qlinkPath'
 import { pageProjects, projectSlug } from '@/lib/projectPages'
-import { bakedDocs, bakedReadme, ProjectFrame, projectHistory, today } from '@/lib/routes/projectFrame'
+import { bakedDocs, bakedReadme, ProjectFrame } from '@/lib/routes/projectFrame'
 
 export function projectParams() {
   // QLink has a route of its own (app/…/projects/qlink), so its code stays off the other project pages.
@@ -57,8 +57,6 @@ export function ProjectRoute({ slug, locale }: { slug: string; locale: Locale })
         name={project.name}
         readme={bakedReadme(project.name)}
         docs={bakedDocs(project.name)}
-        history={projectHistory(project.name)}
-        historyUntil={today()}
         entries={projectEntries(project.name)}
         locale={locale}
       />

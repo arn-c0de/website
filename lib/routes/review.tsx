@@ -5,7 +5,6 @@ import { notFound } from 'next/navigation'
 import YearReviewPage from '@/components/YearReviewPage'
 import { OG_IMAGE, SITE_URL } from '@/lib/basePath'
 import Breadcrumbs from '@/components/Breadcrumbs'
-import { commitWeeks } from '@/lib/commits'
 import { snapshotProjects } from '@/lib/github'
 import { reviewData } from '@/lib/pageData'
 import type { Locale } from '@/lib/i18n'
@@ -41,7 +40,7 @@ function reviewImage(year: string, locale: Locale, alt: string) {
 }
 
 function copy(year: string, locale: Locale) {
-  const review = yearReview(entries(), snapshotProjects(), commitWeeks(), year)
+  const review = yearReview(entries(), snapshotProjects(), year)
   return { review, ...COPY[locale](year, review.posts.length, review.projects.length) }
 }
 
@@ -97,7 +96,7 @@ export function ReviewRoute({ year, locale }: { year: string; locale: Locale }) 
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
       <Breadcrumbs section="timeline" name={year} path={reviewPath(year)} locale={locale} />
-      <YearReviewPage year={year} review={reviewData(year, commitWeeks())} locale={locale} />
+      <YearReviewPage year={year} review={reviewData(year)} locale={locale} />
     </>
   )
 }

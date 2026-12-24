@@ -10,7 +10,6 @@ import { I18nProvider, useI18n, type Locale } from '@/lib/i18n'
 import { projectHref, relatedProjects } from '@/lib/projectPages'
 import { unparkImages, type PreparedReadme } from '@/lib/readmeHtml'
 import type { DocKind, RepoDoc } from '@/lib/repoDocs'
-import type { HistoryPoint } from '@/lib/history'
 import { formatBytes, latestRelease } from '@/lib/releases'
 import { entryVisual, formatTimelineDate, hasVideo, pick } from '@/lib/timelineEntry'
 import type { CardEntry } from '@/lib/pageData'
@@ -26,7 +25,6 @@ import {
 import PageChrome, { CopyPageLink } from './PageChrome'
 import SiteLink from './SiteLink'
 import Readme from './Readme'
-import HistoryChart from './HistoryChart'
 import ProjectIcon from './ProjectIcon'
 
 /**
@@ -38,8 +36,6 @@ export default function ProjectPage({
   name,
   readme,
   docs = [],
-  history = [],
-  historyUntil = null,
   entries = [],
   locale,
 }: {
@@ -48,15 +44,11 @@ export default function ProjectPage({
   entries?: CardEntry[]
   readme: PreparedReadme | null
   docs?: RepoDoc[]
-  /** The repository's numbers over time, from data/repo-history.json. */
-  history?: HistoryPoint[]
-  /** Day of the latest snapshot across all repositories. */
-  historyUntil?: string | null
   locale: Locale
 }) {
   return (
     <I18nProvider locale={locale}>
-      <Content name={name} readme={readme} docs={docs} history={history} historyUntil={historyUntil} entries={entries} />
+      <Content name={name} readme={readme} docs={docs} entries={entries} />
     </I18nProvider>
   )
 }
@@ -65,15 +57,11 @@ function Content({
   name,
   readme,
   docs,
-  history,
-  historyUntil,
   entries,
 }: {
   name: string
   readme: PreparedReadme | null
   docs: RepoDoc[]
-  history: HistoryPoint[]
-  historyUntil: string | null
   entries: CardEntry[]
 }) {
   const { t, locale, href } = useI18n()
@@ -167,8 +155,6 @@ function Content({
             <div className="metric__k">{t('Last push')}</div>
           </div>
         </div>
-
-        <HistoryChart points={history} until={historyUntil} />
 
         {release && <ReleaseSection release={release} />}
 

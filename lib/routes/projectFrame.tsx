@@ -3,14 +3,12 @@ import { join } from 'node:path'
 import type { ReactNode } from 'react'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import { SITE_URL } from '@/lib/basePath'
-import { historyOf, type HistoryFile } from '@/lib/history'
 import type { Locale } from '@/lib/i18n'
 import { localePath } from '@/lib/localeRoutes'
 import { projectSlug } from '@/lib/projectPages'
 import type { PreparedReadme } from '@/lib/readmeHtml'
 import type { RepoDoc } from '@/lib/repoDocs'
 import type { Project } from '@/lib/types'
-import historyData from '@/data/repo-history.json'
 
 // Shared by every project route. It must not import a page component: that
 // would ship the component's script with every route that uses these.
@@ -35,15 +33,6 @@ export function bakedDocs(repo: string): RepoDoc[] {
   } catch {
     return []
   }
-}
-
-export function projectHistory(repo: string) {
-  return historyOf(historyData as HistoryFile, repo)
-}
-
-/** The build's day: the history lines run on to it, as nothing changed since their last point. */
-export function today(): string {
-  return new Date().toISOString().slice(0, 10)
 }
 
 /** What every project address carries around its page: structured data and breadcrumbs. */

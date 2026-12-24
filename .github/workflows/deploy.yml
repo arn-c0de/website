@@ -56,7 +56,7 @@ jobs:
 
       # Latest uploads of the YouTube channel for the timeline: titles, a short
       # summary and local thumbnails. Never fails the build — without YouTube
-      # the committed data/videos.json (kept current by history.yml) is used.
+      # the committed data/videos.json (kept current by videos.yml) is used.
       - run: node scripts/fetch-videos.mjs
 
       # Each project's readme, baked into its page so search engines see the
@@ -68,12 +68,6 @@ jobs:
       # Latest release of each project, for the downloads on its page.
       # Never fails the build — without it the pages show no downloads.
       - run: node --import ./scripts/test-setup.mjs scripts/fetch-releases.mjs
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      # Commits per week across the public repositories, for the stack tab.
-      # Never fails the build — without it the commit chart stays hidden.
-      - run: node --import ./scripts/test-setup.mjs scripts/fetch-activity.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -92,8 +86,7 @@ jobs:
       # Every page in a real browser, desktop and phone: no script errors, no
       # 404s from the site itself, nothing cut off at the edge, no broken
       # internal links, no axe findings, first loads within the size budget.
-      # A failure here stops the deploy. `npm run smoke` runs the same locally,
-      # with a sample year of commits so the heatmap is on the page there too.
+      # A failure here stops the deploy. `npm run smoke` runs the same locally.
       - run: node scripts/smoke.mjs
 
       # Pages serves the artifact as-is; without this file it would run the

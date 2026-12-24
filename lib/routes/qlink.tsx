@@ -5,7 +5,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import QLinkPage from '@/components/QLinkPage'
 import { pageProjects } from '@/lib/projectPages'
-import { bakedDocs, bakedReadme, ProjectFrame, projectHistory, today } from '@/lib/routes/projectFrame'
+import { bakedDocs, bakedReadme, ProjectFrame } from '@/lib/routes/projectFrame'
 import { OG_IMAGE, SITE_URL } from '@/lib/basePath'
 import { QLINK_FEED } from '@/lib/feed'
 import type { Locale } from '@/lib/i18n'
@@ -45,8 +45,6 @@ export function QLinkRoute({ locale }: { locale: Locale }) {
       <QLinkPage
         readme={bakedReadme(QLINK_REPO)}
         docs={bakedDocs(QLINK_REPO)}
-        history={projectHistory(QLINK_REPO)}
-        historyUntil={today()}
         timeline={qlinkData(QLINK_REPO)}
         locale={locale}
       />

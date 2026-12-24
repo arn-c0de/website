@@ -79,10 +79,6 @@ export const LONG: Record<string, { en: string; de: string }> = {
     en: 'Share of repositories per language. Click one to filter the projects.',
     de: 'Anteil der Repositories je Sprache. Ein Klick filtert die Projekte.',
   },
-  COMMITS_HINT: {
-    en: '{total} commits across the public repositories, {perWeek} a week on average.',
-    de: '{total} Commits über alle öffentlichen Repositories, im Schnitt {perWeek} pro Woche.',
-  },
   MEDICAL_CASES_LEDE: {
     en: 'The current development roster includes the practice dummy and timed patient cases. Choose a case by difficulty or use the random selection in the Hospital.',
     de: 'Der aktuelle Entwicklungsstand umfasst die Übungspuppe und Patientenfälle unter Zeitdruck. Du kannst einen Fall nach Schwierigkeit wählen oder die Zufallsauswahl in der Krankenstation nutzen.',

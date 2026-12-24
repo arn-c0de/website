@@ -1,5 +1,4 @@
 import type { TimelineEntry } from '@/timeline.config'
-import type { CommitWeek } from './commits'
 import { entryHasPage, hasVideo, latestEntries, tagPages } from './timelineEntry'
 import type { Project } from './types'
 
@@ -45,14 +44,11 @@ export interface YearReview {
   tags: { tag: string; count: number }[]
   /** Public repositories created in the year, oldest first. */
   started: Project[]
-  /** Commits across the public repositories in the year; 0 when the build had no activity data. */
-  commits: number
 }
 
 export function yearReview(
   entries: readonly TimelineEntry[],
   projects: readonly Project[],
-  weeks: readonly CommitWeek[],
   year: string,
 ): YearReview {
   const posts = postsOf(entries, year)
@@ -78,6 +74,5 @@ export function yearReview(
     started: projects
       .filter((p) => !p.isPrivate && p.created_at?.startsWith(`${year}-`))
       .sort((a, b) => a.created_at.localeCompare(b.created_at)),
-    commits: weeks.filter((w) => w.week.startsWith(`${year}-`)).reduce((sum, w) => sum + w.commits, 0),
   }
 }

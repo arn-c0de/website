@@ -1,6 +1,5 @@
 import { plannedNote, type Localized, type TimelineEntry, type TimelineMedia, type TimelineYouTube } from '@/timeline.config'
 import { snapshotProjects } from './github'
-import type { CommitWeek } from './commits'
 import { reviewYears, yearReview, type YearReview } from './review'
 import { allTimelineEntries, seriesOf, seriesPages } from './timeline'
 import { entriesWithTag, entryHasPage, hasVideo, latestEntries, relatedEntries, sortTimeline, tagPages, tagSlug } from './timelineEntry'
@@ -102,9 +101,9 @@ export function seriesData(key: string): SeriesData | null {
 
 export type ReviewData = Omit<YearReview, 'posts'> & { posts: CardEntry[]; others: string[] }
 
-export function reviewData(year: string, weeks: readonly CommitWeek[]): ReviewData {
+export function reviewData(year: string): ReviewData {
   const all = allEntries()
-  const review = yearReview(all, snapshotProjects(), weeks, year)
+  const review = yearReview(all, snapshotProjects(), year)
   return { ...review, posts: review.posts.map(cardEntry), others: reviewYears(all).filter((y) => y !== year) }
 }
 

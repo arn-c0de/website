@@ -4,14 +4,13 @@ import { formatMonth, languageHue } from '@/lib/format'
 import { useI18n } from '@/lib/i18n'
 import { latestRelease } from '@/lib/releases'
 import type { Project } from '@/lib/types'
-import HistoryChart from './HistoryChart'
 import { ReleaseSection, RepoDocSection } from './ProjectPage'
 import type { RepoData } from './QLinkPage'
 import Readme from './Readme'
 import RelativeTime from './RelativeTime'
 
 /** The repository's numbers, releases and files, folded below the curated page. */
-export default function QLinkRepository({ project, readme, docs, history, historyUntil }: RepoData & { project: Project }) {
+export default function QLinkRepository({ project, readme, docs }: RepoData & { project: Project }) {
   const { t, locale } = useI18n()
   const release = latestRelease(project.name)
   return (
@@ -43,7 +42,6 @@ export default function QLinkRepository({ project, readme, docs, history, histor
           </span>
         </p>
       )}
-      <HistoryChart points={history} until={historyUntil} />
       {release && <ReleaseSection release={release} />}
       <div className="pp-readme">
         <details>

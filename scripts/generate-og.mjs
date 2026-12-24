@@ -31,7 +31,6 @@ import { dirname, join } from 'node:path'
 import { snapshotProjects } from '../lib/github.ts'
 import { pageProjects, projectSlug } from '../lib/projectPages.ts'
 import { PRIVATE_PROJECTS } from '../lib/privateProjects.ts'
-import { commitWeeks } from '../lib/commits.ts'
 import { reviewYears, yearReview } from '../lib/review.ts'
 import { allTimelineEntries, entryHasPage, entryVisual, formatTimelineDate, pick } from '../lib/timeline.ts'
 
@@ -294,7 +293,7 @@ try {
   const entries = allTimelineEntries(all)
   const years = reviewYears(entries)
   for (const year of years) {
-    const review = yearReview(entries, all, commitWeeks(), year)
+    const review = yearReview(entries, all, year)
     for (const locale of ['en', 'de']) {
       await draw(reviewHtml(review, locale), join(dir, 'posts', `review-${year}.${locale}.jpg`))
     }

@@ -7,7 +7,6 @@ import { asset } from '@/lib/basePath'
 import { MEDICAL_PATH, MEDICAL_TITLE } from '@/lib/qlinkMedicalLink'
 import { CARD_SIZES } from '@/lib/images'
 import RelativeTime from '@/components/RelativeTime'
-import { commitDays, commitWeeks } from '@/lib/commits'
 import { sortProjects } from '@/lib/github'
 import { useI18n } from '@/lib/i18n'
 import type { Project } from '@/lib/types'
@@ -16,7 +15,6 @@ import { useLastVisit } from '@/lib/useLastVisit'
 import { entryPath, formatTimelineDate, pick } from '@/lib/timelineEntry'
 import type { OverviewTimeline } from '@/lib/overviewTimeline'
 import type { Tab } from '@/lib/useAppState'
-import CommitHeatmap from './CommitHeatmap'
 import Metric from './Metric'
 import ProjectCard from './ProjectCard'
 import HelpWanted from './HelpWanted'
@@ -69,7 +67,6 @@ export default function OverviewPane({
   const { t, locale, labels, href } = useI18n()
   const { latest } = timeline
   const lastVisit = useLastVisit()
-  const hasHeat = useMemo(() => commitDays(commitWeeks()).length > 0, [])
   const qlink = projects.find((p) => p.name === QLINK_REPO) ?? null
   const qlinkIcon = qlink?.icon ?? null
   const stats = useMemo(() => {
@@ -282,18 +279,6 @@ export default function OverviewPane({
               )
             })}
           </div>
-        </section>
-      )}
-
-      {hasHeat && (
-        <section className="band">
-          <div className="band__head" data-reveal>
-            <div>
-              <h2 className="band__title">{t('Activity')}</h2>
-              <p className="band__hint">{t('Commits per day across the public repositories.')}</p>
-            </div>
-          </div>
-          <CommitHeatmap />
         </section>
       )}
 

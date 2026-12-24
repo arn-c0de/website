@@ -1,0 +1,48 @@
+name: Refresh channel videos
+
+# The YouTube channel's videos, once a day, into data/videos.json. The feed
+# only lists the latest 15, and the deploy falls back on this file when
+# YouTube does not answer.
+#
+# Runs before the daily deploy (05:23 UTC), which checks out main and so
+# publishes the new list without being started from here.
+on:
+  schedule:
+    # 03:41 UTC, off the hour so it does not queue behind everyone's midnight job.
+    - cron: '41 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: videos
+  cancel-in-progress: false
+
+jobs:
+  videos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # No `npm ci`: the script uses Node alone, so no package's install
+      # script ever runs next to this job's right to push.
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+
+      - run: node scripts/fetch-videos.mjs
+
+      - name: Commit if it changed
+        run: |
+          if git diff --quiet -- data/videos.json; then
+            echo "videos unchanged"
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh channel videos' -- data/videos.json
+          # A push to main since the checkout would reject ours; the file is
+          # only ever written here, so rebasing onto it cannot conflict.
+          git pull --rebase --quiet origin main
+          git push

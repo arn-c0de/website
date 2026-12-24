@@ -12,7 +12,7 @@ import { PlayIcon } from './Icons'
  * A year of the timeline on one page: the figures, how the posts spread
  * over the months, which projects and topics it was about, and every post
  * in the order it happened. Nothing here is written by hand — it is counted
- * from the timeline, the repository list and the commit activity at build.
+ * from the timeline and the repository list at build.
  */
 export default function YearReviewPage({ year, review, locale }: { year: string; review: ReviewData; locale: Locale }) {
   return (
@@ -35,7 +35,6 @@ function Content({ year, review }: { year: string; review: ReviewData }) {
     { value: review.projects.length, label: t('Projects written about') },
     { value: review.videos, label: t('Videos') },
     { value: review.started.length, label: t('Repositories started') },
-    { value: review.commits, label: t('Commits') },
   ].filter((f) => f.value > 0)
 
   // Posts grouped by month, in the order the year went.
