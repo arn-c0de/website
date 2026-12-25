@@ -1675,6 +1675,18 @@ const timeline: TimelineEntry[] = [
     tags: ['qlink', 'vehicles', 'simulation'],
     project: 'QLink-preview',
   },
+  // From the social manager: 2026-12-24-brief-7901f87eda8a4805acbaeb2db3e81ef7.md
+  {
+    id: 'qlink-sentries-man-the-watchtowers',
+    status: 'done',
+    date: '2026-12-25T16:07',
+    title: { en: 'QLink: sentries man the watchtowers', de: 'QLink: Wachposten besetzen die Wachtürme' },
+    text: { en: 'NPC sentries now climb the watchtowers rung by rung with the rifle on their back, take aim and climb down again. Each tower has a doorway from the ladder and open sights. People in the zone also wear their faction\'s kit.', de: 'NPC-Wachposten steigen jetzt Sprosse für Sprosse mit dem Gewehr auf dem Rücken auf die Wachtürme, legen an und klettern wieder hinunter. Jeder Turm hat einen Einstieg von der Leiter und freie Sicht. Die Menschen in der Zone tragen außerdem die Ausrüstung ihrer Fraktion.' },
+    layout: 'gallery',
+    media: [{ src: '/timeline/qlink-sentries-man-the-watchtowers.webp', alt: { en: '-', de: '-' } }, { src: '/timeline/qlink-sentries-man-the-watchtowers-2.webp', alt: { en: '-', de: '-' } }, { src: '/timeline/qlink-sentries-man-the-watchtowers-3.webp', alt: { en: '-', de: '-' } }, { src: '/timeline/qlink-sentries-man-the-watchtowers-4.webp', alt: { en: '-', de: '-' } }],
+    tags: ['qlink', 'gamedev'],
+    project: 'QLink-preview',
+  },
 ]
 
 export default timeline
