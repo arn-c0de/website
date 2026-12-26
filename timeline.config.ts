@@ -1687,6 +1687,18 @@ const timeline: TimelineEntry[] = [
     tags: ['qlink', 'gamedev'],
     project: 'QLink-preview',
   },
+  // From the social manager: 2026-12-26-brief-54096d97106044239ef76ec378a0619b.md
+  {
+    id: 'a-lada-joins-qlink-s-vehicles',
+    status: 'done',
+    date: '2026-12-26T14:07',
+    title: { en: 'A Lada joins QLink\'s vehicles', de: 'Ein Lada kommt zu den Fahrzeugen in QLink' },
+    text: { en: 'QLink is getting a new vehicle: a Lada. The engine is still in very early development.', de: 'QLink bekommt ein neues Fahrzeug: einen Lada. Die Engine ist noch in einem sehr frühen Entwicklungsstand.' },
+    layout: 'image-right',
+    media: [{ src: '/timeline/a-lada-joins-qlink-s-vehicles.webp', alt: { en: '-', de: 'Zerfurchter Feldweg in QLink durch eine Wiesenlandschaft mit Büschen und Bäumen unter bewölktem Himmel' } }],
+    tags: ['qlink', 'vehicles'],
+    project: 'QLink-preview',
+  },
 ]
 
 export default timeline
