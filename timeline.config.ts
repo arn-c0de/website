@@ -1699,6 +1699,18 @@ const timeline: TimelineEntry[] = [
     tags: ['qlink', 'vehicles'],
     project: 'QLink-preview',
   },
+  // From the social manager: 2026-12-27-brief-a77ce41b74e44377ad8047a803032e4b.md
+  {
+    id: 'a-working-in-game-smartphone-in-qlink',
+    status: 'done',
+    date: '2026-12-27T14:06',
+    title: { en: 'A working in-game smartphone in QLink', de: 'Ein funktionierendes Smartphone im Spiel in QLink' },
+    text: { en: 'QLink now has a working in-game smartphone with apps. Players can use it to send each other photos and to chat. The engine is still in early development and has no public server yet.', de: 'QLink hat jetzt ein funktionierendes Smartphone mit Apps im Spiel. Spieler können sich damit gegenseitig Fotos schicken und chatten. Die Engine ist noch früh in der Entwicklung und hat noch keinen öffentlichen Server.' },
+    layout: 'image-right',
+    media: [{ src: '/timeline/a-working-in-game-smartphone-in-qlink.webp', alt: { en: '..', de: 'Eine Figur in rotem Hemd winkt hinter einem Marktstand in QLink mit Brotlaiben und Tonkrügen' } }],
+    tags: ['qlink', 'gamedev', 'multiplayer'],
+    project: 'QLink-preview',
+  },
 ]
 
 export default timeline
