@@ -24,9 +24,9 @@ export const INQUIRY_TYPES = [
 export type InquiryTypeId = (typeof INQUIRY_TYPES)[number]['id']
 
 /**
- * The QLink asset areas a contributor can ask to join. Each one is a private
- * repository of the QLink-Engine organisation on GitHub; access is by
- * invitation, so the request needs the contributor's GitHub username.
+ * The QLink asset areas a contributor can ask to join. Most are a private
+ * repository of the QLink-Engine organisation on GitHub (world, effects
+ * and controls have none of their own yet); access is by invitation, so the request needs the contributor's GitHub username.
  */
 export const QLINK_ASSET_AREAS = [
   { id: 'qlink-weapons', title: 'QLink assets: Weapons', short: 'Weapons', text: 'Firearms, melee weapons, bows and explosives', keywords: 'weapon gun rifle sword bow arrow 3d model blender gltf' },
@@ -36,7 +36,10 @@ export const QLINK_ASSET_AREAS = [
   { id: 'qlink-tools', title: 'QLink assets: Tools', short: 'Tools', text: 'Hand and work tools', keywords: 'tools spade axe hammer saw props' },
   { id: 'qlink-nature', title: 'QLink assets: Nature', short: 'Nature', text: 'Plants, trees, ground cover and livestock', keywords: 'nature vegetation tree plant grass animal livestock' },
   { id: 'qlink-characters', title: 'QLink assets: Characters', short: 'Characters', text: 'Bodies, faces and animation clips', keywords: 'character body face animation rig mocap' },
-  { id: 'qlink-sounds', title: 'QLink assets: Sounds', short: 'Sounds', text: 'Synthesised sound designs, no recordings', keywords: 'sound audio synthesis sfx design' },
+  { id: 'qlink-sounds', title: 'QLink assets: Sound Designer', short: 'Sound Designer', text: 'Synthesised sound designs, no recordings', keywords: 'sound audio synthesis sfx design' },
+  { id: 'qlink-world', title: 'QLink assets: World Designer', short: 'World Designer', text: 'Places, landscapes and level layouts', keywords: 'world level design map terrain landscape environment editor' },
+  { id: 'qlink-effects', title: 'QLink assets: Effect Designer', short: 'Effect Designer', text: 'Smoke, fire, explosions and particles', keywords: 'effects vfx fx particles smoke fire explosion shader' },
+  { id: 'qlink-controls', title: 'QLink assets: Control Layout Designer', short: 'Control Layout Designer', text: 'Controls and button layouts for PC and VR', keywords: 'controls control layout input bindings keyboard mouse controller buttons ux steuerung tastenbelegung' },
   { id: 'qlink-textures', title: 'QLink assets: Textures', short: 'Textures', text: 'Texture sources and packs', keywords: 'texture material pbr albedo normal map painting' },
   { id: 'qlink-packs', title: 'QLink assets: Content Packs', short: 'Content Packs', text: 'Optional scenes and assets for Clipmaker', keywords: 'content packs szenenpakete clipmaker animation lab scp story wardrobe credits attribution license lizenz quellen' },
 ] as const

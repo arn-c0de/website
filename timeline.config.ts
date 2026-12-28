@@ -236,6 +236,9 @@ export const plannedNote: Localized = {
 export const qlinkHelp: NonNullable<TimelineEntry['help']> = {
   areas: [
     { en: 'Sound design', de: 'Sound-Design' },
+    { en: 'World design', de: 'World-Design' },
+    { en: 'Effect design', de: 'Effekt-Design' },
+    { en: 'Control layouts', de: 'Steuerungslayouts' },
     { en: '3D models and meshes', de: '3D-Modelle und Meshes' },
     { en: 'Texturing', de: 'Texturierung' },
     { en: 'Content Packs', de: 'Content Packs' },

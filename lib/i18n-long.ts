@@ -84,8 +84,8 @@ export const LONG: Record<string, { en: string; de: string }> = {
     de: 'Der aktuelle Entwicklungsstand umfasst die Übungspuppe und Patientenfälle unter Zeitdruck. Du kannst einen Fall nach Schwierigkeit wählen oder die Zufallsauswahl in der Krankenstation nutzen.',
   },
   QLINK_ASSETS_TEXT: {
-    en: 'Help create sounds, 3D models, textures or content packs for QLink. Contributors work in private GitHub repositories and preview their work in Asset Lab, Sound Lab or Clipmaker. To request an invitation, pick the areas you would like to join and include a sample of your work.',
-    de: 'Hilf mit, Sounds, 3D-Modelle, Texturen oder Content Packs für QLink zu erstellen. Mitwirkende arbeiten in privaten GitHub-Repositories und können ihre Beiträge in Asset Lab, Sound Lab oder Clipmaker ausprobieren. Wähl für deine Zugangsanfrage die gewünschten Bereiche aus und füge eine Arbeitsprobe bei.',
+    en: 'Help create sounds, worlds, effects, control layouts, 3D models, textures or content packs for QLink. Contributors work in private GitHub repositories and preview their work in Asset Lab, Sound Lab or Clipmaker. To request an invitation, pick the areas you would like to join and include a sample of your work.',
+    de: 'Hilf mit, Sounds, Welten, Effekte, Steuerungslayouts, 3D-Modelle, Texturen oder Content Packs für QLink zu erstellen. Mitwirkende arbeiten in privaten GitHub-Repositories und können ihre Beiträge in Asset Lab, Sound Lab oder Clipmaker ausprobieren. Wähl für deine Zugangsanfrage die gewünschten Bereiche aus und füge eine Arbeitsprobe bei.',
   },
   QLINK_CONTENT_PACKS_TEXT: {
     en: 'Content packs add optional scenes and assets to Clipmaker. The SCP pack contains two story previews based on source material and a Class D wardrobe scene. More packs are planned. Each pack includes its own source references, credits and licence details.',
