@@ -223,8 +223,8 @@ export const series: Record<string, { title: Localized }> = {
 
 /** Shown under the "Planned" heading; leave empty for none. */
 export const plannedNote: Localized = {
-  en: 'QLink’s earlier target dates have been withdrawn. Release and beta: TBA. Planned work is shown without delivery dates while the shared-world scope is refined.',
-  de: 'Die bisherigen QLink-Zieltermine sind aufgehoben. Release und Beta: TBA. Geplante Arbeiten haben noch keine Liefertermine, während der Umfang der gemeinsamen Welt präzisiert wird.',
+  en: 'QLink’s order of work: the Exclusion Zone, its assets and the base systems first, then their first merge on the zone map, then performance, graphics and fixes. The VR link follows after that: it works, but is not optimised yet and lags on large maps. There are no delivery dates; release and beta are TBA.',
+  de: 'Die Reihenfolge bei QLink: zuerst die Sperrzone, ihre Assets und die Grundsysteme, dann deren erste Zusammenführung auf der Zonenkarte, danach Leistung, Grafik und Fehlerbehebung. Erst dann folgt der VR-Link: Er funktioniert, ist aber noch nicht optimiert und ruckelt auf großen Karten. Liefertermine gibt es nicht; Release und Beta sind TBA.',
 }
 
 /**
@@ -248,8 +248,100 @@ export const qlinkHelp: NonNullable<TimelineEntry['help']> = {
 
 const timeline: TimelineEntry[] = [
   // ── Planned ────────────────────────────────────────────────────────────
-  // QLink roadmap revised on 2026-12-09: the old dates are withdrawn.
-  // Keep the published ids stable; no new delivery dates are committed.
+  // QLink roadmap reordered on 2026-12-28: the zone and the base systems first,
+  // the VR link last. Shown in this order; steps 1 and 2 are under "In progress".
+  // Keep the published ids stable; no delivery dates are committed.
+  {
+    id: 'qlink-zone-first-merge',
+    status: 'planned',
+    when: { en: 'Step 3', de: 'Schritt 3' },
+    title: { en: 'QLink: first merge of all systems in the Zone', de: 'QLink: alle Systeme erstmals in der Zone vereint' },
+    text: {
+      en: 'The base systems, so far built and tested in worlds of their own, come together on the map of the Exclusion Zone for the first time, in one simulation.',
+      de: 'Die Grundsysteme, bisher in eigenen Welten gebaut und getestet, kommen auf der Karte der Sperrzone erstmals in einer Simulation zusammen.',
+    },
+    layout: 'text',
+    tags: ['qlink', 'simulation'],
+    project: 'QLink-preview',
+  },
+  {
+    id: 'qlink-optimise-and-fix',
+    status: 'planned',
+    when: { en: 'Step 4', de: 'Schritt 4' },
+    title: { en: 'QLink: performance, graphics and fixes', de: 'QLink: Leistung, Grafik und Fehlerbehebung' },
+    text: {
+      en: 'Once the systems run side by side in the zone: a higher frame rate, better graphics, and repairs and improvements to each system.',
+      de: 'Sobald die Systeme in der Zone zusammen laufen: höhere Bildrate, bessere Grafik sowie Reparaturen und Verbesserungen an jedem System.',
+    },
+    layout: 'text',
+    tags: ['qlink', 'rendering'],
+    project: 'QLink-preview',
+  },
+  {
+    id: 'qlink-gpu',
+    status: 'planned',
+    when: { en: 'Step 5', de: 'Schritt 5' },
+    title: { en: 'QLink: VR link, optimised for large maps', de: 'QLink: VR-Link, optimiert für große Karten' },
+    text: {
+      en: 'The VR link to the Quest 3 works, but its graphics are not optimised, so large maps lag. The goal is full resolution on the GPU, handed straight to the hardware encoder, at a steady 72 Hz.',
+      de: 'Der VR-Link zur Quest 3 funktioniert, seine Grafik ist aber nicht optimiert, deshalb ruckeln große Karten. Ziel ist die volle Auflösung auf der GPU, direkt an den Hardware-Encoder übergeben, stabil mit 72 Hz.',
+    },
+    layout: 'text',
+    tags: ['M3', 'vulkan', 'nvenc'],
+    project: 'QLink-preview',
+  },
+  {
+    id: 'qlink-service',
+    status: 'planned',
+    when: { en: 'After step 5', de: 'Nach Schritt 5' },
+    title: { en: 'QLink as a background service', de: 'QLink als Hintergrunddienst' },
+    text: {
+      en: 'A small service owns the USB connection without root rights; everything else talks to it.',
+      de: 'Ein kleiner Dienst übernimmt die USB-Verbindung ohne Root-Rechte; alles andere spricht mit ihm.',
+    },
+    layout: 'text',
+    tags: ['M4', 'linux'],
+    project: 'QLink-preview',
+  },
+  {
+    id: 'qlink-openxr',
+    status: 'planned',
+    when: { en: 'After step 5', de: 'Nach Schritt 5' },
+    title: { en: 'OpenXR runtime alpha', de: 'OpenXR-Runtime als Alpha' },
+    text: {
+      en: 'QLink becomes an OpenXR runtime on Linux, so standard VR applications can render to the Quest 3.',
+      de: 'QLink wird zur OpenXR-Runtime unter Linux, damit normale VR-Anwendungen auf die Quest 3 rendern können.',
+    },
+    layout: 'text',
+    tags: ['M5', 'openxr', 'vulkan'],
+    project: 'QLink-preview',
+  },
+  {
+    id: 'qlink-audio',
+    status: 'planned',
+    when: { en: 'After step 5', de: 'Nach Schritt 5' },
+    title: { en: 'Audio and controller vibration', de: 'Ton und Controller-Vibration' },
+    text: {
+      en: 'Headset sound, microphone and haptics remain planned. Their scope depends on further protocol observations and validation; no delivery date or beta inclusion is committed.',
+      de: 'Ton im Headset, Mikrofon und Vibration bleiben geplant. Der Umfang hängt von weiteren Protokollbeobachtungen und Prüfungen ab; Termin und Aufnahme in eine Beta sind noch offen.',
+    },
+    layout: 'text',
+    tags: ['M6', 'audio', 'haptics'],
+    project: 'QLink-preview',
+  },
+  {
+    id: 'qlink-launcher',
+    status: 'planned',
+    when: { en: 'After step 5', de: 'Nach Schritt 5' },
+    title: { en: 'Start Steam games from QLink', de: 'Steam-Spiele aus QLink starten' },
+    text: {
+      en: 'The QLink home launches OpenXR apps and Steam titles and returns afterwards — the step that replaces the Quest Link PC app.',
+      de: 'Die QLink-Umgebung startet OpenXR-Apps und Steam-Spiele und kehrt danach zurück — der Schritt, der die Quest-Link-PC-App ersetzt.',
+    },
+    layout: 'text',
+    tags: ['M7', 'steam', 'pcvr'],
+    project: 'QLink-preview',
+  },
   {
     id: 'qlink-shared-room',
     status: 'planned',
@@ -274,71 +366,6 @@ const timeline: TimelineEntry[] = [
     },
     layout: 'text',
     tags: ['M8', 'M9', 'linux'],
-    project: 'QLink-preview',
-  },
-  {
-    id: 'qlink-launcher',
-    status: 'planned',
-    when: { en: 'TBA', de: 'TBA' },
-    title: { en: 'Start Steam games from QLink', de: 'Steam-Spiele aus QLink starten' },
-    text: {
-      en: 'The QLink home launches OpenXR apps and Steam titles and returns afterwards — the step that replaces the Quest Link PC app.',
-      de: 'Die QLink-Umgebung startet OpenXR-Apps und Steam-Spiele und kehrt danach zurück — der Schritt, der die Quest-Link-PC-App ersetzt.',
-    },
-    layout: 'text',
-    tags: ['M7', 'steam', 'pcvr'],
-    project: 'QLink-preview',
-  },
-  {
-    id: 'qlink-audio',
-    status: 'planned',
-    when: { en: 'TBA', de: 'TBA' },
-    title: { en: 'Audio and controller vibration', de: 'Ton und Controller-Vibration' },
-    text: {
-      en: 'Headset sound, microphone and haptics remain planned. Their scope depends on further protocol observations and validation; no delivery date or beta inclusion is committed.',
-      de: 'Ton im Headset, Mikrofon und Vibration bleiben geplant. Der Umfang hängt von weiteren Protokollbeobachtungen und Prüfungen ab; Termin und Aufnahme in eine Beta sind noch offen.',
-    },
-    layout: 'text',
-    tags: ['M6', 'audio', 'haptics'],
-    project: 'QLink-preview',
-  },
-  {
-    id: 'qlink-openxr',
-    status: 'planned',
-    when: { en: 'TBA', de: 'TBA' },
-    title: { en: 'OpenXR runtime alpha', de: 'OpenXR-Runtime als Alpha' },
-    text: {
-      en: 'QLink becomes an OpenXR runtime on Linux, so standard VR applications can render to the Quest 3.',
-      de: 'QLink wird zur OpenXR-Runtime unter Linux, damit normale VR-Anwendungen auf die Quest 3 rendern können.',
-    },
-    layout: 'text',
-    tags: ['M5', 'openxr', 'vulkan'],
-    project: 'QLink-preview',
-  },
-  {
-    id: 'qlink-service',
-    status: 'planned',
-    when: { en: 'TBA', de: 'TBA' },
-    title: { en: 'QLink as a background service', de: 'QLink als Hintergrunddienst' },
-    text: {
-      en: 'A small service owns the USB connection without root rights; everything else talks to it.',
-      de: 'Ein kleiner Dienst übernimmt die USB-Verbindung ohne Root-Rechte; alles andere spricht mit ihm.',
-    },
-    layout: 'text',
-    tags: ['M4', 'linux'],
-    project: 'QLink-preview',
-  },
-  {
-    id: 'qlink-gpu',
-    status: 'planned',
-    when: { en: 'TBA', de: 'TBA' },
-    title: { en: 'Full resolution on the GPU', de: 'Volle Auflösung auf der GPU' },
-    text: {
-      en: 'The headset picture rendered with Vulkan at full resolution and handed straight to the hardware encoder, at a steady 72 Hz.',
-      de: 'Das Headset-Bild mit Vulkan in voller Auflösung gerendert und direkt an den Hardware-Encoder übergeben, stabil mit 72 Hz.',
-    },
-    layout: 'text',
-    tags: ['M3', 'vulkan', 'nvenc'],
     project: 'QLink-preview',
   },
   {
@@ -371,6 +398,32 @@ const timeline: TimelineEntry[] = [
   },
 
   // ── In progress ────────────────────────────────────────────────────────
+  {
+    id: 'qlink-zone-and-assets',
+    status: 'now',
+    when: { en: 'Step 1, now', de: 'Schritt 1, jetzt' },
+    title: { en: 'QLink: the Zone and working assets', de: 'QLink: die Zone und funktionierende Assets' },
+    text: {
+      en: 'The Exclusion Zone is being built, together with the assets it needs. Each one is made to work: doors open, vehicles drive, devices and tools can be used.',
+      de: 'Die Sperrzone entsteht, zusammen mit den Assets, die sie braucht. Jedes davon wird funktionsfähig gemacht: Türen gehen auf, Fahrzeuge fahren, Geräte und Werkzeuge lassen sich benutzen.',
+    },
+    layout: 'text',
+    tags: ['qlink', 'gamedev'],
+    project: 'QLink-preview',
+  },
+  {
+    id: 'qlink-base-systems',
+    status: 'now',
+    when: { en: 'Step 2, now', de: 'Schritt 2, jetzt' },
+    title: { en: 'QLink: base systems in worlds of their own', de: 'QLink: Grundsysteme in eigenen Welten' },
+    text: {
+      en: 'Medical care, combat, vehicles, water, destruction, animals, trade and NPC life are each built and tested in a separate world before they meet in the zone.',
+      de: 'Medizin, Kampf, Fahrzeuge, Wasser, Zerstörung, Tiere, Handel und das Leben der NPCs werden je in einer eigenen Welt gebaut und getestet, bevor sie in der Zone zusammenkommen.',
+    },
+    layout: 'text',
+    tags: ['qlink', 'simulation'],
+    project: 'QLink-preview',
+  },
   {
     id: 'qlink',
     status: 'now',
