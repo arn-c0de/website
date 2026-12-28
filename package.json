@@ -17,6 +17,7 @@
     "content:audit": "node --import ./scripts/test-setup.mjs scripts/content-audit.mjs"
   },
   "dependencies": {
+    "mermaid": "^13.0.0",
     "next": "^16.4.6",
     "openpgp": "6.3.3",
     "react": "^19.3.1",

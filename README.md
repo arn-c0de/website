@@ -430,7 +430,10 @@ is header-only and therefore absent, and without a nonce `script-src` has to all
 Next's hydration payload and the theme bootstrap are both inline scripts. If a readme image ever
 appears broken after pressing *Load images*, that policy is the first thing to check.
 
-Readme HTML is passed through a sanitising step in `components/ProjectPanel.tsx` that strips
+Mermaid diagrams in a readme are drawn in the browser (`components/ReadmeHtml.tsx`): GitHub's API
+only sends their source. The library is served from this origin and loads once a diagram is in view.
+
+Readme HTML is passed through a sanitising step in `lib/readmeHtml.ts` that strips
 scripts, event handlers and `javascript:` URLs, rewrites relative paths to `raw.githubusercontent`,
 and **parks every image URL in `data-src`** so badges and screenshots hosted by GitHub are only
 requested after the visitor presses *Load images*. The expandable privacy note in the footer

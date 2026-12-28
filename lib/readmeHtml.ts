@@ -44,6 +44,9 @@ const TAG_ATTRS: Record<string, Set<string>> = {
 /** The only schemes a readme URL may use; anything else drops the attribute. */
 const SAFE_SCHEMES = new Set(['http', 'https', 'mailto'])
 
+/** Marks the source of a Mermaid diagram, which components/ReadmeHtml.tsx draws. */
+export const MERMAID_CLASS = 'mermaid-source'
+
 export interface PreparedReadme {
   /** Images parked in data-src. */
   html: string
@@ -114,7 +117,24 @@ export function prepareReadme(input: string, owner: string, repo: string, dir = 
     i = found ? found.index + found[0].length : input.length
   }
 
+  /** The same for a tag that nests: up to the closing tag at its own level. */
+  const skipNested = (name: string) => {
+    const tag = new RegExp(`<(/?)${name}\\b[^>]*>`, 'ig')
+    tag.lastIndex = i
+    let depth = 1
+    for (let m = tag.exec(input); m; m = tag.exec(input)) {
+      depth += m[1] ? -1 : 1
+      if (depth === 0) {
+        i = m.index + m[0].length
+        return
+      }
+    }
+    i = input.length
+  }
+
   const rebuild = (name: string, rawAttrs: string): string => {
+    // GitHub names the diagram language in `lang`, which is for human languages.
+    if (name === 'pre' && /\slang\s*=\s*["']?mermaid\b/i.test(rawAttrs)) return `<pre class="${MERMAID_CLASS}">`
     const allowed = TAG_ATTRS[name]
     const attrs: string[] = []
     for (const m of rawAttrs.matchAll(ATTR)) {
@@ -176,6 +196,9 @@ export function prepareReadme(input: string, owner: string, repo: string, dir = 
       } else if (name === 'a' && /\sclass\s*=\s*["']?[^"'>]*\banchor\b/i.test(open[2])) {
         // GitHub's heading permalinks render as a stray glyph outside GitHub.
         skipPast('a')
+      } else if (name === 'span' && /\sclass\s*=\s*["']?[^"'>]*\bjs-render-enrichment-loader\b/i.test(open[2])) {
+        // The "Loading" spinner of a diagram that only GitHub's own script draws.
+        skipNested('span')
       } else if (ALLOWED_TAGS.has(name)) {
         out += rebuild(name, open[2])
       }

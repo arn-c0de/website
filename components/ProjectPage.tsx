@@ -25,6 +25,7 @@ import {
 import PageChrome, { CopyPageLink } from './PageChrome'
 import SiteLink from './SiteLink'
 import Readme from './Readme'
+import ReadmeHtml from './ReadmeHtml'
 import ProjectIcon from './ProjectIcon'
 
 /**
@@ -337,9 +338,9 @@ export function RepoDocSection({ doc, repoUrl }: { doc: RepoDoc; repoUrl: string
             {t('Load images')} ({doc.images})
           </button>
         )}
-        <div
+        <ReadmeHtml
           className={`readme${imagesShown ? '' : ' readme--noimg'}`}
-          dangerouslySetInnerHTML={{ __html: imagesShown ? unparkImages(doc.html) : doc.html }}
+          html={imagesShown ? unparkImages(doc.html) : doc.html}
         />
         <p className="pp-doc__more">
           {doc.truncated && <>{t('Shortened here.')} </>}

@@ -106,3 +106,14 @@ test('root-relative GitHub paths resolve against github.com', () => {
   assert.match(html, /href="https:\/\/github\.com\/arn-c0de\/Demo\/blob\/main\/a\.md"/)
   assert.match(html, /data-src="https:\/\/github\.com\/arn-c0de\/Demo\/raw\/main\/x\.png"/)
 })
+
+test('a Mermaid block keeps its source, marked for drawing, without GitHub’s spinner', () => {
+  const { html } = prep(
+    '<section data-type="mermaid"><div data-json="{&quot;a&quot;:1}"><pre lang="mermaid" aria-label="Raw mermaid code">flowchart LR\nA --&gt; B</pre></div>' +
+      '<span class="js-render-enrichment-loader d-flex"><span><svg></svg><span class="sr-only">Loading</span></span></span></section><p>after</p>',
+  )
+  assert.equal(
+    html,
+    '<section><div><pre class="mermaid-source">flowchart LR\nA --&gt; B</pre></div></section><p>after</p>',
+  )
+})

@@ -6,6 +6,7 @@ import { useI18n } from '@/lib/i18n'
 import { prepareReadme, unparkImages, type PreparedReadme } from '@/lib/readmeHtml'
 import config from '@/projects.config'
 import type { Project } from '@/lib/types'
+import ReadmeHtml from './ReadmeHtml'
 
 /**
  * A repository's readme, fetched from the GitHub API when it mounts. Used by
@@ -82,11 +83,9 @@ export default function Readme({
               </div>
             </div>
           )}
-          <div
+          <ReadmeHtml
             className={`readme${imagesShown ? '' : ' readme--noimg'}`}
-            dangerouslySetInnerHTML={{
-              __html: imagesShown ? readme.withImages : readme.withoutImages,
-            }}
+            html={imagesShown ? readme.withImages : readme.withoutImages}
           />
         </>
       )}

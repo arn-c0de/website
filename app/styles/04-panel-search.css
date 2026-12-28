@@ -269,6 +269,37 @@ html:has(dialog[open]) {
   height: auto;
 }
 
+/* A drawn Mermaid diagram (components/ReadmeHtml.tsx), in the site's colours. */
+.readme__diagram {
+  --mermaid-fontFamily: 'Manrope Variable', system-ui, sans-serif;
+  --mermaid-background: var(--bg-panel);
+  --mermaid-mainBkg: var(--bg-inset);
+  --mermaid-nodeBorder: var(--border-field);
+  --mermaid-nodeTextColor: var(--text);
+  --mermaid-lineColor: var(--text-faint);
+  --mermaid-edgeLabelBackground: var(--bg-panel);
+  --mermaid-flowchartEdgeLabelColor: var(--text-muted);
+  --mermaid-strokeWidth: 1.5px;
+  --mermaid-dropShadow: none;
+  margin: 0 0 12px;
+  overflow-x: auto;
+}
+
+.readme__diagram svg {
+  display: block;
+  height: auto;
+  /* On a phone it scrolls sideways before the labels get too small. */
+  min-width: calc(var(--diagram-width, 0px) * 0.8);
+  margin: 0 auto;
+}
+
+/* The source of a drawn diagram, there for screen readers only. */
+.readme pre.sr-only {
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+}
+
 /* Images are held back until the visitor opts in; until then they must not
    show a broken-image glyph or take up layout space. */
 .readme--noimg img[data-src] {
