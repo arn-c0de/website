@@ -205,12 +205,16 @@ function Content({ readme, docs, timeline }: RepoData & { timeline: QLinkData })
 
         <section className="qlp__section" id="current-state" aria-labelledby="current-state-title">
           <h2 className="pp-label" id="current-state-title">{t('QLink today')}</h2>
-          <p className="post__meta">{t('Development snapshot: 10 December 2026')}</p>
+          <p className="post__meta">{t('Development snapshot: 28 December 2026')}</p>
           <div className="qlp__cards">
             <div className="qlp__card">
               <h3 className="qlp__col-title">{t('Desktop scenes')}</h3>
               <p className="qlp__help-text">{t('QLINK_DESKTOP_SCENES')}</p>
               <a className="tl-link" href={href(entryPath('qlink-arena-biomes-no-mans-land'))}>{t('Explore the scenes')}</a>
+            </div>
+            <div className="qlp__card">
+              <h3 className="qlp__col-title">{t('Character editor')}</h3>
+              <p className="qlp__help-text">{t('QLINK_CHARACTER_EDITOR')}</p>
             </div>
             <div className="qlp__card">
               <h3 className="qlp__col-title">{t('Patient care')}</h3>
@@ -220,6 +224,7 @@ function Content({ readme, docs, timeline }: RepoData & { timeline: QLinkData })
             <div className="qlp__card">
               <h3 className="qlp__col-title">{t('Recent sandbox work')}</h3>
               <p className="qlp__help-text">{t('QLINK_SANDBOX_WORK')}</p>
+              <a className="tl-link" href="https://github.com/arn-c0de/QLink-preview/blob/main/docs/MILESTONES.md" target="_blank" rel="noopener noreferrer">{t('All milestones')}</a>
             </div>
             <div className="qlp__card">
               <h3 className="qlp__col-title">{t('Experimental Linux PCVR')}</h3>

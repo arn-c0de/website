@@ -23,7 +23,7 @@ export const zoneArticle: Article = {
   },
   hero: shot('hero', 'The radar array in a dead winter forest under a closed sky.', 'Die Radaranlage in einem kahlen Winterwald unter geschlossener Wolkendecke.'),
   facts: [
-    [same('Status'), { en: 'In development, not yet playable at full frame rate', de: 'In Entwicklung, noch nicht mit voller Bildrate spielbar' }],
+    [same('Status'), { en: 'In development: can be walked on the desktop, not yet at full frame rate', de: 'In Entwicklung: am Desktop begehbar, noch nicht mit voller Bildrate' }],
     [{ en: 'Size', de: 'Größe' }, { en: '40 × 40 km', de: '40 × 40 km' }],
     [{ en: 'Goal', de: 'Ziel' }, { en: 'Full 1:1 scale with a story (planned)', de: 'Voller Maßstab 1:1 mit Story (geplant)' }],
     [{ en: 'Life', de: 'Leben' }, { en: 'QLife, inside and outside the zone', de: 'QLife, innerhalb und außerhalb der Zone' }],
@@ -99,8 +99,8 @@ export const zoneArticle: Article = {
       title: { en: 'Tunnels and metro', de: 'Tunnel und U-Bahn' },
       paragraphs: [
         {
-          en: 'Below ground there are a civil-defence bunker, service tunnels, caves and a metro that was started and never finished. The metro is an invention for the game; the real zone has none. So far only the first stretches are dug and walkable.',
-          de: 'Unter der Erde liegen ein Zivilschutzbunker, Versorgungstunnel, Höhlen und eine U-Bahn, die begonnen und nie fertig wurde. Die U-Bahn ist für das Spiel erfunden, die echte Zone hat keine. Bisher sind nur die ersten Abschnitte gebaut und begehbar.',
+          en: 'Below ground there are a civil-defence bunker, service tunnels, caves and a metro that was started and never finished. The metro is an invention for the game; the real zone has none.',
+          de: 'Unter der Erde liegen ein Zivilschutzbunker, Versorgungstunnel, Höhlen und eine U-Bahn, die begonnen und nie fertig wurde. Die U-Bahn ist für das Spiel erfunden, die echte Zone hat keine.',
         },
       ],
       gallery: [
@@ -109,6 +109,26 @@ export const zoneArticle: Article = {
         shot('tunnel-shelter', 'The shelter tunnel.', 'Der Bunkertunnel.'),
         shot('metro-works', 'The metro works, left unfinished.', 'Die unfertigen U-Bahn-Bauarbeiten.'),
         shot('cave', 'A natural cave.', 'Eine natürliche Höhle.'),
+      ],
+    },
+    {
+      id: 'travel',
+      title: { en: 'Railway, metro and buses', de: 'Eisenbahn, U-Bahn und Busse' },
+      paragraphs: [
+        {
+          en: 'The zone has 60 km of railway and a metro line of 4.8 km. Crews drive the trains to a timetable; players can board, walk about in the moving train and drive it. Eleven bus lines run inside the zone and on the ring road around it. All of this is newer than the pictures on this page and has been checked in offline tests only.',
+          de: 'Die Zone hat 60 km Eisenbahn und eine 4,8 km lange U-Bahn-Linie. Personal fährt die Züge nach Fahrplan; Spieler können einsteigen, im fahrenden Zug umhergehen und ihn selbst fahren. Elf Buslinien verkehren in der Zone und auf der Ringstraße darum. All das ist neuer als die Bilder auf dieser Seite und bisher nur in Offline-Tests geprüft.',
+        },
+      ],
+    },
+    {
+      id: 'discover',
+      title: { en: 'Traders, places and stories', de: 'Händler, Orte und Storys' },
+      paragraphs: [
+        {
+          en: 'Fifteen traders have places of their own, from a bar in a railway halt to a black market in the sewer, and take cash. Eighteen unusual places hold something to find, and four first stories lead through them to a choice. Food can be searched for, opened and eaten. Where the ground is earth it can be dug, and water flows into the trenches.',
+          de: 'Fünfzehn Händler haben eigene Orte, von der Bar im Bahnhaltepunkt bis zum Schwarzmarkt in der Kanalisation, und nehmen Bargeld. An achtzehn ungewöhnlichen Orten gibt es etwas zu finden, und vier erste Storys führen durch sie zu einer Entscheidung. Essen lässt sich suchen, öffnen und verzehren. Wo der Boden aus Erde ist, kann man graben, und Wasser fließt in die Gräben.',
+        },
       ],
     },
     {
@@ -132,8 +152,8 @@ export const zoneArticle: Article = {
           de: 'QLife lässt die ganze Zone leben, innerhalb und außerhalb der Zäune, ob ein Spieler da ist oder nicht. Menschen, Tiere und Mutanten sind unterwegs, durchsuchen Häuser, handeln, kämpfen, werden verletzt, sterben oder gehen. Fraktionen halten Gebiete und nehmen sie einander ab; Zivilisten pendeln, kaufen ein und arbeiten im Ring um die Zone.',
         },
         {
-          en: 'Today this life runs as a rule simulation on the 2D map, without bodies. Bringing it into the 3D world is the next step. The pictures below are the live 2D view after about three simulated days.',
-          de: 'Heute läuft dieses Leben als Regelsimulation auf der 2D-Karte, ohne Körper. Es in die 3D-Welt zu bringen, ist der nächste Schritt. Die Bilder unten sind die laufende 2D-Ansicht nach etwa drei simulierten Tagen.',
+          en: 'Today this life runs mostly as a rule simulation on the 2D map. A first, optional step gives people near the player a body in the 3D world. The pictures below are the live 2D view after about three simulated days.',
+          de: 'Heute läuft dieses Leben überwiegend als Regelsimulation auf der 2D-Karte. Ein erster, optionaler Schritt gibt Menschen in der Nähe des Spielers einen Körper in der 3D-Welt. Die Bilder unten sind die laufende 2D-Ansicht nach etwa drei simulierten Tagen.',
         },
       ],
       gallery: [

@@ -75,8 +75,8 @@ export const qlifeArticle: Article = {
           de: 'Dasselbe System trägt eine ganze Landschaft von 40 mal 40 Kilometern. In der Zone sind Menschen, Tiere und Mutanten unterwegs, durchsuchen Häuser, handeln, kämpfen, werden verletzt, sterben oder gehen; Fraktionen halten Gebiete und nehmen sie einander ab, und im Ring außerhalb der Zäune leben Zivilisten. Module ergänzen, was eine Welt braucht, etwa Fraktionen, Handel, Kämpfe, Züge oder Anomalien.',
         },
         {
-          en: 'The zone’s life runs today as a rule simulation on the 2D map, without bodies.',
-          de: 'Das Leben der Zone läuft heute als Regelsimulation auf der 2D-Karte, ohne Körper.',
+          en: 'The zone’s life runs today mostly as a rule simulation on the 2D map. It covers police, gangs, families, convoys, shortages and help for the wounded. A first, optional step gives people near the player a body.',
+          de: 'Das Leben der Zone läuft heute überwiegend als Regelsimulation auf der 2D-Karte. Dazu gehören Polizei, Banden, Familien, Konvois, Mangel und Hilfe für Verwundete. Ein erster, optionaler Schritt gibt Menschen in der Nähe des Spielers einen Körper.',
         },
       ],
       links: [{ label: { en: 'The map: Exclusion Zone', de: 'Die Karte: Sperrzone' }, href: ZONE_PATH }],
@@ -259,7 +259,7 @@ export const qlifeArticle: Article = {
       title: { en: 'Still open', de: 'Noch offen' },
       list: [
         { en: 'Live play, a rendered review and QLife’s total frame cost on busy maps.', de: 'Live spielen, im gerenderten Bild prüfen und den gesamten Zeitbedarf von QLife auf vollen Karten messen.' },
-        { en: 'No speech and no work motions yet: at a job a person stands.', de: 'Noch keine Sprache und keine Arbeitsbewegungen: Bei der Arbeit steht die Person.' },
+        { en: 'No conversations yet, and how people look at their work has not been reviewed.', de: 'Noch keine Gespräche, und wie Menschen bei der Arbeit aussehen, ist noch nicht geprüft.' },
         { en: 'Rooms inside buildings on measured maps, and places to take the injured there.', de: 'Räume in Gebäuden auf vermessenen Karten und dort ein Ort für Verletzte.' },
         { en: 'Moving village residents’ everyday life into QLife.', de: 'Den Alltag der Dorfbewohner in QLife überführen.' },
         { en: 'The open world itself and the steps towards it listed above.', de: 'Die offene Welt selbst und die oben genannten Schritte dorthin.' },

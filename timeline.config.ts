@@ -377,8 +377,8 @@ const timeline: TimelineEntry[] = [
     date: '2026-11-23',
     title: 'QLink',
     text: {
-      en: 'A Rust game and simulation engine for Linux that drives the Quest 3 over USB without the Quest Link PC app. Current PC work includes the shared simulation, new worlds, NPC combat and terrain that records footprints. USB reconnect and complete controller input remain open.',
-      de: 'Eine Spiel- und Simulations-Engine in Rust für Linux, die die Quest 3 per USB ohne Quest-Link-PC-App ansteuert. Die aktuelle PC-Entwicklung umfasst die gemeinsame Simulation, neue Welten, NPC-Kämpfe und Gelände mit Fußspuren. USB-Neuverbindung und vollständige Controller-Eingabe bleiben offen.',
+      en: 'A Rust game and simulation engine for Linux that drives the Quest 3 over USB without the Quest Link PC app. Current PC work includes the Exclusion Zone, a character editor, vehicles from boats to trains, and the simulated life of its people. USB reconnect and complete controller input remain open.',
+      de: 'Eine Spiel- und Simulations-Engine in Rust für Linux, die die Quest 3 per USB ohne Quest-Link-PC-App ansteuert. Die aktuelle PC-Entwicklung umfasst die Sperrzone, einen Charakter-Editor, Fahrzeuge vom Boot bis zum Zug und das simulierte Leben der Bewohner. USB-Neuverbindung und vollständige Controller-Eingabe bleiben offen.',
     },
     layout: 'image-right',
     media: [
