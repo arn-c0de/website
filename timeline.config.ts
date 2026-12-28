@@ -1767,6 +1767,18 @@ const timeline: TimelineEntry[] = [
     tags: ['qlink', 'gamedev', 'multiplayer'],
     project: 'QLink-preview',
   },
+  // From the social manager: 2026-12-26-brief-348f0a08e8ef4fb997335a5debe402b3.md
+  {
+    id: 'qlink-working-snack-and-drink-vending-machines',
+    status: 'done',
+    date: '2026-12-28T15:08',
+    title: { en: 'QLink: working snack and drink vending machines', de: 'QLink: funktionierende Snack- und Getränkeautomaten' },
+    text: { en: 'QLink now has snack and drink vending machines, and they are fully functional. The engine is still in very early development and there is no public build yet.', de: 'QLink hat jetzt Snack- und Getränkeautomaten, die voll funktionsfähig sind. Die Engine ist noch in einer sehr frühen Entwicklungsphase, einen öffentlichen Build gibt es noch nicht.' },
+    layout: 'gallery',
+    media: [{ src: '/timeline/qlink-working-snack-and-drink-vending-machines.webp', alt: { en: 'In-game screenshots of vending machines in QLink: a character stands before an orange snack machine and a red cola machine beside a sports court; another faces a snack machine, a blue drink machine and a coffee machine, with a stool and a standing table nearby.', de: 'In-game screenshots of vending machines in QLink: a character stands before an orange snack machine and a red cola machine beside a sports court; another faces a snack machine, a blue drink machine and a coffee machine, with a stool and a standing table nearby.' } }, { src: '/timeline/qlink-working-snack-and-drink-vending-machines-2.webp', alt: { en: 'In-game screenshots of vending machines in QLink: a character stands before an orange snack machine and a red cola machine beside a sports court; another faces a snack machine, a blue drink machine and a coffee machine, with a stool and a standing table nearby.', de: 'In-game screenshots of vending machines in QLink: a character stands before an orange snack machine and a red cola machine beside a sports court; another faces a snack machine, a blue drink machine and a coffee machine, with a stool and a standing table nearby.' } }],
+    tags: ['qlink', 'gamedev'],
+    project: 'QLink-preview',
+  },
 ]
 
 export default timeline
