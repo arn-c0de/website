@@ -1,4 +1,5 @@
 import { NADIR_PATH, ZONE_PATH, SCP_PACK_PATH, QLIFE_PATH, QLIFE_TITLE, same, type Article, type ArticleFigure } from './qlinkArticle'
+import { zoneLifeMap } from './qlinkZone'
 
 const trails: ArticleFigure = {
   src: '/qlink/qlife/trails-b2.svg',
@@ -16,22 +17,6 @@ const trails: ArticleFigure = {
   },
 }
 
-const zoneLife: ArticleFigure = {
-  src: '/qlink/zone/life-all.webp',
-  width: 1600,
-  height: 840,
-  date: '2026-12-20',
-  zoom: true,
-  alt: {
-    en: 'The 2D map of the Exclusion Zone with camps, posts, events and faction ground after about three simulated days.',
-    de: 'Die 2D-Karte der Sperrzone mit Lagern, Posten, Ereignissen und Fraktionsgebieten nach etwa drei simulierten Tagen.',
-  },
-  caption: {
-    en: 'QLife in the Exclusion Zone, about three simulated days in. The 2D map view, not an engine render.',
-    de: 'QLife in der Sperrzone nach etwa drei simulierten Tagen. Die 2D-Kartenansicht, kein Engine-Render.',
-  },
-}
-
 const row = (...cells: [string, string][]) => cells.map(([en, de]) => ({ en, de }))
 
 export const qlifeArticle: Article = {
@@ -41,7 +26,7 @@ export const qlifeArticle: Article = {
     en: 'QLife is the modular life simulation of QLink, used in all its worlds, the Exclusion Zone included: daily routines, knowledge of danger and survival. The goal is for it to simulate the life of the whole open world in the background.',
     de: 'QLife ist die modulare Lebenssimulation von QLink, genutzt in all seinen Welten, auch in der Sperrzone: Tagesabläufe, Wissen über Gefahren und Überleben. Das Ziel: Sie simuliert im Hintergrund das Leben der gesamten offenen Welt.',
   },
-  hero: zoneLife,
+  hero: zoneLifeMap,
   facts: [
     [same('Status'), { en: 'Tested in simulation, not yet played live', de: 'In der Simulation getestet, noch nicht live gespielt' }],
     [{ en: 'Written in', de: 'Geschrieben in' }, same('Rust')],

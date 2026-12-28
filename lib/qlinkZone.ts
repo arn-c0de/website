@@ -12,7 +12,6 @@ const pic = (file: string, width: number, height: number, alt: Text, caption: Te
   caption,
 })
 const shot = (file: string, en: string, de: string) => pic(file, 1600, 900, { en, de }, { en, de })
-const map = (file: string, en: string, de: string) => pic(file, 1600, 840, { en, de }, { en, de })
 
 /** The whole zone and its core as the engine's 2D map draws them, 4000 px wide on click. */
 const bigMap = (file: string, caption: Text, alt: Text): ArticleFigure => ({
@@ -32,6 +31,22 @@ export const zoneMaps = {
   core: bigMap('zone-2d-core',
     { en: 'The core, 9 × 9 km: plant town, station, metro and power plant. Open the picture for the large version.', de: 'Der Kern, 9 × 9 km: Kraftwerksstadt, Bahnhof, U-Bahn und Kraftwerk. Ein Klick öffnet die große Fassung.' },
     { en: '2D map of the zone’s core with the plant town in the north-west and the power plant in the middle.', de: '2D-Karte des Zonenkerns mit der Kraftwerksstadt im Nordwesten und dem Kraftwerk in der Mitte.' }),
+}
+/** QLife's 2D view without camps, events or names (`--zone-life --public`). */
+export const zoneLifeMap: ArticleFigure = {
+  src: '/qlink/zone/life-all.webp',
+  width: 1000,
+  height: 1000,
+  date: '2026-12-28',
+  zoom: true,
+  alt: {
+    en: 'The 2D map of the Exclusion Zone with a coloured dot for everyone who is under way.',
+    de: 'Die 2D-Karte der Sperrzone mit einem farbigen Punkt für alle, die gerade unterwegs sind.',
+  },
+  caption: {
+    en: 'QLife in the Exclusion Zone after almost five simulated days: people and animals on their way, coloured by faction. The 2D map view, not an engine render.',
+    de: 'QLife in der Sperrzone nach fast fünf simulierten Tagen: Menschen und Tiere unterwegs, eingefärbt nach Fraktion. Die 2D-Kartenansicht, kein Engine-Render.',
+  },
 }
 const later = (file: string, caption: Text): ArticleFigure => ({ src: `/qlink/zone/${file}.webp`, width: 1280, height: 720, date: '2026-12-24', zoom: true, alt: caption, caption })
 
@@ -67,7 +82,6 @@ export const zoneArticle: Article = {
       gallery: [
         zoneMaps.region,
         zoneMaps.core,
-        map('map-plant', 'The power plant, the two metro lines and the shaft to Station NADIR.', 'Das Kraftwerk, die zwei U-Bahn-Linien und der Schacht zur Station NADIR.'),
       ],
       links: [{ label: { en: 'All 2D world maps', de: 'Alle 2D-Weltkarten' }, href: 'https://github.com/arn-c0de/QLink-preview/blob/main/docs/WORLD_MAPS.md' }],
     },
@@ -171,11 +185,10 @@ export const zoneArticle: Article = {
       title: { en: 'The entrance to Station NADIR', de: 'Der Eingang zur Station NADIR' },
       paragraphs: [
         {
-          en: 'The way into Station NADIR, the underground research facility, lies inside the zone: a cable tunnel shaft near the power plant, marked on the zone map. Walking from the zone down into the station is planned; today both are separate maps.',
-          de: 'Der Weg in die Station NADIR, die unterirdische Forschungsanlage, liegt in der Zone: ein Kabeltunnelschacht beim Kraftwerk, auf der Zonenkarte eingetragen. Von der Zone hinunter in die Station zu gehen ist geplant; heute sind beide getrennte Karten.',
+          en: 'The way into Station NADIR, the underground research facility, lies inside the zone. Where exactly is for players to find out. Walking from the zone down into the station is planned; today both are separate maps.',
+          de: 'Der Weg in die Station NADIR, die unterirdische Forschungsanlage, liegt in der Zone. Wo genau, sollen die Spieler selbst herausfinden. Von der Zone hinunter in die Station zu gehen ist geplant; heute sind beide getrennte Karten.',
         },
       ],
-      figure: map('map-plant', 'The cable tunnel shaft to NADIR, near the bottom of the plan.', 'Der Kabeltunnelschacht zur Station NADIR, unten im Plan.'),
       links: [{ label: same(NADIR_TITLE), href: NADIR_PATH }],
     },
     {
@@ -187,14 +200,12 @@ export const zoneArticle: Article = {
           de: 'QLife lässt die ganze Zone leben, innerhalb und außerhalb der Zäune, ob ein Spieler da ist oder nicht. Menschen, Tiere und Mutanten sind unterwegs, durchsuchen Häuser, handeln, kämpfen, werden verletzt, sterben oder gehen. Fraktionen halten Gebiete und nehmen sie einander ab; Zivilisten pendeln, kaufen ein und arbeiten im Ring um die Zone.',
         },
         {
-          en: 'Today this life runs mostly as a rule simulation on the 2D map. A first, optional step gives people near the player a body in the 3D world. The pictures below are the live 2D view after about three simulated days.',
-          de: 'Heute läuft dieses Leben überwiegend als Regelsimulation auf der 2D-Karte. Ein erster, optionaler Schritt gibt Menschen in der Nähe des Spielers einen Körper in der 3D-Welt. Die Bilder unten sind die laufende 2D-Ansicht nach etwa drei simulierten Tagen.',
+          en: 'Today this life runs mostly as a rule simulation on the 2D map. A first, optional step gives people near the player a body in the 3D world. The picture below is the 2D view after almost five simulated days. It leaves out camps, faction ground and events, so that it gives nothing away.',
+          de: 'Heute läuft dieses Leben überwiegend als Regelsimulation auf der 2D-Karte. Ein erster, optionaler Schritt gibt Menschen in der Nähe des Spielers einen Körper in der 3D-Welt. Das Bild unten ist die 2D-Ansicht nach fast fünf simulierten Tagen. Lager, Fraktionsgebiete und Ereignisse fehlen darauf, damit es nichts verrät.',
         },
       ],
       gallery: [
-        map('life-all', 'Everyone on the map: camps, posts, events and faction ground.', 'Alle auf der Karte: Lager, Posten, Ereignisse und Fraktionsgebiete.'),
-        map('life-territories', 'Who holds which ground, over time.', 'Wer welches Gebiet hält, im Zeitverlauf.'),
-        map('life-event', 'The newest event, seen up close.', 'Das neueste Ereignis aus der Nähe.'),
+        zoneLifeMap,
       ],
       links: [{ label: { en: 'How QLife works', de: 'So funktioniert QLife' }, href: QLIFE_PATH }],
     },
