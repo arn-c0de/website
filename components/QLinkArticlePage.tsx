@@ -31,7 +31,7 @@ function Figure({ figure, eager = false }: { figure: ArticleFigure; eager?: bool
 
   return (
     <figure className="medical__capture">
-      {figure.zoom ? <a href={asset(figure.src)}>{image}</a> : image}
+      {figure.zoom || figure.full ? <a href={asset(figure.full ?? figure.src)}>{image}</a> : image}
       <figcaption>
         {figure.caption[locale]}
         {figure.date && (

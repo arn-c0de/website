@@ -9,6 +9,7 @@ import { QLINK_ASSET_AREAS, type QLinkAssetAreaId } from '@/lib/request'
 import { QLINK_FEED } from '@/lib/feed'
 import { MEDICAL_PATH, MEDICAL_TITLE } from '@/lib/qlinkMedicalLink'
 import { NADIR_PATH, NADIR_TITLE, PACKS_PATH, PACKS_TITLE, QLIFE_PATH, QLIFE_TITLE, ZONE_PATH, ZONE_TITLE } from '@/lib/qlinkArticle'
+import { zoneMaps } from '@/lib/qlinkZone'
 import { snapshotProjects } from '@/lib/github'
 import { QLINK_REPO } from '@/lib/qlinkPath'
 import { I18nProvider, useI18n, type Locale } from '@/lib/i18n'
@@ -50,6 +51,13 @@ export default function QLinkPage({ locale, ...repo }: { locale: Locale } & Repo
     </I18nProvider>
   )
 }
+
+/** Renders of the zone shown on this page; the zone's own page has the rest. */
+const ZONE_PICTURES = [
+  { src: '/qlink/zone/hero.webp', title: 'The radar array' },
+  { src: '/qlink/zone/blocks-a.webp', title: 'The high-rise town' },
+  { src: '/qlink/zone/village-house.webp', title: 'An abandoned homestead' },
+]
 
 /** What the build read from the repository, as every project page shows it. */
 export interface RepoData {
@@ -146,6 +154,7 @@ function Content({ readme, docs, timeline }: RepoData & { timeline: QLinkData })
           {[
             highlights.length > 0 && ['development', t('Recent development')],
             ['current-state', t('QLink today')],
+            ['zone', t('The map: Exclusion Zone')],
             ['vision', t('World vision')],
             newest && newestVideo && ['latest-video', t('Latest video')],
             ['roadmap', t('Roadmap')],
@@ -236,6 +245,39 @@ function Content({ readme, docs, timeline }: RepoData & { timeline: QLinkData })
               <a className="tl-link" href="https://github.com/arn-c0de/QLink-preview/issues/new?template=tester-interest.yml" target="_blank" rel="noopener noreferrer">{t('Register interest in testing')}</a>
             </div>
           </div>
+        </section>
+
+        <section className="qlp__section" id="zone" aria-labelledby="zone-title">
+          <h2 className="pp-label" id="zone-title">{t('The map: Exclusion Zone')}</h2>
+          <p className="qlp__help-text">{t('QLINK_ZONE_MAP')}</p>
+          <div className="qlp__highlights">
+            {ZONE_PICTURES.map(({ src, title }) => (
+              <article className="qlp__highlight" key={src}>
+                <a className="qlp__highlight-image" href={href(ZONE_PATH)}>
+                  <SmoothImg src={src} sizes="(max-width: 860px) 100vw, 33vw" alt={t(title)} />
+                </a>
+                <div className="qlp__feature-text">
+                  <h3 className="qlp__feature-title">{t(title)}</h3>
+                </div>
+              </article>
+            ))}
+          </div>
+          <div className="qlp__cards qlp__zone-maps">
+            {[zoneMaps.region, zoneMaps.core].map((map) => (
+              <figure key={map.src}>
+                <a href={asset(map.full ?? map.src)}>
+                  <SmoothImg src={map.src} sizes="(max-width: 860px) 100vw, 50vw" width={map.width} height={map.height} alt={map.alt[locale]} />
+                </a>
+                <figcaption className="qlp__note">
+                  {map.caption[locale]} <time dateTime={map.date}>{map.date} UTC</time>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+          <a className="tl-link qlp__more" href={href(ZONE_PATH)}>
+            {t('All about the zone')}
+            <ArrowIcon />
+          </a>
         </section>
 
         <section className="qlp__section" id="vision" aria-labelledby="vision-title">

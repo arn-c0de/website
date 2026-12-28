@@ -162,6 +162,22 @@
   margin-top: 12px;
 }
 
+.qlp__zone-maps {
+  margin-bottom: 16px;
+}
+
+.qlp__zone-maps figure {
+  margin: 0;
+}
+
+.qlp__zone-maps img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
 .qlp__card {
   display: flex;
   flex-direction: column;

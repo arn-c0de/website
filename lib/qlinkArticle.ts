@@ -13,6 +13,8 @@ export type ArticleFigure = {
   date?: string
   /** Open the file itself on click (floor plans are unreadable when small). */
   zoom?: boolean
+  /** A larger copy to open on click instead of `src` (the big 2D maps). */
+  full?: string
 }
 
 export type ArticleSection = {

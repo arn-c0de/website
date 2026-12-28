@@ -14,6 +14,27 @@ const pic = (file: string, width: number, height: number, alt: Text, caption: Te
 const shot = (file: string, en: string, de: string) => pic(file, 1600, 900, { en, de }, { en, de })
 const map = (file: string, en: string, de: string) => pic(file, 1600, 840, { en, de }, { en, de })
 
+/** The whole zone and its core as the engine's 2D map draws them, 4000 px wide on click. */
+const bigMap = (file: string, caption: Text, alt: Text): ArticleFigure => ({
+  src: `/qlink/zone/${file}.webp`,
+  full: `/qlink/zone/${file}-full.webp`,
+  width: 1200,
+  height: 1200,
+  date: '2026-12-28',
+  alt,
+  caption,
+})
+
+export const zoneMaps = {
+  region: bigMap('zone-2d-region',
+    { en: 'The whole zone, 40 × 40 km, on the 2D map. Open the picture for the large version with place names.', de: 'Die ganze Zone, 40 × 40 km, auf der 2D-Karte. Ein Klick öffnet die große Fassung mit Ortsnamen.' },
+    { en: '2D map of the Exclusion Zone: rivers, forests, roads, villages and the fence rings around the power plant.', de: '2D-Karte der Sperrzone: Flüsse, Wälder, Straßen, Dörfer und die Zaunringe um das Kraftwerk.' }),
+  core: bigMap('zone-2d-core',
+    { en: 'The core, 9 × 9 km: plant town, station, metro and power plant. Open the picture for the large version.', de: 'Der Kern, 9 × 9 km: Kraftwerksstadt, Bahnhof, U-Bahn und Kraftwerk. Ein Klick öffnet die große Fassung.' },
+    { en: '2D map of the zone’s core with the plant town in the north-west and the power plant in the middle.', de: '2D-Karte des Zonenkerns mit der Kraftwerksstadt im Nordwesten und dem Kraftwerk in der Mitte.' }),
+}
+const later = (file: string, caption: Text): ArticleFigure => ({ src: `/qlink/zone/${file}.webp`, width: 1280, height: 720, date: '2026-12-24', zoom: true, alt: caption, caption })
+
 export const zoneArticle: Article = {
   path: ZONE_PATH,
   title: ZONE_TITLE,
@@ -44,8 +65,8 @@ export const zoneArticle: Article = {
         },
       ],
       gallery: [
-        map('map-region', 'The whole zone as the 2D map draws it from the zone plan.', 'Die ganze Zone, wie die 2D-Karte sie aus dem Zonenplan zeichnet.'),
-        map('map-core', 'The core: plant, plant town, rail yard and cooling pond.', 'Der Kern: Kraftwerk, Kraftwerksstadt, Gleisfeld und Kühlteich.'),
+        zoneMaps.region,
+        zoneMaps.core,
         map('map-plant', 'The power plant, the two metro lines and the shaft to Station NADIR.', 'Das Kraftwerk, die zwei U-Bahn-Linien und der Schacht zur Station NADIR.'),
       ],
       links: [{ label: { en: 'All 2D world maps', de: 'Alle 2D-Weltkarten' }, href: 'https://github.com/arn-c0de/QLink-preview/blob/main/docs/WORLD_MAPS.md' }],
@@ -84,14 +105,28 @@ export const zoneArticle: Article = {
       title: { en: 'Villages', de: 'Dörfer' },
       paragraphs: [
         {
-          en: 'The village of Vovchyn has a homestead on each house of its plan: houses, yards, fences and lanes that nature is taking back.',
-          de: 'Das Dorf Vovchyn hat auf jedem Haus seines Plans ein Gehöft: Häuser, Höfe, Zäune und Wege, die sich die Natur zurückholt.',
+          en: 'The village of Starosillia has a homestead on each house of its plan: houses, yards, fences and lanes that nature is taking back.',
+          de: 'Das Dorf Starosillia hat auf jedem Haus seines Plans ein Gehöft: Häuser, Höfe, Zäune und Wege, die sich die Natur zurückholt.',
         },
       ],
       gallery: [
         shot('village-lane', 'The village road.', 'Die Dorfstraße.'),
         shot('village-house', 'An abandoned homestead.', 'Ein verlassenes Gehöft.'),
-        shot('village-street', 'The road into Vovchyn.', 'Die Straße nach Vovchyn.'),
+        shot('village-street', 'The road into Starosillia.', 'Die Straße nach Starosillia.'),
+      ],
+    },
+    {
+      id: 'fence',
+      title: { en: 'Fence and watchtowers', de: 'Zaun und Wachtürme' },
+      paragraphs: [
+        {
+          en: 'Fences ring the zone, with gates, military posts and watchtowers. Sentries climb the towers and stand guard; there are holes for those who know where to look.',
+          de: 'Zäune umgeben die Zone, mit Toren, Militärposten und Wachtürmen. Wachposten steigen auf die Türme und halten Wache; wer weiß, wo er suchen muss, findet Löcher.',
+        },
+      ],
+      gallery: [
+        later('watchtower', { en: 'A watchtower behind the wire.', de: 'Ein Wachturm hinter dem Draht.' }),
+        later('fence', { en: 'Along the fence in the forest.', de: 'Am Zaun entlang durch den Wald.' }),
       ],
     },
     {
@@ -99,8 +134,8 @@ export const zoneArticle: Article = {
       title: { en: 'Tunnels and metro', de: 'Tunnel und U-Bahn' },
       paragraphs: [
         {
-          en: 'Below ground there are a civil-defence bunker, service tunnels, caves and a metro that was started and never finished. The metro is an invention for the game; the real zone has none.',
-          de: 'Unter der Erde liegen ein Zivilschutzbunker, Versorgungstunnel, Höhlen und eine U-Bahn, die begonnen und nie fertig wurde. Die U-Bahn ist für das Spiel erfunden, die echte Zone hat keine.',
+          en: 'Below ground there are a civil-defence bunker, service tunnels, caves and a metro: one line of 4.8 km runs, a second was never finished. The metro is an invention for the game; the real zone has none.',
+          de: 'Unter der Erde liegen ein Zivilschutzbunker, Versorgungstunnel, Höhlen und eine U-Bahn: Eine Linie von 4,8 km fährt, eine zweite wurde nie fertig. Die U-Bahn ist für das Spiel erfunden, die echte Zone hat keine.',
         },
       ],
       gallery: [
