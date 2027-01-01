@@ -1779,6 +1779,18 @@ const timeline: TimelineEntry[] = [
     tags: ['qlink', 'gamedev'],
     project: 'QLink-preview',
   },
+  // From the social manager: 2026-12-26-brief-681b663189384a4c9691286fab3c63af.md
+  {
+    id: 'qlink-gets-a-first-farming-system',
+    status: 'done',
+    date: '2027-01-01T12:09',
+    title: { en: 'QLink gets a first farming system', de: 'QLink bekommt ein erstes Landwirtschaftssystem' },
+    text: { en: 'QLink now has a first version of its farming system. It covers field work such as ploughing, planting, mowing and threshing. The engine is still in very early development.', de: 'QLink hat jetzt eine erste Version eines Landwirtschaftssystems. Es deckt Feldarbeiten wie Pflügen, Pflanzen, Mähen und Dreschen ab. Die Engine ist noch in einer sehr frühen Entwicklungsphase.' },
+    layout: 'gallery',
+    media: [{ src: '/timeline/qlink-gets-a-first-farming-system.webp', alt: { en: '.', de: '.' } }, { src: '/timeline/qlink-gets-a-first-farming-system-2.webp', alt: { en: '.', de: '.' } }],
+    tags: ['qlink', 'farming', 'simulation'],
+    project: 'QLink-preview',
+  },
 ]
 
 export default timeline
