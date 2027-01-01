@@ -18,21 +18,21 @@
   },
   "dependencies": {
     "mermaid": "^13.0.0",
-    "next": "^16.4.6",
-    "openpgp": "6.3.3",
+    "next": "^16.5.3",
+    "openpgp": "6.4.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@fontsource-variable/fraunces": "^5.3.0",
-    "@fontsource-variable/jetbrains-mono": "^5.2.0",
-    "@fontsource-variable/manrope": "^5.2.0",
-    "@types/node": "^26.6.11",
-    "@types/react": "^19.3.3",
+    "@fontsource-variable/fraunces": "^6.0.2",
+    "@fontsource-variable/jetbrains-mono": "^6.0.1",
+    "@fontsource-variable/manrope": "^6.0.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "axe-core": "^4.14.1",
-    "playwright-core": "1.65.1",
-    "sharp": "0.35.5",
+    "playwright-core": "1.66.1",
+    "sharp": "0.35.6",
     "typescript": "^5.9.3"
   }
 }
